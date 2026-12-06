@@ -33,6 +33,7 @@
       color: var(--text-main);
       font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       overflow: hidden;
+      overscroll-behavior: none;
     }
 
     #camera-layer {
@@ -69,7 +70,7 @@
       display: flex;
     }
 
-    /* 1. ESPACIO PROFUNDO REAL (#000000) + ESTRELLA FUGAZ REAL ARRASTRABLE */
+    /* 1. ESPACIO PROFUNDO + CONSTELACIÓN DE LA FLECHA + ESTRELLA LUCERO LIBRE */
     #boot-screen {
       background:
         radial-gradient(1px 1px at 14% 22%, rgba(255,255,255,0.55), transparent),
@@ -83,108 +84,111 @@
       align-items: center;
       padding-bottom: 42px;
       position: relative;
+      touch-action: none;
+    }
+
+    .constellation-svg {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 5;
+      opacity: 0.55;
     }
 
     .shooting-star-btn {
       position: fixed;
-      left: 16px;
-      top: 28%;
+      left: 24px;
+      top: 26%;
       background: transparent;
       border: none;
       color: var(--text-main);
-      padding: 14px 16px;
+      padding: 20px 24px;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 4px;
+      gap: 6px;
       cursor: grab;
       touch-action: none;
       user-select: none;
-      z-index: 20;
+      -webkit-user-select: none;
+      z-index: 30;
+      overflow: visible;
     }
 
     .shooting-star-btn.dragging {
       cursor: grabbing;
+      filter: drop-shadow(0 0 14px rgba(125, 211, 252, 0.65));
     }
 
-    .meteor-assembly {
+    .lucero-stage {
       position: relative;
-      width: 96px;
-      height: 44px;
-      transform: rotate(28deg);
+      width: 140px;
+      height: 64px;
+      overflow: visible;
       pointer-events: none;
     }
 
-    .meteor-trail {
-      position: absolute;
-      right: 12px;
-      top: 50%;
-      width: 74px;
-      height: 2.5px;
-      transform: translateY(-50%);
-      background: linear-gradient(
-        270deg,
-        rgba(255, 255, 255, 0.95) 0%,
-        rgba(125, 211, 252, 0.75) 35%,
-        rgba(56, 189, 248, 0.18) 75%,
-        transparent 100%
-      );
-      border-radius: 999px;
-      filter: drop-shadow(0 0 6px rgba(125, 211, 252, 0.7));
-      animation: trailPulse 1.7s infinite ease-in-out;
+    .lucero-svg {
+      width: 140px;
+      height: 64px;
+      overflow: visible;
+      display: block;
     }
 
-    .meteor-halo {
-      position: absolute;
-      right: 4px;
-      top: 50%;
-      width: 18px;
-      height: 18px;
-      transform: translateY(-50%);
-      border-radius: 50%;
-      background: radial-gradient(circle, rgba(255,255,255,0.9) 0%, rgba(125,211,252,0.35) 45%, transparent 72%);
-      animation: trailPulse 1.7s infinite ease-in-out;
+    .lucero-beam {
+      stroke: url(#luceroGrad);
+      stroke-width: 3;
+      stroke-linecap: round;
+      fill: none;
+      animation: luceroGlide 2.2s infinite ease-in-out;
     }
 
-    .meteor-core {
-      position: absolute;
-      right: 9px;
-      top: 50%;
-      width: 6px;
-      height: 6px;
-      transform: translateY(-50%);
-      border-radius: 50%;
-      background: #ffffff;
-      box-shadow: 0 0 8px #ffffff, 0 0 16px #e0f2fe;
+    .lucero-star-glow {
+      animation: starTwinkle 2.2s infinite ease-in-out;
+      transform-origin: 112px 20px;
     }
 
-    @keyframes trailPulse {
+    @keyframes luceroGlide {
       0%, 100% {
-        opacity: 0.55;
-        transform: translateY(-50%) scaleX(0.88);
+        opacity: 0.65;
+        stroke-dashoffset: 18;
       }
-      55% {
+      50% {
         opacity: 1;
-        transform: translateY(-50%) scaleX(1.06);
+        stroke-dashoffset: 0;
+      }
+    }
+
+    @keyframes starTwinkle {
+      0%, 100% {
+        transform: scale(0.92);
+        opacity: 0.85;
+      }
+      50% {
+        transform: scale(1.12);
+        opacity: 1;
       }
     }
 
     .star-label {
       font-size: 0.72rem;
-      letter-spacing: 0.16em;
+      letter-spacing: 0.2em;
       text-transform: uppercase;
-      color: rgba(224, 242, 254, 0.78);
-      text-shadow: 0 0 10px rgba(0, 0, 0, 0.95);
+      color: #e0f2fe;
+      text-shadow: 0 0 12px rgba(125, 211, 252, 0.75), 0 0 8px #000000;
       pointer-events: none;
     }
 
     .boot-hint {
-      color: rgba(154, 164, 178, 0.72);
+      color: rgba(154, 164, 178, 0.75);
       font-size: 0.76rem;
       letter-spacing: 0.05em;
       text-align: center;
       padding: 0 24px;
       pointer-events: none;
+      z-index: 10;
     }
 
     /* 2. INTRO LUX */
@@ -493,15 +497,56 @@
   <div id="dim-overlay"></div>
 
   <section id="boot-screen" class="screen active">
-    <button class="shooting-star-btn" id="start-star-btn" aria-label="Arrastrar o tocar la estrella fugaz para entrar a Lux">
-      <span class="meteor-assembly">
-        <span class="meteor-trail"></span>
-        <span class="meteor-halo"></span>
-        <span class="meteor-core"></span>
+    <svg class="constellation-svg" viewBox="0 0 400 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <polyline
+        points="275,155 245,180 205,205 155,232"
+        fill="none"
+        stroke="rgba(125,211,252,0.34)"
+        stroke-width="1.2"
+        stroke-dasharray="4 4"
+      />
+      <line x1="275" y1="155" x2="262" y2="142" stroke="rgba(125,211,252,0.35)" stroke-width="1.2" />
+      <line x1="275" y1="155" x2="288" y2="168" stroke="rgba(125,211,252,0.35)" stroke-width="1.2" />
+      <circle cx="275" cy="155" r="2.5" fill="rgba(224,242,254,0.75)" />
+      <circle cx="245" cy="180" r="2" fill="rgba(186,230,253,0.65)" />
+      <circle cx="205" cy="205" r="2.2" fill="rgba(186,230,253,0.7)" />
+      <circle cx="155" cy="232" r="2.8" fill="rgba(255,255,255,0.85)" />
+    </svg>
+
+    <button class="shooting-star-btn" id="start-star-btn" type="button" aria-label="Lucero: arrastrar o tocar para entrar a Lux">
+      <span class="lucero-stage">
+        <svg class="lucero-svg" viewBox="0 0 140 64" fill="none">
+          <defs>
+            <linearGradient id="luceroGrad" x1="12" y1="54" x2="112" y2="20" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#38bdf8" stop-opacity="0" />
+              <stop offset="45%" stop-color="#7dd3fc" stop-opacity="0.55" />
+              <stop offset="85%" stop-color="#e0f2fe" stop-opacity="0.92" />
+              <stop offset="100%" stop-color="#ffffff" stop-opacity="1" />
+            </linearGradient>
+            <radialGradient id="luceroHaloGrad" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#ffffff" stop-opacity="0.95" />
+              <stop offset="40%" stop-color="#7dd3fc" stop-opacity="0.45" />
+              <stop offset="100%" stop-color="#7dd3fc" stop-opacity="0" />
+            </radialGradient>
+          </defs>
+          <path
+            class="lucero-beam"
+            d="M 16 53 C 48 41, 80 30, 112 20"
+            stroke-dasharray="120"
+          />
+          <g class="lucero-star-glow">
+            <circle cx="112" cy="20" r="18" fill="url(#luceroHaloGrad)" />
+            <path
+              d="M 112 11 L 114.4 17.6 L 121 20 L 114.4 22.4 L 112 29 L 109.6 22.4 L 103 20 L 109.6 17.6 Z"
+              fill="#ffffff"
+            />
+          </g>
+        </svg>
       </span>
-      <span class="star-label">LUX</span>
+      <span class="star-label">Lucero</span>
     </button>
-    <p class="boot-hint">Arrastra la estrella fugaz a cualquier punto del espacio · Tócala para entrar</p>
+
+    <p class="boot-hint">Arrastra a Lucero a donde quieras · Tócala para entrar a LUX</p>
   </section>
 
   <section id="intro-screen" class="screen">
@@ -667,54 +712,5 @@
       }, 1400);
     }
 
-    // Estrella fugaz real arrastrable + toque para entrar
-    const starBtn = document.getElementById("start-star-btn");
-    let isDragging = false;
-    let movedDistance = 0;
-    let offsetX = 0;
-    let offsetY = 0;
-
-    function applySavedStarPos() {
-      if (state.starPos && typeof state.starPos.left === "number" && typeof state.starPos.top === "number") {
-        starBtn.style.left = `${state.starPos.left}px`;
-        starBtn.style.top = `${state.starPos.top}px`;
-      }
-    }
-
-    function clampPos(left, top) {
-      const rect = starBtn.getBoundingClientRect();
-      const maxLeft = Math.max(6, window.innerWidth - rect.width - 6);
-      const maxTop = Math.max(6, window.innerHeight - rect.height - 6);
-      return {
-        left: Math.min(Math.max(6, left), maxLeft),
-        top: Math.min(Math.max(6, top), maxTop)
-      };
-    }
-
-    function onPointerDown(clientX, clientY) {
-      const rect = starBtn.getBoundingClientRect();
-      starBtn.style.left = `${rect.left}px`;
-      starBtn.style.top = `${rect.top}px`;
-      offsetX = clientX - rect.left;
-      offsetY = clientY - rect.top;
-      isDragging = true;
-      movedDistance = 0;
-      starBtn.classList.add("dragging");
-    }
-
-    function onPointerMove(clientX, clientY) {
-      if (!isDragging) return;
-      const next = clampPos(clientX - offsetX, clientY - offsetY);
-      const prevLeft = parseFloat(starBtn.style.left) || 0;
-      const prevTop = parseFloat(starBtn.style.top) || 0;
-      movedDistance += Math.hypot(next.left - prevLeft, next.top - prevTop);
-      starBtn.style.left = `${next.left}px`;
-      starBtn.style.top = `${next.top}px`;
-    }
-
-    function onPointerUp() {
-      if (!isDragging) return;
-      isDragging = false;
-      starBtn.classList.remove("dragging");
-      const finalLeft = parseFloat(starBtn.style.left);
-      const finalTop = parseFloat(starBtn.style.to
+    // Movimiento libre de Lucero en táctil y ratón
+    con
