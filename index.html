@@ -69,93 +69,122 @@
       display: flex;
     }
 
-    /* 1. PANTALLA INICIAL NEGRA + ESTRELLA FUGAZ A LA ALTURA DEL VOLUMEN (+) */
+    /* 1. ESPACIO PROFUNDO REAL (#000000) + ESTRELLA FUGAZ REAL ARRASTRABLE */
     #boot-screen {
-      background: #000000;
-      justify-content: center;
+      background:
+        radial-gradient(1px 1px at 14% 22%, rgba(255,255,255,0.55), transparent),
+        radial-gradient(1px 1px at 78% 16%, rgba(255,255,255,0.4), transparent),
+        radial-gradient(1.5px 1.5px at 86% 68%, rgba(186,230,253,0.45), transparent),
+        radial-gradient(1px 1px at 26% 76%, rgba(255,255,255,0.35), transparent),
+        radial-gradient(1px 1px at 58% 42%, rgba(255,255,255,0.28), transparent),
+        radial-gradient(1px 1px at 42% 88%, rgba(255,255,255,0.32), transparent),
+        #000000;
+      justify-content: flex-end;
       align-items: center;
-    }
-
-    .volume-zone {
-      position: fixed;
-      left: 0;
-      top: 32%;
-      transform: translateY(-50%);
-      display: flex;
-      align-items: center;
-      z-index: 10;
-    }
-
-    .side-rail {
-      width: 5px;
-      height: 86px;
-      background: linear-gradient(180deg, transparent, var(--accent), transparent);
-      border-radius: 0 8px 8px 0;
-      box-shadow: 0 0 14px var(--accent-glow);
-      animation: pulseRail 2.4s infinite ease-in-out;
-    }
-
-    @keyframes pulseRail {
-      0%, 100% { opacity: 0.45; transform: scaleY(0.92); }
-      50% { opacity: 1; transform: scaleY(1.05); }
+      padding-bottom: 42px;
+      position: relative;
     }
 
     .shooting-star-btn {
-      margin-left: 8px;
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid rgba(125, 211, 252, 0.35);
+      position: fixed;
+      left: 16px;
+      top: 28%;
+      background: transparent;
+      border: none;
       color: var(--text-main);
-      padding: 10px 14px;
-      border-radius: 999px;
+      padding: 14px 16px;
       display: flex;
+      flex-direction: column;
       align-items: center;
-      gap: 8px;
-      cursor: pointer;
-      font-size: 0.85rem;
-      backdrop-filter: blur(6px);
-      transition: transform 0.2s ease, background 0.2s ease;
+      gap: 4px;
+      cursor: grab;
+      touch-action: none;
+      user-select: none;
+      z-index: 20;
     }
 
-    .shooting-star-btn:active {
-      transform: scale(0.95);
+    .shooting-star-btn.dragging {
+      cursor: grabbing;
     }
 
-    .star-streak {
+    .meteor-assembly {
       position: relative;
-      width: 34px;
-      height: 14px;
-      display: inline-flex;
-      align-items: center;
+      width: 96px;
+      height: 44px;
+      transform: rotate(28deg);
+      pointer-events: none;
     }
 
-    .star-tail {
-      width: 24px;
-      height: 2px;
-      background: linear-gradient(90deg, transparent, var(--accent));
-      border-radius: 2px;
+    .meteor-trail {
+      position: absolute;
+      right: 12px;
+      top: 50%;
+      width: 74px;
+      height: 2.5px;
+      transform: translateY(-50%);
+      background: linear-gradient(
+        270deg,
+        rgba(255, 255, 255, 0.95) 0%,
+        rgba(125, 211, 252, 0.75) 35%,
+        rgba(56, 189, 248, 0.18) 75%,
+        transparent 100%
+      );
+      border-radius: 999px;
+      filter: drop-shadow(0 0 6px rgba(125, 211, 252, 0.7));
+      animation: trailPulse 1.7s infinite ease-in-out;
     }
 
-    .star-head {
-      width: 8px;
-      height: 8px;
+    .meteor-halo {
+      position: absolute;
+      right: 4px;
+      top: 50%;
+      width: 18px;
+      height: 18px;
+      transform: translateY(-50%);
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255,255,255,0.9) 0%, rgba(125,211,252,0.35) 45%, transparent 72%);
+      animation: trailPulse 1.7s infinite ease-in-out;
+    }
+
+    .meteor-core {
+      position: absolute;
+      right: 9px;
+      top: 50%;
+      width: 6px;
+      height: 6px;
+      transform: translateY(-50%);
       border-radius: 50%;
       background: #ffffff;
-      box-shadow: 0 0 10px #ffffff, 0 0 20px var(--accent);
-      animation: shootStar 1.8s infinite ease-in-out;
+      box-shadow: 0 0 8px #ffffff, 0 0 16px #e0f2fe;
     }
 
-    @keyframes shootStar {
-      0% { transform: translateX(-8px) scale(0.8); opacity: 0.5; }
-      60% { transform: translateX(4px) scale(1.15); opacity: 1; }
-      100% { transform: translateX(-8px) scale(0.8); opacity: 0.5; }
+    @keyframes trailPulse {
+      0%, 100% {
+        opacity: 0.55;
+        transform: translateY(-50%) scaleX(0.88);
+      }
+      55% {
+        opacity: 1;
+        transform: translateY(-50%) scaleX(1.06);
+      }
+    }
+
+    .star-label {
+      font-size: 0.72rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: rgba(224, 242, 254, 0.78);
+      text-shadow: 0 0 10px rgba(0, 0, 0, 0.95);
+      pointer-events: none;
     }
 
     .boot-hint {
-      color: var(--text-dim);
-      font-size: 0.8rem;
-      letter-spacing: 0.06em;
+      color: rgba(154, 164, 178, 0.72);
+      font-size: 0.76rem;
+      letter-spacing: 0.05em;
       text-align: center;
       padding: 0 24px;
+      pointer-events: none;
     }
 
     /* 2. INTRO LUX */
@@ -464,17 +493,15 @@
   <div id="dim-overlay"></div>
 
   <section id="boot-screen" class="screen active">
-    <div class="volume-zone" title="Acceso lateral superior izquierdo">
-      <div class="side-rail"></div>
-      <button class="shooting-star-btn" id="start-star-btn" aria-label="Entrar a Lux con la estrella fugaz">
-        <span class="star-streak">
-          <span class="star-tail"></span>
-          <span class="star-head"></span>
-        </span>
-        <span>Entrar</span>
-      </button>
-    </div>
-    <p class="boot-hint">Pantalla en ahorro negro puro · Toca la estrella fugaz en el borde izquierdo</p>
+    <button class="shooting-star-btn" id="start-star-btn" aria-label="Arrastrar o tocar la estrella fugaz para entrar a Lux">
+      <span class="meteor-assembly">
+        <span class="meteor-trail"></span>
+        <span class="meteor-halo"></span>
+        <span class="meteor-core"></span>
+      </span>
+      <span class="star-label">LUX</span>
+    </button>
+    <p class="boot-hint">Arrastra la estrella fugaz a cualquier punto del espacio · Tócala para entrar</p>
   </section>
 
   <section id="intro-screen" class="screen">
@@ -584,6 +611,7 @@
       user: null,
       passHash: null,
       activeAgent: "Planificador",
+      starPos: null,
       messages: [
         {
           sender: "LUX · Planificador",
@@ -627,7 +655,7 @@
       }
     }
 
-    document.getElementById("start-star-btn").addEventListener("click", () => {
+    function enterLuxFlow() {
       showScreen("intro");
       setTimeout(() => {
         if (state.user && state.passHash) {
@@ -636,73 +664,57 @@
         } else {
           showScreen("auth");
         }
-      }, 1500);
-    });
+      }, 1400);
+    }
 
-    const authFeedback = document.getElementById("auth-feedback");
+    // Estrella fugaz real arrastrable + toque para entrar
+    const starBtn = document.getElementById("start-star-btn");
+    let isDragging = false;
+    let movedDistance = 0;
+    let offsetX = 0;
+    let offsetY = 0;
 
-    document.getElementById("register-btn").addEventListener("click", async () => {
-      const u = document.getElementById("user-input").value.trim();
-      const p = document.getElementById("pass-input").value;
-      if (!u || p.length < 4) {
-        authFeedback.textContent = "Ingresa un usuario y una contraseña de al menos 4 caracteres.";
-        return;
+    function applySavedStarPos() {
+      if (state.starPos && typeof state.starPos.left === "number" && typeof state.starPos.top === "number") {
+        starBtn.style.left = `${state.starPos.left}px`;
+        starBtn.style.top = `${state.starPos.top}px`;
       }
-      state.user = u;
-      state.passHash = await hashPassword(p);
-      saveState();
-      authFeedback.textContent = "Usuario creado. Entrando a Lux...";
-      setTimeout(() => {
-        showScreen("app");
-        renderChat();
-      }, 400);
-    });
+    }
 
-    document.getElementById("login-btn").addEventListener("click", async () => {
-      const u = document.getElementById("user-input").value.trim();
-      const p = document.getElementById("pass-input").value;
-      if (!state.user || !state.passHash) {
-        authFeedback.textContent = "Primero crea un usuario con 'Crear usuario'.";
-        return;
-      }
-      const h = await hashPassword(p);
-      if (u === state.user && h === state.passHash) {
-        authFeedback.textContent = "";
-        showScreen("app");
-        renderChat();
-      } else {
-        authFeedback.textContent = "Usuario o contraseña incorrectos.";
-      }
-    });
+    function clampPos(left, top) {
+      const rect = starBtn.getBoundingClientRect();
+      const maxLeft = Math.max(6, window.innerWidth - rect.width - 6);
+      const maxTop = Math.max(6, window.innerHeight - rect.height - 6);
+      return {
+        left: Math.min(Math.max(6, left), maxLeft),
+        top: Math.min(Math.max(6, top), maxTop)
+      };
+    }
 
-    document.getElementById("logout-btn").addEventListener("click", () => {
-      stopCamera();
-      document.getElementById("pass-input").value = "";
-      showScreen("auth");
-    });
+    function onPointerDown(clientX, clientY) {
+      const rect = starBtn.getBoundingClientRect();
+      starBtn.style.left = `${rect.left}px`;
+      starBtn.style.top = `${rect.top}px`;
+      offsetX = clientX - rect.left;
+      offsetY = clientY - rect.top;
+      isDragging = true;
+      movedDistance = 0;
+      starBtn.classList.add("dragging");
+    }
 
-    document.querySelectorAll(".tab-btn").forEach(btn => {
-      btn.addEventListener("click", () => {
-        document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
-        document.querySelectorAll(".main-view").forEach(v => v.classList.remove("active"));
-        btn.classList.add("active");
-        document.getElementById(btn.dataset.tab).classList.add("active");
-      });
-    });
+    function onPointerMove(clientX, clientY) {
+      if (!isDragging) return;
+      const next = clampPos(clientX - offsetX, clientY - offsetY);
+      const prevLeft = parseFloat(starBtn.style.left) || 0;
+      const prevTop = parseFloat(starBtn.style.top) || 0;
+      movedDistance += Math.hypot(next.left - prevLeft, next.top - prevTop);
+      starBtn.style.left = `${next.left}px`;
+      starBtn.style.top = `${next.top}px`;
+    }
 
-    document.querySelectorAll("#agent-bar .chip").forEach(chip => {
-      chip.addEventListener("click", () => {
-        document.querySelectorAll("#agent-bar .chip").forEach(c => c.classList.remove("active"));
-        chip.classList.add("active");
-        state.activeAgent = chip.dataset.agent;
-        saveState();
-      });
-    });
-
-    function buildAgentReply(agent, promptText) {
-      const clean = promptText.trim();
-      if (agent === "Planificador") {
-        return `Plan para "${clean}": 1) Define el objetivo concreto. 2) Divide en pasos cortos. 3) Ejecuta y registra el resultado.`;
-      }
-      if (agent === "Arquitecto") {
-        return `Estructura sugerida para "${clean}": separa interfaz ligera, lógica de datos y módulo de res
+    function onPointerUp() {
+      if (!isDragging) return;
+      isDragging = false;
+      starBtn.classList.remove("dragging");
+      const finalLeft = parseFloat(starBtn.style.left);
+      const finalTop = parseFloat(starBtn.style.to
