@@ -10,7 +10,7 @@
       --bg-nebula: #0a1128;
       --lux-gold: #ffd166;
       --lux-cyan: #4cc9f0;
-      --glass-bg: rgba(10, 17, 40, 0.84);
+      --glass-bg: rgba(10, 17, 40, 0.86);
       --glass-border: rgba(76, 201, 240, 0.28);
       --text-main: #f1f5f9;
       --text-muted: #94a3b8;
@@ -24,7 +24,7 @@
       -webkit-tap-highlight-color: transparent;
     }
 
-    body, html {
+    html, body {
       width: 100%;
       height: 100%;
       overflow: hidden;
@@ -40,6 +40,7 @@
       width: 100%;
       height: 100%;
       z-index: 1;
+      pointer-events: none;
     }
 
     /* Título central LUX con efecto de luz */
@@ -71,23 +72,19 @@
       50% { opacity: 1; transform: scale(1.03); }
     }
 
-    /* Estrella fugaz interactiva (Lucero) */
+    /* Estrella fugaz interactiva */
     #lucero {
       position: fixed;
-      width: 54px;
-      height: 54px;
+      width: 64px;
+      height: 64px;
       border-radius: 50%;
-      z-index: 5;
-      cursor: grab;
+      z-index: 10;
+      cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: center;
       touch-action: none;
       transform: translate(-50%, -50%);
-    }
-
-    #lucero:active {
-      cursor: grabbing;
     }
 
     .lucero-core {
@@ -110,7 +107,7 @@
 
     .lucero-tail {
       position: absolute;
-      right: 26px;
+      right: 31px;
       top: 50%;
       width: 110px;
       height: 3px;
@@ -122,24 +119,12 @@
       pointer-events: none;
     }
 
-    .lucero-hint {
-      position: absolute;
-      top: 44px;
-      white-space: nowrap;
-      font-size: 0.7rem;
-      letter-spacing: 0.14em;
-      color: var(--lux-gold);
-      text-shadow: 0 0 8px rgba(0,0,0,0.9);
-      pointer-events: none;
-      opacity: 0.9;
-    }
-
     /* Modal / Interfaz de Chat de Lux */
     #chatOverlay {
       position: fixed;
       inset: 0;
-      z-index: 20;
-      background: rgba(2, 4, 10, 0.76);
+      z-index: 30;
+      background: rgba(2, 4, 10, 0.78);
       backdrop-filter: blur(10px);
       display: none;
       align-items: center;
@@ -149,12 +134,6 @@
 
     #chatOverlay.active {
       display: flex;
-      animation: fadeIn 0.25s ease;
-    }
-
-    @keyframes fadeIn {
-      from { opacity: 0; transform: scale(0.97); }
-      to { opacity: 1; transform: scale(1); }
     }
 
     .chat-window {
@@ -220,7 +199,6 @@
       background: rgba(76, 201, 240, 0.2);
     }
 
-    /* Barra de navegación interna: Chat / Contactos / Buscar / Cuenta */
     .nav-tabs {
       display: flex;
       border-bottom: 1px solid rgba(255, 255, 255, 0.08);
@@ -245,7 +223,6 @@
       background: rgba(76, 201, 240, 0.08);
     }
 
-    /* Selector de Agentes y Contactos en Chat */
     .agents-bar {
       display: flex;
       gap: 6px;
@@ -283,7 +260,6 @@
       display: flex;
     }
 
-    /* Mensajes */
     .chat-messages {
       flex: 1;
       padding: 14px;
@@ -340,7 +316,6 @@
       margin-top: 6px;
     }
 
-    /* Entrada de texto, foto y audio */
     .chat-input-area {
       padding: 10px;
       border-top: 1px solid var(--glass-border);
@@ -393,7 +368,6 @@
       cursor: pointer;
     }
 
-    /* Paneles secundarios: Contactos, Buscar, Cuenta */
     .sub-panel {
       padding: 14px;
       overflow-y: auto;
@@ -490,11 +464,10 @@
     <div class="lux-title">LUX</div>
   </div>
 
-  <!-- Estrella fugaz interactiva (Lucero) -->
+  <!-- Estrella fugaz interactiva -->
   <div id="lucero" title="Tocar para abrir chat LUX">
     <div class="lucero-tail"></div>
     <div class="lucero-core"></div>
-    <div class="lucero-hint">LUCERO</div>
   </div>
 
   <!-- Ventana de Chat LUX -->
@@ -506,16 +479,16 @@
           <span id="activeSessionLabel">LUX // SESIÓN</span>
         </div>
         <div class="top-actions">
-          <button class="icon-btn" id="exportJsonBtn" title="Descargar respaldo JSON">JSON</button>
-          <button class="icon-btn" id="closeChatBtn">Cerrar</button>
+          <button type="button" class="icon-btn" id="exportJsonBtn" title="Descargar respaldo JSON">JSON</button>
+          <button type="button" class="icon-btn" id="closeChatBtn">Cerrar</button>
         </div>
       </div>
 
       <div class="nav-tabs">
-        <button class="nav-tab active" data-tab="chat">Chat</button>
-        <button class="nav-tab" data-tab="contacts">Contactos</button>
-        <button class="nav-tab" data-tab="search">Buscar</button>
-        <button class="nav-tab" data-tab="account">Usuario</button>
+        <button type="button" class="nav-tab active" data-tab="chat">Chat</button>
+        <button type="button" class="nav-tab" data-tab="contacts">Contactos</button>
+        <button type="button" class="nav-tab" data-tab="search">Buscar</button>
+        <button type="button" class="nav-tab" data-tab="account">Usuario</button>
       </div>
 
       <!-- PANEL 1: CHAT -->
@@ -583,11 +556,12 @@
 
   <script>
     /* ==========================================
-       1. CIELO ESTRELLADO Y CONSTELACIONES REALES (INTACTO)
+       1. CIELO ESTRELLADO Y CONSTELACIONES REALES
        ========================================== */
     const canvas = document.getElementById('skyCanvas');
     const ctx = canvas.getContext('2d');
-    let width, height;
+    let width = window.innerWidth || 360;
+    let height = window.innerHeight || 640;
     let backgroundStars = [];
 
     const constellations = [
@@ -629,36 +603,39 @@
       }
     ];
 
-    function resizeCanvas() {
-      width = canvas.width = window.innerWidth;
-      height = canvas.height = window.innerHeight;
-      generateBackgroundStars();
-    }
-
     function generateBackgroundStars() {
-      const count = Math.floor((width * height) / 7000);
+      const count = Math.max(45, Math.floor((width * height) / 7000));
       backgroundStars = Array.from({ length: count }, () => ({
         x: Math.random() * width,
         y: Math.random() * height,
-        r: Math.random() * 1.4 + 0.3,
+        r: Math.random() * 1.5 + 0.4,
         alpha: Math.random() * 0.8 + 0.2,
         speed: Math.random() * 0.015 + 0.005
       }));
     }
 
+    function resizeCanvas() {
+      width = window.innerWidth || document.documentElement.clientWidth || 360;
+      height = window.innerHeight || document.documentElement.clientHeight || 640;
+      canvas.width = width;
+      canvas.height = height;
+      generateBackgroundStars();
+    }
+
     function drawSky(time) {
+      if (!ctx) return;
       ctx.clearRect(0, 0, width, height);
 
       for (const s of backgroundStars) {
-        const flicker = Math.sin(time * s.speed) * 0.25;
+        const flicker = Math.sin((time || 0) * s.speed) * 0.25;
         ctx.beginPath();
         ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(255, 255, 255, ${Math.max(0.1, Math.min(1, s.alpha + flicker))})`;
+        ctx.fillStyle = `rgba(255, 255, 255, ${Math.max(0.15, Math.min(1, s.alpha + flicker))})`;
         ctx.fill();
       }
 
       for (const c of constellations) {
-        ctx.strokeStyle = 'rgba(76, 201, 240, 0.22)';
+        ctx.strokeStyle = 'rgba(76, 201, 240, 0.24)';
         ctx.lineWidth = 1;
         for (const [a, b] of c.lines) {
           const p1 = c.stars[a];
@@ -673,12 +650,9 @@
           const sx = st.x * width;
           const sy = st.y * height;
           ctx.beginPath();
-          ctx.arc(sx, sy, 2.3, 0, Math.PI * 2);
+          ctx.arc(sx, sy, 2.4, 0, Math.PI * 2);
           ctx.fillStyle = '#e0f2fe';
-          ctx.shadowBlur = 8;
-          ctx.shadowColor = '#4cc9f0';
           ctx.fill();
-          ctx.shadowBlur = 0;
         }
       }
 
@@ -690,19 +664,35 @@
     requestAnimationFrame(drawSky);
 
     /* ==========================================
-       2. ESTRELLA FUGAZ (LUCERO): ÓRBITA + ARRASTRE + CLIC (INTACTO)
+       2. ESTRELLA FUGAZ: MOVIMIENTO + ARRASTRE + CLIC
        ========================================== */
     const lucero = document.getElementById('lucero');
-    let posX = window.innerWidth * 0.5;
-    let posY = window.innerHeight * 0.52;
+    const chatOverlay = document.getElementById('chatOverlay');
+    const chatInput = document.getElementById('chatInput');
+
+    let posX = width * 0.5;
+    let posY = height * 0.52;
     let isDragging = false;
     let dragMoved = false;
+    let startX = 0;
+    let startY = 0;
     let autoOrbit = true;
     let angle = 0;
 
-    function updateLuceroPosition() {
+    function openChat() {
+      chatOverlay.classList.add('active');
+      updateSessionHeader();
+      renderTargetsBar();
+      renderMessages();
+      renderContactsList();
+      setTimeout(() => {
+        if (chatInput) chatInput.focus();
+      }, 100);
+    }
+
+    function stepLucero() {
       if (autoOrbit && !isDragging) {
-        angle += 0.008;
+        angle += 0.012;
         const centerX = width * 0.5;
         const centerY = height * 0.52;
         const radiusX = Math.min(width * 0.34, 220);
@@ -712,23 +702,30 @@
       }
       lucero.style.left = `${posX}px`;
       lucero.style.top = `${posY}px`;
-      requestAnimationFrame(updateLuceroPosition);
+      requestAnimationFrame(stepLucero);
     }
-    requestAnimationFrame(updateLuceroPosition);
+    requestAnimationFrame(stepLucero);
 
-    function onPointerDown() {
+    function getClientCoords(e) {
+      if (e.touches && e.touches.length > 0) {
+        return { x: e.touches[0].clientX, y: e.touches[0].clientY };
+      }
+      if (e.changedTouches && e.changedTouches.length > 0) {
+        return { x: e.changedTouches[0].clientX, y: e.changedTouches[0].clientY };
+      }
+      return { x: e.clientX, y: e.clientY };
+    }
+
+    function handleStart(e) {
+      const pt = getClientCoords(e);
       isDragging = true;
       dragMoved = false;
       autoOrbit = false;
+      startX = pt.x;
+      startY = pt.y;
     }
 
-    function onPointerMove(e) {
+    function handleMove(e) {
       if (!isDragging) return;
-      dragMoved = true;
-      const clientX = e.touches ? e.touches[0].clientX : e.clientX;
-      const clientY = e.touches ? e.touches[0].clientY : e.clientY;
-      posX = Math.max(24, Math.min(width - 24, clientX));
-      posY = Math.max(24, Math.min(height - 24, clientY));
-    }
-
-   
+      const pt = getClientCoords(e);
+    
