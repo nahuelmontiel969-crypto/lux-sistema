@@ -10,7 +10,7 @@
       --bg-nebula: #0a1128;
       --lux-gold: #ffd166;
       --lux-cyan: #4cc9f0;
-      --glass-bg: rgba(10, 17, 40, 0.78);
+      --glass-bg: rgba(10, 17, 40, 0.84);
       --glass-border: rgba(76, 201, 240, 0.28);
       --text-main: #f1f5f9;
       --text-muted: #94a3b8;
@@ -64,15 +64,6 @@
         0 0 28px rgba(76, 201, 240, 0.8),
         0 0 55px rgba(255, 209, 102, 0.5);
       animation: pulseLight 4s ease-in-out infinite;
-    }
-
-    .lux-subtitle {
-      margin-top: 8px;
-      font-size: 0.78rem;
-      letter-spacing: 0.25em;
-      text-transform: uppercase;
-      color: var(--lux-cyan);
-      opacity: 0.85;
     }
 
     @keyframes pulseLight {
@@ -148,12 +139,12 @@
       position: fixed;
       inset: 0;
       z-index: 20;
-      background: rgba(2, 4, 10, 0.72);
+      background: rgba(2, 4, 10, 0.76);
       backdrop-filter: blur(10px);
       display: none;
       align-items: center;
       justify-content: center;
-      padding: 16px;
+      padding: 12px;
     }
 
     #chatOverlay.active {
@@ -168,34 +159,35 @@
 
     .chat-window {
       width: 100%;
-      max-width: 480px;
-      height: 82vh;
-      max-height: 680px;
+      max-width: 520px;
+      height: 88vh;
+      max-height: 760px;
       background: var(--glass-bg);
       border: 1px solid var(--glass-border);
       border-radius: 20px;
       display: flex;
       flex-direction: column;
       overflow: hidden;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.8), 0 0 30px rgba(76, 201, 240, 0.15);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.85), 0 0 30px rgba(76, 201, 240, 0.15);
     }
 
     .chat-top {
-      padding: 14px 18px;
+      padding: 12px 16px;
       border-bottom: 1px solid var(--glass-border);
       display: flex;
       align-items: center;
       justify-content: space-between;
-      background: rgba(6, 11, 26, 0.65);
+      background: rgba(6, 11, 26, 0.72);
+      gap: 8px;
     }
 
     .chat-top-title {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
       font-weight: 600;
-      letter-spacing: 0.15em;
-      font-size: 0.95rem;
+      letter-spacing: 0.12em;
+      font-size: 0.88rem;
     }
 
     .status-dot {
@@ -204,20 +196,23 @@
       border-radius: 50%;
       background: var(--lux-gold);
       box-shadow: 0 0 10px var(--lux-gold);
+      flex-shrink: 0;
     }
 
     .top-actions {
       display: flex;
-      gap: 8px;
+      gap: 6px;
+      align-items: center;
+      flex-wrap: wrap;
     }
 
     .icon-btn {
       background: rgba(255, 255, 255, 0.06);
       border: 1px solid rgba(255, 255, 255, 0.14);
       color: var(--text-main);
-      padding: 5px 10px;
+      padding: 5px 9px;
       border-radius: 8px;
-      font-size: 0.75rem;
+      font-size: 0.72rem;
       cursor: pointer;
     }
 
@@ -225,11 +220,36 @@
       background: rgba(76, 201, 240, 0.2);
     }
 
-    /* Selector de Agentes */
+    /* Barra de navegación interna: Chat / Contactos / Buscar / Cuenta */
+    .nav-tabs {
+      display: flex;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      background: rgba(6, 11, 26, 0.45);
+    }
+
+    .nav-tab {
+      flex: 1;
+      padding: 9px 6px;
+      text-align: center;
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      background: transparent;
+      border: none;
+      border-bottom: 2px solid transparent;
+      cursor: pointer;
+    }
+
+    .nav-tab.active {
+      color: #ffffff;
+      border-bottom-color: var(--lux-cyan);
+      background: rgba(76, 201, 240, 0.08);
+    }
+
+    /* Selector de Agentes y Contactos en Chat */
     .agents-bar {
       display: flex;
       gap: 6px;
-      padding: 10px 14px;
+      padding: 8px 12px;
       overflow-x: auto;
       border-bottom: 1px solid rgba(255, 255, 255, 0.08);
     }
@@ -237,7 +257,7 @@
     .agent-chip {
       padding: 5px 11px;
       border-radius: 999px;
-      font-size: 0.74rem;
+      font-size: 0.73rem;
       background: rgba(255, 255, 255, 0.05);
       border: 1px solid rgba(255, 255, 255, 0.12);
       color: var(--text-muted);
@@ -252,29 +272,40 @@
       color: #ffffff;
     }
 
+    .view-panel {
+      flex: 1;
+      display: none;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .view-panel.active {
+      display: flex;
+    }
+
     /* Mensajes */
     .chat-messages {
       flex: 1;
-      padding: 16px;
+      padding: 14px;
       overflow-y: auto;
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 10px;
       user-select: text;
     }
 
     .msg {
-      max-width: 84%;
-      padding: 10px 14px;
+      max-width: 85%;
+      padding: 10px 13px;
       border-radius: 14px;
-      font-size: 0.9rem;
-      line-height: 1.45;
+      font-size: 0.88rem;
+      line-height: 1.42;
       word-wrap: break-word;
     }
 
-    .msg.lux {
+    .msg.lux, .msg.contact {
       align-self: flex-start;
-      background: rgba(30, 41, 59, 0.75);
+      background: rgba(30, 41, 59, 0.78);
       border: 1px solid rgba(76, 201, 240, 0.22);
       border-bottom-left-radius: 4px;
     }
@@ -287,35 +318,68 @@
     }
 
     .msg-meta {
-      font-size: 0.68rem;
+      font-size: 0.66rem;
       color: var(--lux-gold);
       margin-bottom: 4px;
       letter-spacing: 0.06em;
       text-transform: uppercase;
     }
 
-    /* Entrada de texto */
-    .chat-input-area {
-      padding: 12px;
-      border-top: 1px solid var(--glass-border);
-      display: flex;
-      gap: 8px;
-      background: rgba(6, 11, 26, 0.8);
+    .msg img {
+      max-width: 100%;
+      max-height: 220px;
+      border-radius: 10px;
+      margin-top: 6px;
+      display: block;
     }
 
-    .chat-input-area input {
+    .msg audio {
+      width: 100%;
+      max-width: 250px;
+      height: 36px;
+      margin-top: 6px;
+    }
+
+    /* Entrada de texto, foto y audio */
+    .chat-input-area {
+      padding: 10px;
+      border-top: 1px solid var(--glass-border);
+      display: flex;
+      gap: 6px;
+      align-items: center;
+      background: rgba(6, 11, 26, 0.85);
+    }
+
+    .chat-input-area input[type="text"] {
       flex: 1;
+      min-width: 0;
       background: rgba(255, 255, 255, 0.06);
       border: 1px solid rgba(255, 255, 255, 0.15);
       border-radius: 12px;
-      padding: 10px 14px;
+      padding: 9px 12px;
       color: #ffffff;
-      font-size: 0.92rem;
+      font-size: 0.88rem;
       outline: none;
     }
 
-    .chat-input-area input:focus {
+    .chat-input-area input[type="text"]:focus {
       border-color: var(--lux-cyan);
+    }
+
+    .media-btn {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: var(--text-main);
+      border-radius: 10px;
+      padding: 8px 10px;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+
+    .media-btn.recording {
+      background: rgba(239, 68, 68, 0.35);
+      border-color: #ef4444;
+      color: #fecaca;
     }
 
     .send-btn {
@@ -323,9 +387,98 @@
       color: #03050c;
       border: none;
       border-radius: 12px;
-      padding: 0 16px;
+      padding: 9px 14px;
       font-weight: 600;
+      font-size: 0.85rem;
       cursor: pointer;
+    }
+
+    /* Paneles secundarios: Contactos, Buscar, Cuenta */
+    .sub-panel {
+      padding: 14px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      user-select: text;
+    }
+
+    .card-box {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 14px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .card-box h4 {
+      font-size: 0.82rem;
+      color: var(--lux-gold);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .field-input {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: 10px;
+      padding: 8px 11px;
+      color: #ffffff;
+      font-size: 0.86rem;
+      outline: none;
+      width: 100%;
+    }
+
+    .field-input:focus {
+      border-color: var(--lux-cyan);
+    }
+
+    .primary-btn {
+      background: var(--lux-cyan);
+      color: #03050c;
+      border: none;
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-weight: 600;
+      font-size: 0.82rem;
+      cursor: pointer;
+    }
+
+    .secondary-btn {
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--text-main);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 10px;
+      padding: 7px 11px;
+      font-size: 0.8rem;
+      cursor: pointer;
+    }
+
+    .contact-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 9px 11px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      font-size: 0.84rem;
+    }
+
+    .search-result {
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(76, 201, 240, 0.18);
+      font-size: 0.83rem;
+    }
+
+    .muted-note {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      line-height: 1.35;
     }
   </style>
 </head>
@@ -335,7 +488,6 @@
 
   <div class="lux-header">
     <div class="lux-title">LUX</div>
-    <div class="lux-subtitle">Toca la estrella fugaz para entrar</div>
   </div>
 
   <!-- Estrella fugaz interactiva (Lucero) -->
@@ -351,7 +503,7 @@
       <div class="chat-top">
         <div class="chat-top-title">
           <span class="status-dot"></span>
-          <span>LUX // NÚCLEO</span>
+          <span id="activeSessionLabel">LUX // SESIÓN</span>
         </div>
         <div class="top-actions">
           <button class="icon-btn" id="exportJsonBtn" title="Descargar respaldo JSON">JSON</button>
@@ -359,54 +511,106 @@
         </div>
       </div>
 
-      <div class="agents-bar" id="agentsBar">
-        <button class="agent-chip active" data-agent="Núcleo LUX">Núcleo</button>
-        <button class="agent-chip" data-agent="Planificador">Planificador</button>
-        <button class="agent-chip" data-agent="Arquitecto">Arquitecto</button>
-        <button class="agent-chip" data-agent="Automatizador">Automatizador</button>
-        <button class="agent-chip" data-agent="Ahorro">Ahorro</button>
+      <div class="nav-tabs">
+        <button class="nav-tab active" data-tab="chat">Chat</button>
+        <button class="nav-tab" data-tab="contacts">Contactos</button>
+        <button class="nav-tab" data-tab="search">Buscar</button>
+        <button class="nav-tab" data-tab="account">Usuario</button>
       </div>
 
-      <div class="chat-messages" id="chatMessages"></div>
+      <!-- PANEL 1: CHAT -->
+      <div class="view-panel active" id="panel-chat">
+        <div class="agents-bar" id="targetsBar"></div>
 
-      <form class="chat-input-area" id="chatForm">
-        <input type="text" id="chatInput" placeholder="Escribe una orden para LUX..." autocomplete="off" />
-        <button type="submit" class="send-btn">Enviar</button>
-      </form>
+        <div class="chat-messages" id="chatMessages"></div>
+
+        <form class="chat-input-area" id="chatForm">
+          <input type="file" id="photoInput" accept="image/*" style="display:none;" />
+          <button type="button" class="media-btn" id="photoBtn" title="Enviar foto">📷</button>
+          <button type="button" class="media-btn" id="audioBtn" title="Grabar/enviar audio">🎙️</button>
+          <input type="text" id="chatInput" placeholder="Escribe un mensaje o habla..." autocomplete="off" />
+          <button type="submit" class="send-btn">Enviar</button>
+        </form>
+      </div>
+
+      <!-- PANEL 2: CONTACTOS -->
+      <div class="view-panel" id="panel-contacts">
+        <div class="sub-panel">
+          <div class="card-box">
+            <h4>Agregar contacto</h4>
+            <input type="text" class="field-input" id="contactNameInput" placeholder="Nombre (ej. Mi mujer)" />
+            <input type="text" class="field-input" id="contactAliasInput" placeholder="Usuario o relación (ej. Esposa)" />
+            <button type="button" class="primary-btn" id="addContactBtn">Guardar contacto</button>
+          </div>
+          <div class="card-box">
+            <h4>Lista de contactos</h4>
+            <div id="contactsList" style="display:flex; flex-direction:column; gap:8px;"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PANEL 3: BUSCAR INFORMACIÓN -->
+      <div class="view-panel" id="panel-search">
+        <div class="sub-panel">
+          <div class="card-box">
+            <h4>Buscar información en LUX</h4>
+            <input type="text" class="field-input" id="searchQueryInput" placeholder="Buscar en mensajes, contactos o notas..." />
+            <button type="button" class="primary-btn" id="runSearchBtn">Buscar</button>
+          </div>
+          <div id="searchResults" style="display:flex; flex-direction:column; gap:8px;"></div>
+        </div>
+      </div>
+
+      <!-- PANEL 4: USUARIO Y CONTRASEÑA -->
+      <div class="view-panel" id="panel-account">
+        <div class="sub-panel">
+          <div class="card-box">
+            <h4>Iniciar sesión (Usuario y contraseña)</h4>
+            <p class="muted-note">Cada persona (tú o tu mujer) puede crear o entrar con su usuario y contraseña en este dispositivo.</p>
+            <input type="text" class="field-input" id="loginUserInput" placeholder="Usuario (ej. nahuel o mi_mujer)" />
+            <input type="password" class="field-input" id="loginPassInput" placeholder="Contraseña" />
+            <div style="display:flex; gap:8px;">
+              <button type="button" class="primary-btn" id="loginBtn" style="flex:1;">Entrar</button>
+              <button type="button" class="secondary-btn" id="registerBtn" style="flex:1;">Crear cuenta</button>
+            </div>
+            <div id="authStatus" class="muted-note"></div>
+          </div>
+        </div>
+      </div>
+
     </div>
   </div>
 
   <script>
     /* ==========================================
-       1. CIELO ESTRELLADO Y CONSTELACIONES REALES
+       1. CIELO ESTRELLADO Y CONSTELACIONES REALES (INTACTO)
        ========================================== */
     const canvas = document.getElementById('skyCanvas');
     const ctx = canvas.getContext('2d');
     let width, height;
     let backgroundStars = [];
 
-    // Coordenadas normalizadas (0 a 1) de constelaciones reales
     const constellations = [
       {
         name: 'Orión',
         stars: [
-          { x: 0.22, y: 0.36 }, // Betelgeuse
-          { x: 0.30, y: 0.38 }, // Bellatrix
-          { x: 0.25, y: 0.47 }, // Alnitak
-          { x: 0.265, y: 0.475 }, // Alnilam
-          { x: 0.28, y: 0.48 }, // Mintaka
-          { x: 0.21, y: 0.58 }, // Saiph
-          { x: 0.31, y: 0.57 }  // Rigel
+          { x: 0.22, y: 0.36 },
+          { x: 0.30, y: 0.38 },
+          { x: 0.25, y: 0.47 },
+          { x: 0.265, y: 0.475 },
+          { x: 0.28, y: 0.48 },
+          { x: 0.21, y: 0.58 },
+          { x: 0.31, y: 0.57 }
         ],
         lines: [[0,1],[0,2],[1,4],[2,3],[3,4],[2,5],[4,6],[5,6]]
       },
       {
         name: 'Cruz del Sur',
         stars: [
-          { x: 0.76, y: 0.34 }, // Gacrux
-          { x: 0.76, y: 0.48 }, // Acrux
-          { x: 0.71, y: 0.40 }, // MaiMostrar
-          { x: 0.81, y: 0.41 }  // Mimosa
+          { x: 0.76, y: 0.34 },
+          { x: 0.76, y: 0.48 },
+          { x: 0.71, y: 0.40 },
+          { x: 0.81, y: 0.41 }
         ],
         lines: [[0,1],[2,3]]
       },
@@ -445,7 +649,6 @@
     function drawSky(time) {
       ctx.clearRect(0, 0, width, height);
 
-      // Estrellas de fondo titilantes
       for (const s of backgroundStars) {
         const flicker = Math.sin(time * s.speed) * 0.25;
         ctx.beginPath();
@@ -454,7 +657,6 @@
         ctx.fill();
       }
 
-      // Constelaciones reales (líneas y estrellas principales)
       for (const c of constellations) {
         ctx.strokeStyle = 'rgba(76, 201, 240, 0.22)';
         ctx.lineWidth = 1;
@@ -488,7 +690,7 @@
     requestAnimationFrame(drawSky);
 
     /* ==========================================
-       2. ESTRELLA FUGAZ (LUCERO): ÓRBITA + ARRASTRE + CLIC
+       2. ESTRELLA FUGAZ (LUCERO): ÓRBITA + ARRASTRE + CLIC (INTACTO)
        ========================================== */
     const lucero = document.getElementById('lucero');
     let posX = window.innerWidth * 0.5;
@@ -514,7 +716,7 @@
     }
     requestAnimationFrame(updateLuceroPosition);
 
-    function onPointerDown(e) {
+    function onPointerDown() {
       isDragging = true;
       dragMoved = false;
       autoOrbit = false;
@@ -529,107 +731,4 @@
       posY = Math.max(24, Math.min(height - 24, clientY));
     }
 
-    function onPointerUp() {
-      if (!isDragging) return;
-      isDragging = false;
-      // Si fue toque/clic sin arrastrar, abre el chat de LUX
-      if (!dragMoved) {
-        openChat();
-      }
-    }
-
-    lucero.addEventListener('mousedown', onPointerDown);
-    window.addEventListener('mousemove', onPointerMove);
-    window.addEventListener('mouseup', onPointerUp);
-
-    lucero.addEventListener('touchstart', onPointerDown, { passive: true });
-    window.addEventListener('touchmove', onPointerMove, { passive: true });
-    window.addEventListener('touchend', onPointerUp);
-
-    /* ==========================================
-       3. SISTEMA DE CHAT LUX Y RESPALDO JSON
-       ========================================== */
-    const chatOverlay = document.getElementById('chatOverlay');
-    const closeChatBtn = document.getElementById('closeChatBtn');
-    const chatMessages = document.getElementById('chatMessages');
-    const chatForm = document.getElementById('chatForm');
-    const chatInput = document.getElementById('chatInput');
-    const agentsBar = document.getElementById('agentsBar');
-    const exportJsonBtn = document.getElementById('exportJsonBtn');
-
-    let currentAgent = 'Núcleo LUX';
-    let history = JSON.parse(localStorage.getItem('lux_chat_history') || '[]');
-
-    function renderMessages() {
-      chatMessages.innerHTML = '';
-      if (history.length === 0) {
-        addMessage('Núcleo LUX', 'Enlace estelar activo. Lucero conectado. ¿Qué orden deseas ejecutar?', false);
-        return;
-      }
-      for (const item of history) {
-        const div = document.createElement('div');
-        div.className = `msg ${item.role}`;
-        div.innerHTML = `<div class="msg-meta">${item.agent}</div><div>${item.text}</div>`;
-        chatMessages.appendChild(div);
-      }
-      chatMessages.scrollTop = chatMessages.scrollHeight;
-    }
-
-    function addMessage(agent, text, save = true) {
-      const role = agent === 'Usuario' ? 'user' : 'lux';
-      if (save) {
-        history.push({ agent, text, role, timestamp: new Date().toISOString() });
-        localStorage.setItem('lux_chat_history', JSON.stringify(history));
-      }
-      renderMessages();
-    }
-
-    function openChat() {
-      chatOverlay.classList.add('active');
-      renderMessages();
-      setTimeout(() => chatInput.focus(), 100);
-    }
-
-    closeChatBtn.addEventListener('click', () => {
-      chatOverlay.classList.remove('active');
-    });
-
-    agentsBar.addEventListener('click', (e) => {
-      if (!e.target.classList.contains('agent-chip')) return;
-      document.querySelectorAll('.agent-chip').forEach(c => c.classList.remove('active'));
-      e.target.classList.add('active');
-      currentAgent = e.target.dataset.agent;
-      addMessage(currentAgent, `Módulo ${currentAgent} en línea y listo.`);
-    });
-
-    chatForm.addEventListener('submit', (e) => {
-      e.preventDefault();
-      const text = chatInput.value.trim();
-      if (!text) return;
-      addMessage('Usuario', text);
-      chatInput.value = '';
-
-      setTimeout(() => {
-        const responses = {
-          'Núcleo LUX': `Orden recibida por Núcleo LUX: "${text}". Sincronizando estado en memoria local.`,
-          'Planificador': `Ruta trazada para: "${text}". Prioridad asignada y dividida en pasos ejecutables.`,
-          'Arquitecto': `Estructura validada para "${text}". Sin conflictos de integridad.`,
-          'Automatizador': `Tarea "${text}" encolada para ejecución autónoma.`,
-          'Ahorro': `Modo de bajo consumo activo. Procesando "${text}" con uso mínimo de recursos.`
-        };
-        addMessage(currentAgent, responses[currentAgent] || responses['Núcleo LUX']);
-      }, 350);
-    });
-
-    exportJsonBtn.addEventListener('click', () => {
-      const blob = new Blob([JSON.stringify({ system: 'LUX', exportedAt: new Date().toISOString(), history }, null, 2)], { type: 'application/json' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = `lux_backup_${Date.now()}.json`;
-      a.click();
-      URL.revokeObjectURL(url);
-    });
-  </script>
-</body>
-</html>
+   
