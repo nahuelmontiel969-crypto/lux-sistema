@@ -2,399 +2,634 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Lux</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>LUX — Sistema Estelar</title>
   <style>
+    :root {
+      --bg-deep: #03050c;
+      --bg-nebula: #0a1128;
+      --lux-gold: #ffd166;
+      --lux-cyan: #4cc9f0;
+      --glass-bg: rgba(10, 17, 40, 0.78);
+      --glass-border: rgba(76, 201, 240, 0.28);
+      --text-main: #f1f5f9;
+      --text-muted: #94a3b8;
+    }
+
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
     }
 
-    html, body {
+    body, html {
       width: 100%;
       height: 100%;
       overflow: hidden;
-      background: #040711;
-      color: #f4f7ff;
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: radial-gradient(circle at 50% 45%, var(--bg-nebula) 0%, var(--bg-deep) 80%);
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      color: var(--text-main);
     }
 
-    #sky {
+    /* Canvas del cielo y constelaciones */
+    #skyCanvas {
       position: fixed;
       inset: 0;
       width: 100%;
       height: 100%;
-      display: block;
+      z-index: 1;
     }
 
-    .overlay {
-      position: relative;
+    /* Título central LUX con efecto de luz */
+    .lux-header {
+      position: fixed;
+      top: 14%;
+      left: 50%;
+      transform: translateX(-50%);
       z-index: 2;
-      width: 100%;
-      height: 100%;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
       text-align: center;
-      padding: 24px;
       pointer-events: none;
     }
 
-    .brand-title {
-      font-size: clamp(3.2rem, 11vw, 7.5rem);
-      font-weight: 700;
-      letter-spacing: 0.14em;
-      text-transform: none;
+    .lux-title {
+      font-size: clamp(2.8rem, 8vw, 4.5rem);
+      font-weight: 300;
+      letter-spacing: 0.45em;
+      padding-left: 0.45em;
       color: #ffffff;
-      text-shadow: 0 0 28px rgba(145, 195, 255, 0.35), 0 4px 24px rgba(0, 0, 0, 0.85);
-      user-select: none;
+      text-shadow:
+        0 0 12px rgba(255, 255, 255, 0.9),
+        0 0 28px rgba(76, 201, 240, 0.8),
+        0 0 55px rgba(255, 209, 102, 0.5);
+      animation: pulseLight 4s ease-in-out infinite;
     }
 
-    .controls {
+    .lux-subtitle {
+      margin-top: 8px;
+      font-size: 0.78rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--lux-cyan);
+      opacity: 0.85;
+    }
+
+    @keyframes pulseLight {
+      0%, 100% { opacity: 0.88; transform: scale(1); }
+      50% { opacity: 1; transform: scale(1.03); }
+    }
+
+    /* Estrella fugaz interactiva (Lucero) */
+    #lucero {
       position: fixed;
-      bottom: 20px;
-      right: 20px;
-      z-index: 3;
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      z-index: 5;
+      cursor: grab;
       display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      touch-action: none;
+      transform: translate(-50%, -50%);
     }
 
-    button {
-      background: rgba(12, 20, 38, 0.72);
-      color: #dce8ff;
-      border: 1px solid rgba(160, 198, 255, 0.28);
+    #lucero:active {
+      cursor: grabbing;
+    }
+
+    .lucero-core {
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: #ffffff;
+      box-shadow:
+        0 0 12px 4px #ffffff,
+        0 0 26px 8px var(--lux-gold),
+        0 0 48px 14px var(--lux-cyan);
+      position: relative;
+      z-index: 2;
+      transition: transform 0.2s ease;
+    }
+
+    #lucero:hover .lucero-core {
+      transform: scale(1.25);
+    }
+
+    .lucero-tail {
+      position: absolute;
+      right: 26px;
+      top: 50%;
+      width: 110px;
+      height: 3px;
+      transform-origin: right center;
+      transform: translateY(-50%) rotate(-18deg);
+      background: linear-gradient(90deg, rgba(76,201,240,0) 0%, rgba(76,201,240,0.45) 55%, rgba(255,255,255,0.95) 100%);
       border-radius: 999px;
-      padding: 8px 14px;
-      font-size: 0.82rem;
-      cursor: pointer;
-      backdrop-filter: blur(8px);
-      transition: background 0.2s ease, border-color 0.2s ease;
+      filter: blur(0.6px);
+      pointer-events: none;
     }
 
-    button:hover {
-      background: rgba(25, 40, 74, 0.88);
-      border-color: rgba(185, 215, 255, 0.55);
+    .lucero-hint {
+      position: absolute;
+      top: 44px;
+      white-space: nowrap;
+      font-size: 0.7rem;
+      letter-spacing: 0.14em;
+      color: var(--lux-gold);
+      text-shadow: 0 0 8px rgba(0,0,0,0.9);
+      pointer-events: none;
+      opacity: 0.9;
+    }
+
+    /* Modal / Interfaz de Chat de Lux */
+    #chatOverlay {
+      position: fixed;
+      inset: 0;
+      z-index: 20;
+      background: rgba(2, 4, 10, 0.72);
+      backdrop-filter: blur(10px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    #chatOverlay.active {
+      display: flex;
+      animation: fadeIn 0.25s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: scale(0.97); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    .chat-window {
+      width: 100%;
+      max-width: 480px;
+      height: 82vh;
+      max-height: 680px;
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      border-radius: 20px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.8), 0 0 30px rgba(76, 201, 240, 0.15);
+    }
+
+    .chat-top {
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--glass-border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: rgba(6, 11, 26, 0.65);
+    }
+
+    .chat-top-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      font-size: 0.95rem;
+    }
+
+    .status-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--lux-gold);
+      box-shadow: 0 0 10px var(--lux-gold);
+    }
+
+    .top-actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    .icon-btn {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: var(--text-main);
+      padding: 5px 10px;
+      border-radius: 8px;
+      font-size: 0.75rem;
+      cursor: pointer;
+    }
+
+    .icon-btn:hover {
+      background: rgba(76, 201, 240, 0.2);
+    }
+
+    /* Selector de Agentes */
+    .agents-bar {
+      display: flex;
+      gap: 6px;
+      padding: 10px 14px;
+      overflow-x: auto;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .agent-chip {
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: var(--text-muted);
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.2s;
+    }
+
+    .agent-chip.active {
+      background: rgba(76, 201, 240, 0.18);
+      border-color: var(--lux-cyan);
+      color: #ffffff;
+    }
+
+    /* Mensajes */
+    .chat-messages {
+      flex: 1;
+      padding: 16px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      user-select: text;
+    }
+
+    .msg {
+      max-width: 84%;
+      padding: 10px 14px;
+      border-radius: 14px;
+      font-size: 0.9rem;
+      line-height: 1.45;
+      word-wrap: break-word;
+    }
+
+    .msg.lux {
+      align-self: flex-start;
+      background: rgba(30, 41, 59, 0.75);
+      border: 1px solid rgba(76, 201, 240, 0.22);
+      border-bottom-left-radius: 4px;
+    }
+
+    .msg.user {
+      align-self: flex-end;
+      background: linear-gradient(135deg, rgba(76, 201, 240, 0.28), rgba(59, 130, 246, 0.32));
+      border: 1px solid rgba(76, 201, 240, 0.4);
+      border-bottom-right-radius: 4px;
+    }
+
+    .msg-meta {
+      font-size: 0.68rem;
+      color: var(--lux-gold);
+      margin-bottom: 4px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    /* Entrada de texto */
+    .chat-input-area {
+      padding: 12px;
+      border-top: 1px solid var(--glass-border);
+      display: flex;
+      gap: 8px;
+      background: rgba(6, 11, 26, 0.8);
+    }
+
+    .chat-input-area input {
+      flex: 1;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: 12px;
+      padding: 10px 14px;
+      color: #ffffff;
+      font-size: 0.92rem;
+      outline: none;
+    }
+
+    .chat-input-area input:focus {
+      border-color: var(--lux-cyan);
+    }
+
+    .send-btn {
+      background: var(--lux-cyan);
+      color: #03050c;
+      border: none;
+      border-radius: 12px;
+      padding: 0 16px;
+      font-weight: 600;
+      cursor: pointer;
     }
   </style>
 </head>
 <body>
-  <canvas id="sky"></canvas>
 
-  <main class="overlay">
-    <h1 class="brand-title">Lux</h1>
-  </main>
+  <canvas id="skyCanvas"></canvas>
 
-  <div class="controls">
-    <button id="toggleLines" type="button">Líneas: ON</button>
-    <button id="toggleLabels" type="button">Nombres: ON</button>
-    <button id="toggleMotion" type="button">Movimiento: ON</button>
+  <div class="lux-header">
+    <div class="lux-title">LUX</div>
+    <div class="lux-subtitle">Toca la estrella fugaz para entrar</div>
+  </div>
+
+  <!-- Estrella fugaz interactiva (Lucero) -->
+  <div id="lucero" title="Tocar para abrir chat LUX">
+    <div class="lucero-tail"></div>
+    <div class="lucero-core"></div>
+    <div class="lucero-hint">LUCERO</div>
+  </div>
+
+  <!-- Ventana de Chat LUX -->
+  <div id="chatOverlay">
+    <div class="chat-window">
+      <div class="chat-top">
+        <div class="chat-top-title">
+          <span class="status-dot"></span>
+          <span>LUX // NÚCLEO</span>
+        </div>
+        <div class="top-actions">
+          <button class="icon-btn" id="exportJsonBtn" title="Descargar respaldo JSON">JSON</button>
+          <button class="icon-btn" id="closeChatBtn">Cerrar</button>
+        </div>
+      </div>
+
+      <div class="agents-bar" id="agentsBar">
+        <button class="agent-chip active" data-agent="Núcleo LUX">Núcleo</button>
+        <button class="agent-chip" data-agent="Planificador">Planificador</button>
+        <button class="agent-chip" data-agent="Arquitecto">Arquitecto</button>
+        <button class="agent-chip" data-agent="Automatizador">Automatizador</button>
+        <button class="agent-chip" data-agent="Ahorro">Ahorro</button>
+      </div>
+
+      <div class="chat-messages" id="chatMessages"></div>
+
+      <form class="chat-input-area" id="chatForm">
+        <input type="text" id="chatInput" placeholder="Escribe una orden para LUX..." autocomplete="off" />
+        <button type="submit" class="send-btn">Enviar</button>
+      </form>
+    </div>
   </div>
 
   <script>
-    const canvas = document.getElementById("sky");
-    const ctx = canvas.getContext("2d");
+    /* ==========================================
+       1. CIELO ESTRELLADO Y CONSTELACIONES REALES
+       ========================================== */
+    const canvas = document.getElementById('skyCanvas');
+    const ctx = canvas.getContext('2d');
+    let width, height;
+    let backgroundStars = [];
 
-    let showLines = true;
-    let showLabels = true;
-    let isMoving = true;
-    let width = 0;
-    let height = 0;
-    let time = 0;
-
-    // Coordenadas normalizadas (-1 a 1 alrededor del centro) pensadas para verse limpias en pantalla
-    // Incluye Cinturón de Orión (Alnitak, Alnilam, Mintaka) y constelaciones reales conocidas
-    const CONSTELLATIONS = [
+    // Coordenadas normalizadas (0 a 1) de constelaciones reales
+    const constellations = [
       {
-        name: "Orión (Cinturón y cuerpo)",
+        name: 'Orión',
         stars: [
-          { id: "betelgeuse", x: -0.14, y: -0.18, mag: 0.5, label: "Betelgeuse" },
-          { id: "bellatrix",  x: -0.01, y: -0.16, mag: 1.6, label: "Bellatrix" },
-          { id: "alnitak",    x: -0.11, y: -0.02, mag: 1.7, label: "Alnitak" },
-          { id: "alnilam",    x: -0.075, y: -0.01, mag: 1.7, label: "Alnilam" },
-          { id: "mintaka",    x: -0.04, y: 0.0,   mag: 2.2, label: "Mintaka" },
-          { id: "saiph",      x: -0.13, y: 0.14,  mag: 2.1, label: "Saiph" },
-          { id: "rigel",      x: -0.01, y: 0.15,  mag: 0.1, label: "Rigel" }
+          { x: 0.22, y: 0.36 }, // Betelgeuse
+          { x: 0.30, y: 0.38 }, // Bellatrix
+          { x: 0.25, y: 0.47 }, // Alnitak
+          { x: 0.265, y: 0.475 }, // Alnilam
+          { x: 0.28, y: 0.48 }, // Mintaka
+          { x: 0.21, y: 0.58 }, // Saiph
+          { x: 0.31, y: 0.57 }  // Rigel
         ],
-        lines: [
-          ["betelgeuse", "bellatrix"],
-          ["betelgeuse", "alnitak"],
-          ["bellatrix", "mintaka"],
-          ["alnitak", "alnilam"],
-          ["alnilam", "mintaka"],
-          ["alnitak", "saiph"],
-          ["mintaka", "rigel"],
-          ["saiph", "rigel"]
-        ],
-        beltHighlight: ["alnitak", "alnilam", "mintaka"]
+        lines: [[0,1],[0,2],[1,4],[2,3],[3,4],[2,5],[4,6],[5,6]]
       },
       {
-        name: "Can Mayor",
+        name: 'Cruz del Sur',
         stars: [
-          { id: "sirius",  x: 0.06,  y: 0.19, mag: -1.4, label: "Sirio" },
-          { id: "mirzam",  x: 0.02,  y: 0.16, mag: 2.0 },
-          { id: "wezen",   x: 0.10,  y: 0.27, mag: 1.8 },
-          { id: "adhara",  x: 0.13,  y: 0.24, mag: 1.5 },
-          { id: "aludra",  x: 0.16,  y: 0.30, mag: 2.4 }
+          { x: 0.76, y: 0.34 }, // Gacrux
+          { x: 0.76, y: 0.48 }, // Acrux
+          { x: 0.71, y: 0.40 }, // MaiMostrar
+          { x: 0.81, y: 0.41 }  // Mimosa
         ],
-        lines: [
-          ["mirzam", "sirius"],
-          ["sirius", "wezen"],
-          ["wezen", "adhara"],
-          ["adhara", "aludra"]
-        ]
+        lines: [[0,1],[2,3]]
       },
       {
-        name: "Tauro",
+        name: 'Osa Mayor',
         stars: [
-          { id: "aldebaran", x: -0.24, y: -0.11, mag: 0.9, label: "Aldebarán" },
-          { id: "hyades1",   x: -0.21, y: -0.09, mag: 3.5 },
-          { id: "hyades2",   x: -0.20, y: -0.12, mag: 3.6 },
-          { id: "elnath",    x: -0.20, y: -0.24, mag: 1.7, label: "Elnath" },
-          { id: "zetatau",   x: -0.15, y: -0.10, mag: 3.0 }
+          { x: 0.55, y: 0.68 },
+          { x: 0.61, y: 0.66 },
+          { x: 0.66, y: 0.69 },
+          { x: 0.71, y: 0.72 },
+          { x: 0.72, y: 0.79 },
+          { x: 0.80, y: 0.78 },
+          { x: 0.81, y: 0.71 }
         ],
-        lines: [
-          ["aldebaran", "hyades1"],
-          ["hyades1", "hyades2"],
-          ["hyades2", "elnath"],
-          ["hyades1", "zetatau"]
-        ]
-      },
-      {
-        name: "Cruz del Sur",
-        stars: [
-          { id: "acrux",   x: 0.28, y: 0.25, mag: 0.8, label: "Acrux" },
-          { id: "mimosa",  x: 0.33, y: 0.18, mag: 1.3, label: "Mimosa" },
-          { id: "gacrux",  x: 0.27, y: 0.12, mag: 1.6, label: "Gacrux" },
-          { id: "imacrux", x: 0.23, y: 0.19, mag: 2.8 }
-        ],
-        lines: [
-          ["acrux", "gacrux"],
-          ["imacrux", "mimosa"]
-        ]
-      },
-      {
-        name: "Casiopea",
-        stars: [
-          { id: "caph",     x: -0.34, y: -0.28, mag: 2.3 },
-          { id: "schedar",  x: -0.29, y: -0.32, mag: 2.2, label: "Casiopea" },
-          { id: "gammaCas", x: -0.25, y: -0.27, mag: 2.4 },
-          { id: "ruchbah",  x: -0.20, y: -0.31, mag: 2.7 },
-          { id: "segin",    x: -0.16, y: -0.26, mag: 3.4 }
-        ],
-        lines: [
-          ["caph", "schedar"],
-          ["schedar", "gammaCas"],
-          ["gammaCas", "ruchbah"],
-          ["ruchbah", "segin"]
-        ]
-      },
-      {
-        name: "Osa Mayor",
-        stars: [
-          { id: "dubhe",   x: 0.20, y: -0.28, mag: 1.8, label: "Osa Mayor" },
-          { id: "merak",   x: 0.21, y: -0.22, mag: 2.4 },
-          { id: "phecda",  x: 0.27, y: -0.21, mag: 2.4 },
-          { id: "megrez",  x: 0.27, y: -0.26, mag: 3.3 },
-          { id: "alioth",  x: 0.32, y: -0.27, mag: 1.8 },
-          { id: "mizar",   x: 0.37, y: -0.28, mag: 2.1 },
-          { id: "alkaid",  x: 0.42, y: -0.31, mag: 1.9 }
-        ],
-        lines: [
-          ["dubhe", "merak"],
-          ["merak", "phecda"],
-          ["phecda", "megrez"],
-          ["megrez", "dubhe"],
-          ["megrez", "alioth"],
-          ["alioth", "mizar"],
-          ["mizar", "alkaid"]
-        ]
-      },
-      {
-        name: "Leo",
-        stars: [
-          { id: "regulus", x: 0.14, y: -0.08, mag: 1.4, label: "Régulo" },
-          { id: "algieba", x: 0.16, y: -0.15, mag: 2.0 },
-          { id: "zosma",   x: 0.23, y: -0.12, mag: 2.6 },
-          { id: "denebola",x: 0.28, y: -0.07, mag: 2.1, label: "Denébola" }
-        ],
-        lines: [
-          ["regulus", "algieba"],
-          ["algieba", "zosma"],
-          ["zosma", "denebola"],
-          ["regulus", "zosma"]
-        ]
-      },
-      {
-        name: "Escorpio",
-        stars: [
-          { id: "antares", x: 0.34, y: 0.04, mag: 1.0, label: "Antares" },
-          { id: "graffias",x: 0.31, y: -0.03, mag: 2.6 },
-          { id: "dschubba",x: 0.34, y: -0.02, mag: 2.3 },
-          { id: "sargas",  x: 0.39, y: 0.11, mag: 1.9 },
-          { id: "shaula",  x: 0.43, y: 0.09, mag: 1.6 }
-        ],
-        lines: [
-          ["graffias", "dschubba"],
-          ["dschubba", "antares"],
-          ["antares", "sargas"],
-          ["sargas", "shaula"]
-        ]
+        lines: [[0,1],[1,2],[2,3],[3,4],[4,5],[5,6],[6,3]]
       }
     ];
 
-    // Campo de estrellas de fondo generales
-    const bgStars = Array.from({ length: 240 }, () => ({
-      x: Math.random(),
-      y: Math.random(),
-      r: Math.random() * 1.4 + 0.35,
-      twinkleSpeed: Math.random() * 2 + 0.6,
-      phase: Math.random() * Math.PI * 2
-    }));
-
-    function resize() {
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      width = window.innerWidth;
-      height = window.innerHeight;
-      canvas.width = Math.floor(width * dpr);
-      canvas.height = Math.floor(height * dpr);
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    function resizeCanvas() {
+      width = canvas.width = window.innerWidth;
+      height = canvas.height = window.innerHeight;
+      generateBackgroundStars();
     }
 
-    function projectStar(sx, sy, angle, driftX, driftY) {
-      const scale = Math.min(width, height) * 1.15;
-      const cos = Math.cos(angle);
-      const sin = Math.sin(angle);
-      const rx = sx * cos - sy * sin;
-      const ry = sx * sin + sy * cos;
-
-      return {
-        x: width * 0.5 + rx * scale + driftX,
-        y: height * 0.5 + ry * scale + driftY
-      };
+    function generateBackgroundStars() {
+      const count = Math.floor((width * height) / 7000);
+      backgroundStars = Array.from({ length: count }, () => ({
+        x: Math.random() * width,
+        y: Math.random() * height,
+        r: Math.random() * 1.4 + 0.3,
+        alpha: Math.random() * 0.8 + 0.2,
+        speed: Math.random() * 0.015 + 0.005
+      }));
     }
 
-    function draw() {
+    function drawSky(time) {
       ctx.clearRect(0, 0, width, height);
 
-      // Nebulosa sutil de fondo
-      const grad = ctx.createRadialGradient(
-        width * 0.5,
-        height * 0.5,
-        20,
-        width * 0.5,
-        height * 0.5,
-        Math.max(width, height) * 0.7
-      );
-      grad.addColorStop(0, "#0b152b");
-      grad.addColorStop(0.55, "#060b18");
-      grad.addColorStop(1, "#03050c");
-      ctx.fillStyle = grad;
-      ctx.fillRect(0, 0, width, height);
-
-      const angle = isMoving ? time * 0.025 : 0;
-      const driftX = isMoving ? Math.sin(time * 0.25) * 14 : 0;
-      const driftY = isMoving ? Math.cos(time * 0.2) * 10 : 0;
-
-      // Estrellas generales
-      for (const s of bgStars) {
-        const twinkle = 0.45 + 0.55 * Math.sin(time * s.twinkleSpeed + s.phase);
-        const px = ((s.x * width + driftX * 0.4) % width + width) % width;
-        const py = ((s.y * height + driftY * 0.4) % height + height) % height;
-
+      // Estrellas de fondo titilantes
+      for (const s of backgroundStars) {
+        const flicker = Math.sin(time * s.speed) * 0.25;
         ctx.beginPath();
-        ctx.arc(px, py, s.r, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(220, 235, 255, ${twinkle.toFixed(2)})`;
+        ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(255, 255, 255, ${Math.max(0.1, Math.min(1, s.alpha + flicker))})`;
         ctx.fill();
       }
 
-      // Constelaciones reales
-      for (const c of CONSTELLATIONS) {
-        const starMap = new Map();
+      // Constelaciones reales (líneas y estrellas principales)
+      for (const c of constellations) {
+        ctx.strokeStyle = 'rgba(76, 201, 240, 0.22)';
+        ctx.lineWidth = 1;
+        for (const [a, b] of c.lines) {
+          const p1 = c.stars[a];
+          const p2 = c.stars[b];
+          ctx.beginPath();
+          ctx.moveTo(p1.x * width, p1.y * height);
+          ctx.lineTo(p2.x * width, p2.y * height);
+          ctx.stroke();
+        }
+
         for (const st of c.stars) {
-          starMap.set(st.id, {
-            ...st,
-            pos: projectStar(st.x, st.y, angle, driftX, driftY)
-          });
-        }
-
-        if (showLines) {
-          ctx.lineWidth = 1;
-          ctx.strokeStyle = "rgba(130, 178, 255, 0.24)";
-          for (const [aId, bId] of c.lines) {
-            const a = starMap.get(aId);
-            const b = starMap.get(bId);
-            if (!a || !b) continue;
-            ctx.beginPath();
-            ctx.moveTo(a.pos.x, a.pos.y);
-            ctx.lineTo(b.pos.x, b.pos.y);
-            ctx.stroke();
-          }
-
-          // Resaltado sutil del Cinturón de Orión
-          if (c.beltHighlight) {
-            ctx.lineWidth = 1.6;
-            ctx.strokeStyle = "rgba(185, 224, 255, 0.52)";
-            for (let i = 0; i < c.beltHighlight.length - 1; i++) {
-              const a = starMap.get(c.beltHighlight[i]);
-              const b = starMap.get(c.beltHighlight[i + 1]);
-              if (!a || !b) continue;
-              ctx.beginPath();
-              ctx.moveTo(a.pos.x, a.pos.y);
-              ctx.lineTo(b.pos.x, b.pos.y);
-              ctx.stroke();
-            }
-          }
-        }
-
-        for (const st of starMap.values()) {
-          const radius = Math.max(1.5, 3.6 - st.mag * 0.45);
-          const pulse = 0.78 + 0.22 * Math.sin(time * 2.2 + st.pos.x * 0.02);
-
+          const sx = st.x * width;
+          const sy = st.y * height;
           ctx.beginPath();
-          ctx.arc(st.pos.x, st.pos.y, radius * 2.3, 0, Math.PI * 2);
-          ctx.fillStyle = `rgba(150, 198, 255, ${(0.14 * pulse).toFixed(3)})`;
+          ctx.arc(sx, sy, 2.3, 0, Math.PI * 2);
+          ctx.fillStyle = '#e0f2fe';
+          ctx.shadowBlur = 8;
+          ctx.shadowColor = '#4cc9f0';
           ctx.fill();
-
-          ctx.beginPath();
-          ctx.arc(st.pos.x, st.pos.y, radius, 0, Math.PI * 2);
-          ctx.fillStyle = `rgba(245, 250, 255, ${pulse.toFixed(2)})`;
-          ctx.fill();
-
-          if (showLabels && st.label) {
-            ctx.font = "11px system-ui, sans-serif";
-            ctx.fillStyle = "rgba(195, 218, 255, 0.72)";
-            ctx.fillText(st.label, st.pos.x + 7, st.pos.y - 5);
-          }
+          ctx.shadowBlur = 0;
         }
       }
 
-      if (isMoving) {
-        time += 0.016;
-      }
-      requestAnimationFrame(draw);
+      requestAnimationFrame(drawSky);
     }
 
-    document.getElementById("toggleLines").addEventListener("click", (e) => {
-      showLines = !showLines;
-      e.currentTarget.textContent = `Líneas: ${showLines ? "ON" : "OFF"}`;
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
+    requestAnimationFrame(drawSky);
+
+    /* ==========================================
+       2. ESTRELLA FUGAZ (LUCERO): ÓRBITA + ARRASTRE + CLIC
+       ========================================== */
+    const lucero = document.getElementById('lucero');
+    let posX = window.innerWidth * 0.5;
+    let posY = window.innerHeight * 0.52;
+    let isDragging = false;
+    let dragMoved = false;
+    let autoOrbit = true;
+    let angle = 0;
+
+    function updateLuceroPosition() {
+      if (autoOrbit && !isDragging) {
+        angle += 0.008;
+        const centerX = width * 0.5;
+        const centerY = height * 0.52;
+        const radiusX = Math.min(width * 0.34, 220);
+        const radiusY = Math.min(height * 0.14, 90);
+        posX = centerX + Math.cos(angle) * radiusX;
+        posY = centerY + Math.sin(angle) * radiusY;
+      }
+      lucero.style.left = `${posX}px`;
+      lucero.style.top = `${posY}px`;
+      requestAnimationFrame(updateLuceroPosition);
+    }
+    requestAnimationFrame(updateLuceroPosition);
+
+    function onPointerDown(e) {
+      isDragging = true;
+      dragMoved = false;
+      autoOrbit = false;
+    }
+
+    function onPointerMove(e) {
+      if (!isDragging) return;
+      dragMoved = true;
+      const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+      const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+      posX = Math.max(24, Math.min(width - 24, clientX));
+      posY = Math.max(24, Math.min(height - 24, clientY));
+    }
+
+    function onPointerUp() {
+      if (!isDragging) return;
+      isDragging = false;
+      // Si fue toque/clic sin arrastrar, abre el chat de LUX
+      if (!dragMoved) {
+        openChat();
+      }
+    }
+
+    lucero.addEventListener('mousedown', onPointerDown);
+    window.addEventListener('mousemove', onPointerMove);
+    window.addEventListener('mouseup', onPointerUp);
+
+    lucero.addEventListener('touchstart', onPointerDown, { passive: true });
+    window.addEventListener('touchmove', onPointerMove, { passive: true });
+    window.addEventListener('touchend', onPointerUp);
+
+    /* ==========================================
+       3. SISTEMA DE CHAT LUX Y RESPALDO JSON
+       ========================================== */
+    const chatOverlay = document.getElementById('chatOverlay');
+    const closeChatBtn = document.getElementById('closeChatBtn');
+    const chatMessages = document.getElementById('chatMessages');
+    const chatForm = document.getElementById('chatForm');
+    const chatInput = document.getElementById('chatInput');
+    const agentsBar = document.getElementById('agentsBar');
+    const exportJsonBtn = document.getElementById('exportJsonBtn');
+
+    let currentAgent = 'Núcleo LUX';
+    let history = JSON.parse(localStorage.getItem('lux_chat_history') || '[]');
+
+    function renderMessages() {
+      chatMessages.innerHTML = '';
+      if (history.length === 0) {
+        addMessage('Núcleo LUX', 'Enlace estelar activo. Lucero conectado. ¿Qué orden deseas ejecutar?', false);
+        return;
+      }
+      for (const item of history) {
+        const div = document.createElement('div');
+        div.className = `msg ${item.role}`;
+        div.innerHTML = `<div class="msg-meta">${item.agent}</div><div>${item.text}</div>`;
+        chatMessages.appendChild(div);
+      }
+      chatMessages.scrollTop = chatMessages.scrollHeight;
+    }
+
+    function addMessage(agent, text, save = true) {
+      const role = agent === 'Usuario' ? 'user' : 'lux';
+      if (save) {
+        history.push({ agent, text, role, timestamp: new Date().toISOString() });
+        localStorage.setItem('lux_chat_history', JSON.stringify(history));
+      }
+      renderMessages();
+    }
+
+    function openChat() {
+      chatOverlay.classList.add('active');
+      renderMessages();
+      setTimeout(() => chatInput.focus(), 100);
+    }
+
+    closeChatBtn.addEventListener('click', () => {
+      chatOverlay.classList.remove('active');
     });
 
-    document.getElementById("toggleLabels").addEventListener("click", (e) => {
-      showLabels = !showLabels;
-      e.currentTarget.textContent = `Nombres: ${showLabels ? "ON" : "OFF"}`;
+    agentsBar.addEventListener('click', (e) => {
+      if (!e.target.classList.contains('agent-chip')) return;
+      document.querySelectorAll('.agent-chip').forEach(c => c.classList.remove('active'));
+      e.target.classList.add('active');
+      currentAgent = e.target.dataset.agent;
+      addMessage(currentAgent, `Módulo ${currentAgent} en línea y listo.`);
     });
 
-    document.getElementById("toggleMotion").addEventListener("click", (e) => {
-      isMoving = !isMoving;
-      e.currentTarget.textContent = `Movimiento: ${isMoving ? "ON" : "OFF"}`;
+    chatForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const text = chatInput.value.trim();
+      if (!text) return;
+      addMessage('Usuario', text);
+      chatInput.value = '';
+
+      setTimeout(() => {
+        const responses = {
+          'Núcleo LUX': `Orden recibida por Núcleo LUX: "${text}". Sincronizando estado en memoria local.`,
+          'Planificador': `Ruta trazada para: "${text}". Prioridad asignada y dividida en pasos ejecutables.`,
+          'Arquitecto': `Estructura validada para "${text}". Sin conflictos de integridad.`,
+          'Automatizador': `Tarea "${text}" encolada para ejecución autónoma.`,
+          'Ahorro': `Modo de bajo consumo activo. Procesando "${text}" con uso mínimo de recursos.`
+        };
+        addMessage(currentAgent, responses[currentAgent] || responses['Núcleo LUX']);
+      }, 350);
     });
 
-    window.addEventListener("resize", resize);
-    resize();
-    draw();
+    exportJsonBtn.addEventListener('click', () => {
+      const blob = new Blob([JSON.stringify({ system: 'LUX', exportedAt: new Date().toISOString(), history }, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `lux_backup_${Date.now()}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+    });
   </script>
 </body>
 </html>
