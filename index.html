@@ -3,19 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>LUX — Sistema Estelar</title>
+  <title>LUX</title>
   <style>
-    :root {
-      --bg-deep: #03050c;
-      --bg-nebula: #0a1128;
-      --lux-gold: #ffd166;
-      --lux-cyan: #4cc9f0;
-      --glass-bg: rgba(10, 17, 40, 0.86);
-      --glass-border: rgba(76, 201, 240, 0.28);
-      --text-main: #f1f5f9;
-      --text-muted: #94a3b8;
-    }
-
     * {
       box-sizing: border-box;
       margin: 0;
@@ -28,25 +17,24 @@
       width: 100%;
       height: 100%;
       overflow: hidden;
-      background: radial-gradient(circle at 50% 45%, var(--bg-nebula) 0%, var(--bg-deep) 80%);
+      background: radial-gradient(circle at 50% 45%, #0c1633 0%, #03050c 82%);
       font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
-      color: var(--text-main);
+      color: #f1f5f9;
     }
 
-    /* Canvas del cielo y constelaciones */
     #skyCanvas {
       position: fixed;
-      inset: 0;
+      top: 0;
+      left: 0;
       width: 100%;
       height: 100%;
       z-index: 1;
       pointer-events: none;
     }
 
-    /* Título central LUX con efecto de luz */
     .lux-header {
       position: fixed;
-      top: 14%;
+      top: 16%;
       left: 50%;
       transform: translateX(-50%);
       z-index: 2;
@@ -61,22 +49,15 @@
       padding-left: 0.45em;
       color: #ffffff;
       text-shadow:
-        0 0 12px rgba(255, 255, 255, 0.9),
-        0 0 28px rgba(76, 201, 240, 0.8),
-        0 0 55px rgba(255, 209, 102, 0.5);
-      animation: pulseLight 4s ease-in-out infinite;
+        0 0 12px rgba(255, 255, 255, 0.95),
+        0 0 28px rgba(76, 201, 240, 0.85),
+        0 0 55px rgba(255, 209, 102, 0.55);
     }
 
-    @keyframes pulseLight {
-      0%, 100% { opacity: 0.88; transform: scale(1); }
-      50% { opacity: 1; transform: scale(1.03); }
-    }
-
-    /* Estrella fugaz interactiva */
-    #lucero {
+    #shootingStar {
       position: fixed;
-      width: 64px;
-      height: 64px;
+      width: 68px;
+      height: 68px;
       border-radius: 50%;
       z-index: 10;
       cursor: pointer;
@@ -87,45 +68,41 @@
       transform: translate(-50%, -50%);
     }
 
-    .lucero-core {
+    .star-core {
       width: 16px;
       height: 16px;
       border-radius: 50%;
       background: #ffffff;
       box-shadow:
         0 0 12px 4px #ffffff,
-        0 0 26px 8px var(--lux-gold),
-        0 0 48px 14px var(--lux-cyan);
+        0 0 26px 8px #ffd166,
+        0 0 46px 14px #4cc9f0;
       position: relative;
       z-index: 2;
-      transition: transform 0.2s ease;
     }
 
-    #lucero:hover .lucero-core {
-      transform: scale(1.25);
-    }
-
-    .lucero-tail {
+    .star-tail {
       position: absolute;
-      right: 31px;
+      right: 33px;
       top: 50%;
-      width: 110px;
+      width: 115px;
       height: 3px;
       transform-origin: right center;
       transform: translateY(-50%) rotate(-18deg);
-      background: linear-gradient(90deg, rgba(76,201,240,0) 0%, rgba(76,201,240,0.45) 55%, rgba(255,255,255,0.95) 100%);
+      background: linear-gradient(90deg, rgba(76,201,240,0) 0%, rgba(76,201,240,0.5) 55%, rgba(255,255,255,0.95) 100%);
       border-radius: 999px;
-      filter: blur(0.6px);
       pointer-events: none;
     }
 
-    /* Modal / Interfaz de Chat de Lux */
     #chatOverlay {
       position: fixed;
-      inset: 0;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
       z-index: 30;
-      background: rgba(2, 4, 10, 0.78);
-      backdrop-filter: blur(10px);
+      background: rgba(2, 4, 10, 0.82);
+      backdrop-filter: blur(8px);
       display: none;
       align-items: center;
       justify-content: center;
@@ -141,22 +118,21 @@
       max-width: 520px;
       height: 88vh;
       max-height: 760px;
-      background: var(--glass-bg);
-      border: 1px solid var(--glass-border);
+      background: rgba(10, 17, 40, 0.92);
+      border: 1px solid rgba(76, 201, 240, 0.3);
       border-radius: 20px;
       display: flex;
       flex-direction: column;
       overflow: hidden;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.85), 0 0 30px rgba(76, 201, 240, 0.15);
     }
 
     .chat-top {
       padding: 12px 16px;
-      border-bottom: 1px solid var(--glass-border);
+      border-bottom: 1px solid rgba(76, 201, 240, 0.25);
       display: flex;
       align-items: center;
       justify-content: space-between;
-      background: rgba(6, 11, 26, 0.72);
+      background: rgba(6, 11, 26, 0.8);
       gap: 8px;
     }
 
@@ -173,44 +149,37 @@
       width: 9px;
       height: 9px;
       border-radius: 50%;
-      background: var(--lux-gold);
-      box-shadow: 0 0 10px var(--lux-gold);
-      flex-shrink: 0;
+      background: #ffd166;
+      box-shadow: 0 0 10px #ffd166;
     }
 
     .top-actions {
       display: flex;
       gap: 6px;
-      align-items: center;
-      flex-wrap: wrap;
     }
 
     .icon-btn {
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      color: var(--text-main);
-      padding: 5px 9px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: #f1f5f9;
+      padding: 5px 10px;
       border-radius: 8px;
-      font-size: 0.72rem;
+      font-size: 0.75rem;
       cursor: pointer;
-    }
-
-    .icon-btn:hover {
-      background: rgba(76, 201, 240, 0.2);
     }
 
     .nav-tabs {
       display: flex;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-      background: rgba(6, 11, 26, 0.45);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      background: rgba(6, 11, 26, 0.55);
     }
 
     .nav-tab {
       flex: 1;
       padding: 9px 6px;
       text-align: center;
-      font-size: 0.74rem;
-      color: var(--text-muted);
+      font-size: 0.75rem;
+      color: #94a3b8;
       background: transparent;
       border: none;
       border-bottom: 2px solid transparent;
@@ -219,8 +188,8 @@
 
     .nav-tab.active {
       color: #ffffff;
-      border-bottom-color: var(--lux-cyan);
-      background: rgba(76, 201, 240, 0.08);
+      border-bottom-color: #4cc9f0;
+      background: rgba(76, 201, 240, 0.1);
     }
 
     .agents-bar {
@@ -235,17 +204,16 @@
       padding: 5px 11px;
       border-radius: 999px;
       font-size: 0.73rem;
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      color: var(--text-muted);
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: #cbd5e1;
       cursor: pointer;
       white-space: nowrap;
-      transition: all 0.2s;
     }
 
     .agent-chip.active {
-      background: rgba(76, 201, 240, 0.18);
-      border-color: var(--lux-cyan);
+      background: rgba(76, 201, 240, 0.22);
+      border-color: #4cc9f0;
       color: #ffffff;
     }
 
@@ -279,23 +247,21 @@
       word-wrap: break-word;
     }
 
-    .msg.lux, .msg.contact {
+    .msg.lux {
       align-self: flex-start;
-      background: rgba(30, 41, 59, 0.78);
-      border: 1px solid rgba(76, 201, 240, 0.22);
-      border-bottom-left-radius: 4px;
+      background: rgba(30, 41, 59, 0.85);
+      border: 1px solid rgba(76, 201, 240, 0.24);
     }
 
     .msg.user {
       align-self: flex-end;
-      background: linear-gradient(135deg, rgba(76, 201, 240, 0.28), rgba(59, 130, 246, 0.32));
-      border: 1px solid rgba(76, 201, 240, 0.4);
-      border-bottom-right-radius: 4px;
+      background: linear-gradient(135deg, rgba(76, 201, 240, 0.3), rgba(59, 130, 246, 0.35));
+      border: 1px solid rgba(76, 201, 240, 0.45);
     }
 
     .msg-meta {
       font-size: 0.66rem;
-      color: var(--lux-gold);
+      color: #ffd166;
       margin-bottom: 4px;
       letter-spacing: 0.06em;
       text-transform: uppercase;
@@ -318,18 +284,18 @@
 
     .chat-input-area {
       padding: 10px;
-      border-top: 1px solid var(--glass-border);
+      border-top: 1px solid rgba(76, 201, 240, 0.25);
       display: flex;
       gap: 6px;
       align-items: center;
-      background: rgba(6, 11, 26, 0.85);
+      background: rgba(6, 11, 26, 0.88);
     }
 
     .chat-input-area input[type="text"] {
       flex: 1;
       min-width: 0;
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid rgba(255, 255, 255, 0.15);
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.16);
       border-radius: 12px;
       padding: 9px 12px;
       color: #ffffff;
@@ -337,14 +303,10 @@
       outline: none;
     }
 
-    .chat-input-area input[type="text"]:focus {
-      border-color: var(--lux-cyan);
-    }
-
     .media-btn {
       background: rgba(255, 255, 255, 0.08);
       border: 1px solid rgba(255, 255, 255, 0.16);
-      color: var(--text-main);
+      color: #f1f5f9;
       border-radius: 10px;
       padding: 8px 10px;
       font-size: 0.85rem;
@@ -352,13 +314,12 @@
     }
 
     .media-btn.recording {
-      background: rgba(239, 68, 68, 0.35);
+      background: rgba(239, 68, 68, 0.4);
       border-color: #ef4444;
-      color: #fecaca;
     }
 
     .send-btn {
-      background: var(--lux-cyan);
+      background: #4cc9f0;
       color: #03050c;
       border: none;
       border-radius: 12px;
@@ -378,7 +339,7 @@
     }
 
     .card-box {
-      background: rgba(255, 255, 255, 0.04);
+      background: rgba(255, 255, 255, 0.05);
       border: 1px solid rgba(255, 255, 255, 0.12);
       border-radius: 14px;
       padding: 12px;
@@ -389,14 +350,14 @@
 
     .card-box h4 {
       font-size: 0.82rem;
-      color: var(--lux-gold);
+      color: #ffd166;
       letter-spacing: 0.06em;
       text-transform: uppercase;
     }
 
     .field-input {
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid rgba(255, 255, 255, 0.15);
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.16);
       border-radius: 10px;
       padding: 8px 11px;
       color: #ffffff;
@@ -405,12 +366,8 @@
       width: 100%;
     }
 
-    .field-input:focus {
-      border-color: var(--lux-cyan);
-    }
-
     .primary-btn {
-      background: var(--lux-cyan);
+      background: #4cc9f0;
       color: #03050c;
       border: none;
       border-radius: 10px;
@@ -422,7 +379,7 @@
 
     .secondary-btn {
       background: rgba(255, 255, 255, 0.08);
-      color: var(--text-main);
+      color: #f1f5f9;
       border: 1px solid rgba(255, 255, 255, 0.16);
       border-radius: 10px;
       padding: 7px 11px;
@@ -436,7 +393,7 @@
       align-items: center;
       padding: 9px 11px;
       border-radius: 10px;
-      background: rgba(255, 255, 255, 0.04);
+      background: rgba(255, 255, 255, 0.05);
       border: 1px solid rgba(255, 255, 255, 0.08);
       font-size: 0.84rem;
     }
@@ -444,14 +401,14 @@
     .search-result {
       padding: 10px 12px;
       border-radius: 10px;
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid rgba(76, 201, 240, 0.18);
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(76, 201, 240, 0.2);
       font-size: 0.83rem;
     }
 
     .muted-note {
       font-size: 0.75rem;
-      color: var(--text-muted);
+      color: #94a3b8;
       line-height: 1.35;
     }
   </style>
@@ -464,13 +421,11 @@
     <div class="lux-title">LUX</div>
   </div>
 
-  <!-- Estrella fugaz interactiva -->
-  <div id="lucero" title="Tocar para abrir chat LUX">
-    <div class="lucero-tail"></div>
-    <div class="lucero-core"></div>
+  <div id="shootingStar" role="button" tabindex="0" aria-label="Abrir chat LUX">
+    <div class="star-tail"></div>
+    <div class="star-core"></div>
   </div>
 
-  <!-- Ventana de Chat LUX -->
   <div id="chatOverlay">
     <div class="chat-window">
       <div class="chat-top">
@@ -479,7 +434,7 @@
           <span id="activeSessionLabel">LUX // SESIÓN</span>
         </div>
         <div class="top-actions">
-          <button type="button" class="icon-btn" id="exportJsonBtn" title="Descargar respaldo JSON">JSON</button>
+          <button type="button" class="icon-btn" id="exportJsonBtn">JSON</button>
           <button type="button" class="icon-btn" id="closeChatBtn">Cerrar</button>
         </div>
       </div>
@@ -491,28 +446,24 @@
         <button type="button" class="nav-tab" data-tab="account">Usuario</button>
       </div>
 
-      <!-- PANEL 1: CHAT -->
       <div class="view-panel active" id="panel-chat">
         <div class="agents-bar" id="targetsBar"></div>
-
         <div class="chat-messages" id="chatMessages"></div>
-
         <form class="chat-input-area" id="chatForm">
           <input type="file" id="photoInput" accept="image/*" style="display:none;" />
           <button type="button" class="media-btn" id="photoBtn" title="Enviar foto">📷</button>
-          <button type="button" class="media-btn" id="audioBtn" title="Grabar/enviar audio">🎙️</button>
-          <input type="text" id="chatInput" placeholder="Escribe un mensaje o habla..." autocomplete="off" />
+          <button type="button" class="media-btn" id="audioBtn" title="Grabar audio">🎙️</button>
+          <input type="text" id="chatInput" placeholder="Escribe un mensaje..." autocomplete="off" />
           <button type="submit" class="send-btn">Enviar</button>
         </form>
       </div>
 
-      <!-- PANEL 2: CONTACTOS -->
       <div class="view-panel" id="panel-contacts">
         <div class="sub-panel">
           <div class="card-box">
             <h4>Agregar contacto</h4>
             <input type="text" class="field-input" id="contactNameInput" placeholder="Nombre (ej. Mi mujer)" />
-            <input type="text" class="field-input" id="contactAliasInput" placeholder="Usuario o relación (ej. Esposa)" />
+            <input type="text" class="field-input" id="contactAliasInput" placeholder="Detalle o usuario" />
             <button type="button" class="primary-btn" id="addContactBtn">Guardar contacto</button>
           </div>
           <div class="card-box">
@@ -522,25 +473,23 @@
         </div>
       </div>
 
-      <!-- PANEL 3: BUSCAR INFORMACIÓN -->
       <div class="view-panel" id="panel-search">
         <div class="sub-panel">
           <div class="card-box">
             <h4>Buscar información en LUX</h4>
-            <input type="text" class="field-input" id="searchQueryInput" placeholder="Buscar en mensajes, contactos o notas..." />
+            <input type="text" class="field-input" id="searchQueryInput" placeholder="Buscar en mensajes o contactos..." />
             <button type="button" class="primary-btn" id="runSearchBtn">Buscar</button>
           </div>
           <div id="searchResults" style="display:flex; flex-direction:column; gap:8px;"></div>
         </div>
       </div>
 
-      <!-- PANEL 4: USUARIO Y CONTRASEÑA -->
       <div class="view-panel" id="panel-account">
         <div class="sub-panel">
           <div class="card-box">
-            <h4>Iniciar sesión (Usuario y contraseña)</h4>
-            <p class="muted-note">Cada persona (tú o tu mujer) puede crear o entrar con su usuario y contraseña en este dispositivo.</p>
-            <input type="text" class="field-input" id="loginUserInput" placeholder="Usuario (ej. nahuel o mi_mujer)" />
+            <h4>Usuario y contraseña</h4>
+            <p class="muted-note">Crea una cuenta o inicia sesión con usuario y contraseña.</p>
+            <input type="text" class="field-input" id="loginUserInput" placeholder="Usuario" />
             <input type="password" class="field-input" id="loginPassInput" placeholder="Contraseña" />
             <div style="display:flex; gap:8px;">
               <button type="button" class="primary-btn" id="loginBtn" style="flex:1;">Entrar</button>
@@ -550,182 +499,219 @@
           </div>
         </div>
       </div>
-
     </div>
   </div>
 
   <script>
-    /* ==========================================
-       1. CIELO ESTRELLADO Y CONSTELACIONES REALES
-       ========================================== */
-    const canvas = document.getElementById('skyCanvas');
-    const ctx = canvas.getContext('2d');
-    let width = window.innerWidth || 360;
-    let height = window.innerHeight || 640;
-    let backgroundStars = [];
+    (function () {
+      const canvas = document.getElementById('skyCanvas');
+      const ctx = canvas.getContext('2d');
+      let width = window.innerWidth || 360;
+      let height = window.innerHeight || 640;
+      let stars = [];
 
-    const constellations = [
-      {
-        name: 'Orión',
-        stars: [
-          { x: 0.22, y: 0.36 },
-          { x: 0.30, y: 0.38 },
-          { x: 0.25, y: 0.47 },
-          { x: 0.265, y: 0.475 },
-          { x: 0.28, y: 0.48 },
-          { x: 0.21, y: 0.58 },
-          { x: 0.31, y: 0.57 }
-        ],
-        lines: [[0,1],[0,2],[1,4],[2,3],[3,4],[2,5],[4,6],[5,6]]
-      },
-      {
-        name: 'Cruz del Sur',
-        stars: [
-          { x: 0.76, y: 0.34 },
-          { x: 0.76, y: 0.48 },
-          { x: 0.71, y: 0.40 },
-          { x: 0.81, y: 0.41 }
-        ],
-        lines: [[0,1],[2,3]]
-      },
-      {
-        name: 'Osa Mayor',
-        stars: [
-          { x: 0.55, y: 0.68 },
-          { x: 0.61, y: 0.66 },
-          { x: 0.66, y: 0.69 },
-          { x: 0.71, y: 0.72 },
-          { x: 0.72, y: 0.79 },
-          { x: 0.80, y: 0.78 },
-          { x: 0.81, y: 0.71 }
-        ],
-        lines: [[0,1],[1,2],[2,3],[3,4],[4,5],[5,6],[6,3]]
-      }
-    ];
-
-    function generateBackgroundStars() {
-      const count = Math.max(45, Math.floor((width * height) / 7000));
-      backgroundStars = Array.from({ length: count }, () => ({
-        x: Math.random() * width,
-        y: Math.random() * height,
-        r: Math.random() * 1.5 + 0.4,
-        alpha: Math.random() * 0.8 + 0.2,
-        speed: Math.random() * 0.015 + 0.005
-      }));
-    }
-
-    function resizeCanvas() {
-      width = window.innerWidth || document.documentElement.clientWidth || 360;
-      height = window.innerHeight || document.documentElement.clientHeight || 640;
-      canvas.width = width;
-      canvas.height = height;
-      generateBackgroundStars();
-    }
-
-    function drawSky(time) {
-      if (!ctx) return;
-      ctx.clearRect(0, 0, width, height);
-
-      for (const s of backgroundStars) {
-        const flicker = Math.sin((time || 0) * s.speed) * 0.25;
-        ctx.beginPath();
-        ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(255, 255, 255, ${Math.max(0.15, Math.min(1, s.alpha + flicker))})`;
-        ctx.fill();
-      }
-
-      for (const c of constellations) {
-        ctx.strokeStyle = 'rgba(76, 201, 240, 0.24)';
-        ctx.lineWidth = 1;
-        for (const [a, b] of c.lines) {
-          const p1 = c.stars[a];
-          const p2 = c.stars[b];
-          ctx.beginPath();
-          ctx.moveTo(p1.x * width, p1.y * height);
-          ctx.lineTo(p2.x * width, p2.y * height);
-          ctx.stroke();
+      const constellations = [
+        {
+          stars: [
+            { x: 0.22, y: 0.36 },
+            { x: 0.30, y: 0.38 },
+            { x: 0.25, y: 0.47 },
+            { x: 0.265, y: 0.475 },
+            { x: 0.28, y: 0.48 },
+            { x: 0.21, y: 0.58 },
+            { x: 0.31, y: 0.57 }
+          ],
+          lines: [[0,1],[0,2],[1,4],[2,3],[3,4],[2,5],[4,6],[5,6]]
+        },
+        {
+          stars: [
+            { x: 0.76, y: 0.34 },
+            { x: 0.76, y: 0.48 },
+            { x: 0.71, y: 0.40 },
+            { x: 0.81, y: 0.41 }
+          ],
+          lines: [[0,1],[2,3]]
+        },
+        {
+          stars: [
+            { x: 0.55, y: 0.68 },
+            { x: 0.61, y: 0.66 },
+            { x: 0.66, y: 0.69 },
+            { x: 0.71, y: 0.72 },
+            { x: 0.72, y: 0.79 },
+            { x: 0.80, y: 0.78 },
+            { x: 0.81, y: 0.71 }
+          ],
+          lines: [[0,1],[1,2],[2,3],[3,4],[4,5],[5,6],[6,3]]
         }
+      ];
 
-        for (const st of c.stars) {
-          const sx = st.x * width;
-          const sy = st.y * height;
-          ctx.beginPath();
-          ctx.arc(sx, sy, 2.4, 0, Math.PI * 2);
-          ctx.fillStyle = '#e0f2fe';
-          ctx.fill();
+      function buildStars() {
+        const count = Math.max(70, Math.floor((width * height) / 6000));
+        stars = [];
+        for (let i = 0; i < count; i++) {
+          stars.push({
+            x: Math.random() * width,
+            y: Math.random() * height,
+            r: Math.random() * 1.6 + 0.5,
+            a: Math.random() * 0.75 + 0.25,
+            s: Math.random() * 0.015 + 0.005
+          });
         }
       }
 
-      requestAnimationFrame(drawSky);
-    }
-
-    window.addEventListener('resize', resizeCanvas);
-    resizeCanvas();
-    requestAnimationFrame(drawSky);
-
-    /* ==========================================
-       2. ESTRELLA FUGAZ: MOVIMIENTO + ARRASTRE + CLIC
-       ========================================== */
-    const lucero = document.getElementById('lucero');
-    const chatOverlay = document.getElementById('chatOverlay');
-    const chatInput = document.getElementById('chatInput');
-
-    let posX = width * 0.5;
-    let posY = height * 0.52;
-    let isDragging = false;
-    let dragMoved = false;
-    let startX = 0;
-    let startY = 0;
-    let autoOrbit = true;
-    let angle = 0;
-
-    function openChat() {
-      chatOverlay.classList.add('active');
-      updateSessionHeader();
-      renderTargetsBar();
-      renderMessages();
-      renderContactsList();
-      setTimeout(() => {
-        if (chatInput) chatInput.focus();
-      }, 100);
-    }
-
-    function stepLucero() {
-      if (autoOrbit && !isDragging) {
-        angle += 0.012;
-        const centerX = width * 0.5;
-        const centerY = height * 0.52;
-        const radiusX = Math.min(width * 0.34, 220);
-        const radiusY = Math.min(height * 0.14, 90);
-        posX = centerX + Math.cos(angle) * radiusX;
-        posY = centerY + Math.sin(angle) * radiusY;
+      function setCanvasSize() {
+        width = window.innerWidth || document.documentElement.clientWidth || 360;
+        height = window.innerHeight || document.documentElement.clientHeight || 640;
+        canvas.width = width;
+        canvas.height = height;
+        buildStars();
       }
-      lucero.style.left = `${posX}px`;
-      lucero.style.top = `${posY}px`;
-      requestAnimationFrame(stepLucero);
-    }
-    requestAnimationFrame(stepLucero);
 
-    function getClientCoords(e) {
-      if (e.touches && e.touches.length > 0) {
-        return { x: e.touches[0].clientX, y: e.touches[0].clientY };
+      function renderSky(t) {
+        if (ctx) {
+          ctx.clearRect(0, 0, width, height);
+          for (let i = 0; i < stars.length; i++) {
+            const st = stars[i];
+            const alpha = Math.max(0.2, Math.min(1, st.a + Math.sin((t || 0) * st.s) * 0.25));
+            ctx.beginPath();
+            ctx.arc(st.x, st.y, st.r, 0, Math.PI * 2);
+            ctx.fillStyle = 'rgba(255,255,255,' + alpha.toFixed(3) + ')';
+            ctx.fill();
+          }
+
+          for (let c = 0; c < constellations.length; c++) {
+            const grp = constellations[c];
+            ctx.strokeStyle = 'rgba(76, 201, 240, 0.28)';
+            ctx.lineWidth = 1;
+            for (let l = 0; l < grp.lines.length; l++) {
+              const p1 = grp.stars[grp.lines[l][0]];
+              const p2 = grp.stars[grp.lines[l][1]];
+              ctx.beginPath();
+              ctx.moveTo(p1.x * width, p1.y * height);
+              ctx.lineTo(p2.x * width, p2.y * height);
+              ctx.stroke();
+            }
+            for (let k = 0; k < grp.stars.length; k++) {
+              const pt = grp.stars[k];
+              ctx.beginPath();
+              ctx.arc(pt.x * width, pt.y * height, 2.5, 0, Math.PI * 2);
+              ctx.fillStyle = '#e0f2fe';
+              ctx.fill();
+            }
+          }
+        }
+        requestAnimationFrame(renderSky);
       }
-      if (e.changedTouches && e.changedTouches.length > 0) {
-        return { x: e.changedTouches[0].clientX, y: e.changedTouches[0].clientY };
+
+      window.addEventListener('resize', setCanvasSize);
+      setCanvasSize();
+      requestAnimationFrame(renderSky);
+
+      const starEl = document.getElementById('shootingStar');
+      const chatOverlay = document.getElementById('chatOverlay');
+      const chatInput = document.getElementById('chatInput');
+
+      let starX = width * 0.5;
+      let starY = height * 0.52;
+      let dragging = false;
+      let moved = false;
+      let startX = 0;
+      let startY = 0;
+      let orbiting = true;
+      let theta = 0;
+
+      function openLuxChat() {
+        chatOverlay.classList.add('active');
+        refreshSessionText();
+        renderTargets();
+        renderMessages();
+        renderContacts();
+        setTimeout(function () {
+          if (chatInput) chatInput.focus();
+        }, 120);
       }
-      return { x: e.clientX, y: e.clientY };
-    }
 
-    function handleStart(e) {
-      const pt = getClientCoords(e);
-      isDragging = true;
-      dragMoved = false;
-      autoOrbit = false;
-      startX = pt.x;
-      startY = pt.y;
-    }
+      function loopStar() {
+        if (orbiting && !dragging) {
+          theta += 0.014;
+          const rx = Math.min(width * 0.34, 220);
+          const ry = Math.min(height * 0.14, 90);
+          starX = width * 0.5 + Math.cos(theta) * rx;
+          starY = height * 0.52 + Math.sin(theta) * ry;
+        }
+        starEl.style.left = starX + 'px';
+        starEl.style.top = starY + 'px';
+        requestAnimationFrame(loopStar);
+      }
+      requestAnimationFrame(loopStar);
 
-    function handleMove(e) {
-      if (!isDragging) return;
-      const pt = getClientCoords(e);
-    
+      function pointFromEvent(ev) {
+        if (ev.touches && ev.touches.length > 0) {
+          return { x: ev.touches[0].clientX, y: ev.touches[0].clientY };
+        }
+        if (ev.changedTouches && ev.changedTouches.length > 0) {
+          return { x: ev.changedTouches[0].clientX, y: ev.changedTouches[0].clientY };
+        }
+        return { x: ev.clientX || 0, y: ev.clientY || 0 };
+      }
+
+      function onDown(ev) {
+        const p = pointFromEvent(ev);
+        dragging = true;
+        moved = false;
+        orbiting = false;
+        startX = p.x;
+        startY = p.y;
+      }
+
+      function onMove(ev) {
+        if (!dragging) return;
+        const p = pointFromEvent(ev);
+        if (Math.hypot(p.x - startX, p.y - startY) > 8) {
+          moved = true;
+        }
+        starX = Math.max(30, Math.min(width - 30, p.x));
+        starY = Math.max(30, Math.min(height - 30, p.y));
+      }
+
+      function onUp() {
+        if (!dragging) return;
+        const wasTap = !moved;
+        dragging = false;
+        moved = false;
+        if (wasTap) {
+          openLuxChat();
+        }
+      }
+
+      starEl.addEventListener('mousedown', onDown);
+      window.addEventListener('mousemove', onMove);
+      window.addEventListener('mouseup', onUp);
+
+      starEl.addEventListener('touchstart', onDown, { passive: true });
+      window.addEventListener('touchmove', onMove, { passive: true });
+      window.addEventListener('touchend', onUp);
+
+      const closeChatBtn = document.getElementById('closeChatBtn');
+      const chatMessages = document.getElementById('chatMessages');
+      const chatForm = document.getElementById('chatForm');
+      const targetsBar = document.getElementById('targetsBar');
+      const exportJsonBtn = document.getElementById('exportJsonBtn');
+      const activeSessionLabel = document.getElementById('activeSessionLabel');
+
+      const agents = ['Núcleo LUX', 'Planificador', 'Arquitecto', 'Automatizador', 'Ahorro'];
+
+      function loadJson(key, fallback) {
+        try {
+          const val = localStorage.getItem(key);
+          return val ? JSON.parse(val) : fallback;
+        } catch (e) {
+          return fallback;
+        }
+      }
+
+      let usersDb = loadJson('lux_users_db', {});
+      let currentUser = localStorage.getItem('lux_current_user') || 'Invitado';
+      let contacts = loadJson('lux_contacts', [{ name: 'Mi mujer', alias: 'Esposa' }]);
+      let 
