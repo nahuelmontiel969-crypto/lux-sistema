@@ -42,7 +42,7 @@ button,input{font:inherit}button{color:inherit}
 .direction-label.down{bottom:13%;left:50%;transform:translateX(-50%)}
 .direction-label.left{left:7%;top:50%;transform:translateY(-50%)}
 .stage.active .direction-label{opacity:1}
-.compass{position:absolute;right:0;bottom:18px;width:58px;height:58px;border:1px solid rgba(180,210,240,.22);border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle,rgba(13,27,43,.72),rgba(4,9,16,.38));color:#b9d7f3;opacity:.92;box-shadow:0 0 22px rgba(111,176,230,.08),inset 0 0 14px rgba(160,205,245,.05);cursor:pointer;transition:border-color .2s,transform .2s}.compass:active{transform:scale(.96)}.compass:before{content:"";position:absolute;inset:6px;border:1px dashed rgba(180,210,240,.16);border-radius:50%}.compass svg{filter:drop-shadow(0 0 4px rgba(150,205,255,.38))}
+.compass{position:absolute;right:0;bottom:18px;width:48px;height:48px;border:1px solid rgba(180,210,240,.14);border-radius:50%;display:grid;place-items:center;background:rgba(4,9,16,.35);color:#a9bfd6;opacity:.8}
 .compass svg{width:24px;height:24px}
 .compass small{position:absolute;top:3px;font-size:7px;letter-spacing:.1em;color:#91a6bb}
 .bottom{width:min(100%,680px);display:flex;justify-content:space-between;align-items:center;color:rgba(166,188,212,.48);font-size:9px;letter-spacing:.15em;text-transform:uppercase}
@@ -54,13 +54,22 @@ button,input{font:inherit}button{color:inherit}
 .panel-head h2{margin:0;font-size:17px;font-weight:500;letter-spacing:.08em}
 .close{border:1px solid var(--line);background:transparent;border-radius:50%;width:34px;height:34px;cursor:pointer;color:#c8d9eb}
 .panel-copy{color:#9eafc3;font-size:13px;line-height:1.6}
-.launcher-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:14px}.launcher-tile{min-height:72px;text-align:left;border:1px solid rgba(185,215,246,.15);border-radius:14px;background:rgba(255,255,255,.035);padding:12px;color:#e4f2ff;cursor:pointer;transition:background .2s,border-color .2s}.launcher-tile:active{background:rgba(125,185,235,.13);border-color:rgba(179,218,255,.35)}.launcher-tile strong{display:block;font-size:12px;font-weight:500}.launcher-tile small{display:block;margin-top:5px;color:#849bb3;font-size:10px}.compass-readout{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-top:14px}.compass-readout div{border:1px solid rgba(185,215,246,.12);border-radius:10px;padding:10px 6px;text-align:center;color:#dce9f7;font-size:11px}.compass-readout small{display:block;color:#8496aa;font-size:9px;margin-top:4px}.item{padding:13px 0;border-top:1px solid rgba(185,215,246,.09);display:flex;justify-content:space-between;gap:12px;font-size:13px;color:#dce9f7}
+.item{padding:13px 0;border-top:1px solid rgba(185,215,246,.09);display:flex;justify-content:space-between;gap:12px;font-size:13px;color:#dce9f7}
 .item small{color:#8496aa}
 .chatbox{display:flex;gap:8px;margin-top:16px}
 .chatbox input{flex:1;min-width:0;border:1px solid var(--line);border-radius:20px;background:rgba(255,255,255,.04);padding:11px 14px;color:white;outline:none;user-select:text}
 .chatbox button,.primary{border:1px solid rgba(179,218,255,.24);border-radius:20px;background:rgba(125,185,235,.12);padding:10px 15px;color:#e8f5ff;cursor:pointer}
 .toast{position:fixed;z-index:30;bottom:calc(72px + var(--safe-bottom));left:50%;transform:translate(-50%,12px);opacity:0;transition:.25s;background:rgba(9,18,29,.9);border:1px solid var(--line);padding:10px 15px;border-radius:20px;font-size:11px;color:#cfe5fa;pointer-events:none;white-space:nowrap}
 .toast.show{opacity:1;transform:translate(-50%,0)}
+
+.os-tag{font-size:8px;letter-spacing:.2em;color:#83a9ca;border:1px solid rgba(169,216,255,.22);border-radius:5px;padding:2px 4px;vertical-align:2px;margin-left:4px}
+.systembar{display:flex;align-items:center;gap:12px}.clockbox{display:flex;flex-direction:column;align-items:flex-end;line-height:1.15}.clockbox strong{font-size:15px;font-weight:500;letter-spacing:.08em;font-variant-numeric:tabular-nums}.clockbox small{font-size:8px;letter-spacing:.13em;color:#8294a9;margin-top:4px}.connection{font-size:8px;letter-spacing:.1em;color:#8dcdb5;white-space:nowrap}.fullscreen-btn{width:31px;height:31px;border:1px solid rgba(180,210,240,.18);border-radius:9px;background:rgba(8,15,25,.55);color:#c8def2;font-size:19px;line-height:1;cursor:pointer}
+.compass{position:absolute;right:0;bottom:18px;width:82px;height:82px;border:1px solid rgba(180,210,240,.24);border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle,rgba(17,31,47,.82),rgba(4,9,16,.72));color:#a9bfd6;box-shadow:0 5px 25px rgba(0,0,0,.28),inset 0 0 18px rgba(135,185,230,.07);opacity:.96}
+.compass:before{content:"";position:absolute;inset:5px;border:1px solid rgba(180,210,240,.11);border-radius:50%}.compass-ticks{position:absolute;inset:9px;border-radius:50%;background:repeating-conic-gradient(from 0deg,rgba(190,218,245,.62) 0deg 1deg,transparent 1deg 15deg);mask:radial-gradient(circle,transparent 0 78%,#000 80% 84%,transparent 86%)}
+.compass-dial{width:49px;height:49px;transition:transform .12s linear;filter:drop-shadow(0 0 5px rgba(153,202,245,.3))}.compass-dial svg{width:100%;height:100%}.compass-label{position:absolute;font-size:7px;font-weight:600;letter-spacing:.08em;color:#c5d9ed}.compass-label.north{top:5px;color:#e5f4ff}.compass-label.east{right:6px}.compass-label.south{bottom:5px}.compass-label.west{left:5px}.compass-degree{position:absolute;bottom:-17px;font-size:9px;letter-spacing:.08em;color:#b9cde1;font-variant-numeric:tabular-nums}.compass-state{position:absolute;top:calc(100% + 1px);font-size:6px;letter-spacing:.11em;color:#70869d;white-space:nowrap}
+@media(max-width:420px){.systembar{gap:8px}.connection{display:none}.clockbox strong{font-size:13px}.compass{width:72px;height:72px;right:2px;bottom:16px}.compass-dial{width:43px;height:43px}}
+@media(min-width:700px){.compass{right:8px;bottom:26px;width:94px;height:94px}.compass-dial{width:56px;height:56px}}
+
 @keyframes meteor {0%{transform:translate(-65vw,-20vh) rotate(-18deg);opacity:0}8%{opacity:.85}22%{opacity:0}100%{transform:translate(65vw,20vh) rotate(-18deg);opacity:0}}
 .ambient-meteor{position:fixed;z-index:1;top:47%;left:50%;width:180px;height:1px;pointer-events:none;background:linear-gradient(90deg,transparent,rgba(169,218,255,.55),#fff);filter:drop-shadow(0 0 5px #8acaff);animation:meteor 12s linear infinite;opacity:0}
 @media(min-width:700px){.app{padding-left:36px;padding-right:36px}.search{top:calc(50% - 190px)}.hint{top:calc(50% + 90px)}}
@@ -71,7 +80,10 @@ button,input{font:inherit}button{color:inherit}
 <body>
 <canvas id="space" aria-hidden="true"></canvas><div class="aurora"></div><div class="ambient-meteor"></div>
 <div class="app">
-  <header class="top"><div class="brand">LUX</div><div class="status">UNIVERSAL · SPATIAL</div></header>
+  <header class="top">
+    <div class="brand">LUX <span class="os-tag">OS</span></div>
+    <div class="systembar"><div class="clockbox"><strong id="liveClock">--:--:--</strong><small id="liveDate">CARGANDO FECHA</small></div><span class="connection" id="connectionState">● EN LÍNEA</span><button class="fullscreen-btn" id="fullscreenBtn" aria-label="Pantalla completa" title="Pantalla completa">⛶</button></div>
+  </header>
   <main class="stage" id="stage">
     <div class="search">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg>
@@ -82,8 +94,12 @@ button,input{font:inherit}button{color:inherit}
     <div class="direction-label up">Contactos</div><div class="direction-label right">VORTEX</div><div class="direction-label down">Cerrar</div><div class="direction-label left">ECO</div>
     <div class="core-wrap" id="coreWrap" aria-label="IAN, doble toque"><div class="core-halo"></div><div class="core" id="core"></div></div>
     <div id="comet" aria-label="Arrastrar estrella para navegar"><div class="comet-tail"></div><div class="comet-head"></div></div>
-    <div class="hint">Mové la estrella para desplegar LUX</div>
-    <button class="compass" id="compassBtn" type="button" title="Abrir brújula LUX" aria-label="Abrir brújula LUX"><small>N</small><svg viewBox="0 0 24 24" fill="none"><path d="m12 2 3.8 10L12 22 8.2 12 12 2Z" stroke="currentColor" stroke-width="1.1"/><path d="m12 2 3.8 10L12 2Z" fill="#d9efff" opacity=".8"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/></svg></button>
+    <div class="hint">Deslizá la estrella para explorar</div>
+    <div class="compass" id="compass" title="Brújula: esperando sensor de orientación">
+      <div class="compass-label north">N</div><div class="compass-label east">E</div><div class="compass-label south">S</div><div class="compass-label west">O</div>
+      <div class="compass-ticks"></div><div class="compass-dial" id="compassDial"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 8 61 49 50 92 39 49Z" fill="rgba(184,220,255,.16)" stroke="#b8d9f6" stroke-width="1.2"/><path d="M50 8 50 50 39 49Z" fill="#eaf6ff"/><path d="M50 8 61 49 50 50Z" fill="#789bbd"/><circle cx="50" cy="50" r="3" fill="#eff8ff" stroke="#819fbc"/></svg></div>
+      <div class="compass-degree" id="compassDegree">---°</div><div class="compass-state" id="compassState">BUSCANDO SENSOR</div>
+    </div>
   </main>
   <footer class="bottom"><span>ORBITAL NAVIGATION</span><span id="modeLabel">SISTEMA EN REPOSO</span></footer>
 </div>
@@ -101,13 +117,11 @@ addEventListener('resize',resize);resize();
 function draw(t){ctx.clearRect(0,0,w,h);for(const s of stars){const tw=.78+.22*Math.sin(t*s.s+s.p);ctx.beginPath();ctx.fillStyle=`rgba(220,235,255,${s.a*tw})`;ctx.arc(s.x,s.y,s.r,0,Math.PI*2);ctx.fill();}requestAnimationFrame(draw);}requestAnimationFrame(draw);
 const stage=document.getElementById('stage'),comet=document.getElementById('comet'),panel=document.getElementById('panel'),panelTitle=document.getElementById('panelTitle'),panelBody=document.getElementById('panelBody'),modeLabel=document.getElementById('modeLabel'),toast=document.getElementById('toast');
 let dragging=false,start=null,offset={x:0,y:0},lastTouch=0;
-const center=()=>({x:stage.clientWidth/2,y:stage.clientHeight/2+17});
+const center=()=>({x:stage.clientWidth/2,y:stage.clientHeight/2});
 function setComet(x,y){comet.style.left=x+'px';comet.style.top=y+'px';}
 function resetComet(){const c=center();setComet(c.x,c.y);stage.classList.remove('active');modeLabel.textContent='SISTEMA EN REPOSO';}
 function showToast(msg){toast.textContent=msg;toast.classList.add('show');clearTimeout(showToast.timer);showToast.timer=setTimeout(()=>toast.classList.remove('show'),1800);}
 const views={
- SISTEMA:{title:'LUX · SISTEMA OPERATIVO',body:'<p>El entorno se despliega desde la estrella. Elegí un módulo para entrar; la navegación orbital sigue siendo el control principal.</p><div class="launcher-grid"><button class="launcher-tile" data-open="IAN"><strong>✧ IAN</strong><small>Inteligencia central</small></button><button class="launcher-tile" data-open="VORTEX"><strong>◈ VORTEX</strong><small>Exploración y cálculo</small></button><button class="launcher-tile" data-open="ECO"><strong>⌁ ECO</strong><small>Verificación y evidencia</small></button><button class="launcher-tile" data-open="MESH"><strong>◎ MESH</strong><small>Red de dispositivos</small></button><button class="launcher-tile" data-open="MEMORIA"><strong>◉ MEMORIA</strong><small>Contexto y conocimiento</small></button><button class="launcher-tile" data-open="HERRAMIENTAS"><strong>⌘ HERRAMIENTAS</strong><small>Utilidades LUX</small></button><button class="launcher-tile" data-open="CONTACTOS"><strong>♧ CONTACTOS</strong><small>Personas y conversaciones</small></button><button class="launcher-tile" data-open="BRUJULA"><strong>⌖ BRÚJULA</strong><small>Orientación</small></button></div>'},
- BRUJULA:{title:'BRÚJULA LUX',body:'<p>Instrumento visual de orientación integrado en el núcleo orbital.</p><div class="compass-readout"><div>N<small>Norte</small></div><div>E<small>Este</small></div><div>S<small>Sur</small></div><div>O<small>Oeste</small></div></div><p>La lectura de rumbo y los sensores del dispositivo se integrarán en una etapa posterior; esta vista todavía es visual.</p>'},
  IAN:{title:'IAN',body:'<p>Inteligencia central de LUX.</p><p>Este espacio será conectado al motor IAN cuando integremos el backend. Por ahora es una vista de prototipo.</p><div class="chatbox"><input id="ianInput" placeholder="Escribí un mensaje…"><button id="ianSend">Enviar</button></div>'},
  CONTACTOS:{title:'CONTACTOS',body:'<p>Conversaciones y personas conectadas.</p><div class="item"><span>Conversaciones recientes</span><small>Próximamente</small></div><div class="item"><span>Contactos LUX</span><small>Sincronización pendiente</small></div><p>La mensajería real requerirá identidad, permisos y cifrado.</p>'},
  VORTEX:{title:'VORTEX',body:'<p>Motor de exploración, descomposición de problemas y cálculo.</p><div class="item"><span>Explorar hipótesis</span><small>En preparación</small></div><div class="item"><span>Procesamiento</span><small>Prototipo</small></div>'},
@@ -117,13 +131,13 @@ const views={
  HERRAMIENTAS:{title:'HERRAMIENTAS',body:'<p>Herramientas y utilidades del ecosistema LUX.</p><div class="item"><span>Espacio de trabajo</span><small>Próximamente</small></div>'},
  ACTIVIDAD:{title:'ACTIVIDAD',body:'<p>Notificaciones y actividad reciente.</p><div class="item"><span>No hay actividad nueva</span><small>—</small></div>'}
 };
-function openView(key){const v=views[key];if(!v)return;panelTitle.textContent=v.title;panelBody.innerHTML=v.body;panel.classList.add('open');panel.setAttribute('aria-hidden','false');modeLabel.textContent=v.title;resetComet();panelBody.querySelectorAll('[data-open]').forEach(btn=>btn.addEventListener('click',()=>openView(btn.dataset.open)));if(key==='IAN'){const send=document.getElementById('ianSend');send?.addEventListener('click',()=>{const input=document.getElementById('ianInput');if(input.value.trim())showToast('Prototipo: IAN todavía no está conectado');});}}
+function openView(key){const v=views[key];if(!v)return;panelTitle.textContent=v.title;panelBody.innerHTML=v.body;panel.classList.add('open');panel.setAttribute('aria-hidden','false');modeLabel.textContent=v.title;resetComet();if(key==='IAN'){const send=document.getElementById('ianSend');send?.addEventListener('click',()=>{const input=document.getElementById('ianInput');if(input.value.trim())showToast('Prototipo: IAN todavía no está conectado');});}}
 function closeAll(){panel.classList.remove('open');panel.setAttribute('aria-hidden','true');resetComet();showToast('Universo LUX en reposo');}
-document.getElementById('closeBtn').addEventListener('click',closeAll);document.getElementById('compassBtn').addEventListener('click',()=>openView('BRUJULA'));panel.addEventListener('click',e=>{if(e.target===panel)closeAll();});
+document.getElementById('closeBtn').addEventListener('click',closeAll);panel.addEventListener('click',e=>{if(e.target===panel)closeAll();});
 function direction(dx,dy){const deg=(Math.atan2(-dy,dx)*180/Math.PI+360)%360; // 0 right, 90 up
  if(deg>=67.5&&deg<112.5)return 'CONTACTOS';
  if(deg>=22.5&&deg<67.5)return 'ACTIVIDAD';
- if(deg>=337.5||deg<22.5)return 'SISTEMA';
+ if(deg>=337.5||deg<22.5)return 'VORTEX';
  if(deg>=292.5&&deg<337.5)return 'HERRAMIENTAS';
  if(deg>=247.5&&deg<292.5)return 'CERRAR';
  if(deg>=202.5&&deg<247.5)return 'MESH';
@@ -139,7 +153,8 @@ const core=document.getElementById('core');
 core.addEventListener('click',()=>{const now=Date.now();if(now-lastTouch<360){openView('IAN');lastTouch=0;}else{lastTouch=now;showToast('Doble toque para entrar en IAN');}});
 document.getElementById('searchBtn').addEventListener('click',()=>{const q=document.getElementById('searchInput').value.trim();if(q)showToast('Búsqueda: '+q+' · motor pendiente de conexión');});
 document.getElementById('searchInput').addEventListener('keydown',e=>{if(e.key==='Enter')document.getElementById('searchBtn').click();});
-resetComet();
-if('serviceWorker' in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
-</script>
-</body></html>
+// LUX OS: reloj local en tiempo real y estado de conectividad.
+const clockEl=document.getElementById('liveClock'),dateEl=document.getElementById('liveDate'),connectionEl=document.getElementById('connectionState');
+function updateSystemClock(){const now=new Date();clockEl.textContent=new Intl.DateTimeFormat('es-AR',{hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false}).format(now);dateEl.textContent=new Intl.DateTimeFormat('es-AR',{weekday:'short',day:'2-digit',month:'short',year:'numeric'}).format(now).toUpperCase();}
+updateSystemClock();setInterval(updateSystemClock,1000);
+function updateConnection(){const online=navigator.onLine;connectionEl.
