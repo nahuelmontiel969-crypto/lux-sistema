@@ -1,3 +1,4 @@
+
 <!doctype html>
 <html lang="es">
 <head>
@@ -105,6 +106,43 @@ const center=()=>({x:stage.clientWidth/2,y:stage.clientHeight/2});
 function setComet(x,y){comet.style.left=x+'px';comet.style.top=y+'px';}
 function resetComet(){const c=center();setComet(c.x,c.y);stage.classList.remove('active');modeLabel.textContent='SISTEMA EN REPOSO';}
 function showToast(msg){toast.textContent=msg;toast.classList.add('show');clearTimeout(showToast.timer);showToast.timer=setTimeout(()=>toast.classList.remove('show'),1800);}
+
+// LUX: doble toque en el fondo para activar o salir de pantalla completa.
+let lastBackgroundTap=0;
+let lastBackgroundPosition={x:0,y:0};
+
+document.addEventListener('pointerdown',async(e)=>{
+  if(panel.classList.contains('open'))return;
+
+  // No interferir con los controles ni con la navegación orbital.
+  if(e.target.closest('button,input,.search,.core-wrap,#comet,.compass,.panel,.toast'))return;
+
+  const now=Date.now();
+  const distance=Math.hypot(
+    e.clientX-lastBackgroundPosition.x,
+    e.clientY-lastBackgroundPosition.y
+  );
+
+  if(now-lastBackgroundTap<400&&distance<35){
+    lastBackgroundTap=0;
+
+    try{
+      if(!document.fullscreenElement){
+        await document.documentElement.requestFullscreen();
+        showToast('LUX · PANTALLA COMPLETA');
+      }else{
+        await document.exitFullscreen();
+        showToast('LUX · VISTA NORMAL');
+      }
+    }catch(error){
+      showToast('Pantalla completa no disponible en este navegador');
+    }
+  }else{
+    lastBackgroundTap=now;
+    lastBackgroundPosition={x:e.clientX,y:e.clientY};
+  }
+});
+
 const views={
  IAN:{title:'IAN',body:'<p>Inteligencia central de LUX.</p><p>Este espacio será conectado al motor IAN cuando integremos el backend. Por ahora es una vista de prototipo.</p><div class="chatbox"><input id="ianInput" placeholder="Escribí un mensaje…"><button id="ianSend">Enviar</button></div>'},
  CONTACTOS:{title:'CONTACTOS',body:'<p>Conversaciones y personas conectadas.</p><div class="item"><span>Conversaciones recientes</span><small>Próximamente</small></div><div class="item"><span>Contactos LUX</span><small>Sincronización pendiente</small></div><p>La mensajería real requerirá identidad, permisos y cifrado.</p>'},
@@ -118,7 +156,7 @@ const views={
 function openView(key){const v=views[key];if(!v)return;panelTitle.textContent=v.title;panelBody.innerHTML=v.body;panel.classList.add('open');panel.setAttribute('aria-hidden','false');modeLabel.textContent=v.title;resetComet();if(key==='IAN'){const send=document.getElementById('ianSend');send?.addEventListener('click',()=>{const input=document.getElementById('ianInput');if(input.value.trim())showToast('Prototipo: IAN todavía no está conectado');});}}
 function closeAll(){panel.classList.remove('open');panel.setAttribute('aria-hidden','true');resetComet();showToast('Universo LUX en reposo');}
 document.getElementById('closeBtn').addEventListener('click',closeAll);panel.addEventListener('click',e=>{if(e.target===panel)closeAll();});
-function direction(dx,dy){const deg=(Math.atan2(-dy,dx)*180/Math.PI+360)%360; // 0 right, 90 up
+function direction(dx,dy){const deg=(Math.atan2(-dy,dx)*180/Math.PI+360)%360;
  if(deg>=67.5&&deg<112.5)return 'CONTACTOS';
  if(deg>=22.5&&deg<67.5)return 'ACTIVIDAD';
  if(deg>=337.5||deg<22.5)return 'VORTEX';
@@ -140,4 +178,5 @@ document.getElementById('searchInput').addEventListener('keydown',e=>{if(e.key==
 resetComet();
 if('serviceWorker' in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
 </script>
-</body></html>
+</body>
+</html>
