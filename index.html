@@ -61,15 +61,6 @@ button,input{font:inherit}button{color:inherit}
 .chatbox button,.primary{border:1px solid rgba(179,218,255,.24);border-radius:20px;background:rgba(125,185,235,.12);padding:10px 15px;color:#e8f5ff;cursor:pointer}
 .toast{position:fixed;z-index:30;bottom:calc(72px + var(--safe-bottom));left:50%;transform:translate(-50%,12px);opacity:0;transition:.25s;background:rgba(9,18,29,.9);border:1px solid var(--line);padding:10px 15px;border-radius:20px;font-size:11px;color:#cfe5fa;pointer-events:none;white-space:nowrap}
 .toast.show{opacity:1;transform:translate(-50%,0)}
-
-.os-tag{font-size:8px;letter-spacing:.2em;color:#83a9ca;border:1px solid rgba(169,216,255,.22);border-radius:5px;padding:2px 4px;vertical-align:2px;margin-left:4px}
-.systembar{display:flex;align-items:center;gap:12px}.clockbox{display:flex;flex-direction:column;align-items:flex-end;line-height:1.15}.clockbox strong{font-size:15px;font-weight:500;letter-spacing:.08em;font-variant-numeric:tabular-nums}.clockbox small{font-size:8px;letter-spacing:.13em;color:#8294a9;margin-top:4px}.connection{font-size:8px;letter-spacing:.1em;color:#8dcdb5;white-space:nowrap}.fullscreen-btn{width:31px;height:31px;border:1px solid rgba(180,210,240,.18);border-radius:9px;background:rgba(8,15,25,.55);color:#c8def2;font-size:19px;line-height:1;cursor:pointer}
-.compass{position:absolute;right:0;bottom:18px;width:82px;height:82px;border:1px solid rgba(180,210,240,.24);border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle,rgba(17,31,47,.82),rgba(4,9,16,.72));color:#a9bfd6;box-shadow:0 5px 25px rgba(0,0,0,.28),inset 0 0 18px rgba(135,185,230,.07);opacity:.96}
-.compass:before{content:"";position:absolute;inset:5px;border:1px solid rgba(180,210,240,.11);border-radius:50%}.compass-ticks{position:absolute;inset:9px;border-radius:50%;background:repeating-conic-gradient(from 0deg,rgba(190,218,245,.62) 0deg 1deg,transparent 1deg 15deg);mask:radial-gradient(circle,transparent 0 78%,#000 80% 84%,transparent 86%)}
-.compass-dial{width:49px;height:49px;transition:transform .12s linear;filter:drop-shadow(0 0 5px rgba(153,202,245,.3))}.compass-dial svg{width:100%;height:100%}.compass-label{position:absolute;font-size:7px;font-weight:600;letter-spacing:.08em;color:#c5d9ed}.compass-label.north{top:5px;color:#e5f4ff}.compass-label.east{right:6px}.compass-label.south{bottom:5px}.compass-label.west{left:5px}.compass-degree{position:absolute;bottom:-17px;font-size:9px;letter-spacing:.08em;color:#b9cde1;font-variant-numeric:tabular-nums}.compass-state{position:absolute;top:calc(100% + 1px);font-size:6px;letter-spacing:.11em;color:#70869d;white-space:nowrap}
-@media(max-width:420px){.systembar{gap:8px}.connection{display:none}.clockbox strong{font-size:13px}.compass{width:72px;height:72px;right:2px;bottom:16px}.compass-dial{width:43px;height:43px}}
-@media(min-width:700px){.compass{right:8px;bottom:26px;width:94px;height:94px}.compass-dial{width:56px;height:56px}}
-
 @keyframes meteor {0%{transform:translate(-65vw,-20vh) rotate(-18deg);opacity:0}8%{opacity:.85}22%{opacity:0}100%{transform:translate(65vw,20vh) rotate(-18deg);opacity:0}}
 .ambient-meteor{position:fixed;z-index:1;top:47%;left:50%;width:180px;height:1px;pointer-events:none;background:linear-gradient(90deg,transparent,rgba(169,218,255,.55),#fff);filter:drop-shadow(0 0 5px #8acaff);animation:meteor 12s linear infinite;opacity:0}
 @media(min-width:700px){.app{padding-left:36px;padding-right:36px}.search{top:calc(50% - 190px)}.hint{top:calc(50% + 90px)}}
@@ -80,10 +71,7 @@ button,input{font:inherit}button{color:inherit}
 <body>
 <canvas id="space" aria-hidden="true"></canvas><div class="aurora"></div><div class="ambient-meteor"></div>
 <div class="app">
-  <header class="top">
-    <div class="brand">LUX <span class="os-tag">OS</span></div>
-    <div class="systembar"><div class="clockbox"><strong id="liveClock">--:--:--</strong><small id="liveDate">CARGANDO FECHA</small></div><span class="connection" id="connectionState">● EN LÍNEA</span><button class="fullscreen-btn" id="fullscreenBtn" aria-label="Pantalla completa" title="Pantalla completa">⛶</button></div>
-  </header>
+  <header class="top"><div class="brand">LUX</div><div class="status">UNIVERSAL · SPATIAL</div></header>
   <main class="stage" id="stage">
     <div class="search">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg>
@@ -95,11 +83,7 @@ button,input{font:inherit}button{color:inherit}
     <div class="core-wrap" id="coreWrap" aria-label="IAN, doble toque"><div class="core-halo"></div><div class="core" id="core"></div></div>
     <div id="comet" aria-label="Arrastrar estrella para navegar"><div class="comet-tail"></div><div class="comet-head"></div></div>
     <div class="hint">Deslizá la estrella para explorar</div>
-    <div class="compass" id="compass" title="Brújula: esperando sensor de orientación">
-      <div class="compass-label north">N</div><div class="compass-label east">E</div><div class="compass-label south">S</div><div class="compass-label west">O</div>
-      <div class="compass-ticks"></div><div class="compass-dial" id="compassDial"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 8 61 49 50 92 39 49Z" fill="rgba(184,220,255,.16)" stroke="#b8d9f6" stroke-width="1.2"/><path d="M50 8 50 50 39 49Z" fill="#eaf6ff"/><path d="M50 8 61 49 50 50Z" fill="#789bbd"/><circle cx="50" cy="50" r="3" fill="#eff8ff" stroke="#819fbc"/></svg></div>
-      <div class="compass-degree" id="compassDegree">---°</div><div class="compass-state" id="compassState">BUSCANDO SENSOR</div>
-    </div>
+    <div class="compass" title="Brújula orientativa"><small>N</small><svg viewBox="0 0 24 24" fill="none"><path d="m12 2 3.8 10L12 22 8.2 12 12 2Z" stroke="currentColor" stroke-width="1.1"/><path d="m12 2 3.8 10L12 2Z" fill="#d9efff" opacity=".8"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/></svg></div>
   </main>
   <footer class="bottom"><span>ORBITAL NAVIGATION</span><span id="modeLabel">SISTEMA EN REPOSO</span></footer>
 </div>
@@ -153,8 +137,7 @@ const core=document.getElementById('core');
 core.addEventListener('click',()=>{const now=Date.now();if(now-lastTouch<360){openView('IAN');lastTouch=0;}else{lastTouch=now;showToast('Doble toque para entrar en IAN');}});
 document.getElementById('searchBtn').addEventListener('click',()=>{const q=document.getElementById('searchInput').value.trim();if(q)showToast('Búsqueda: '+q+' · motor pendiente de conexión');});
 document.getElementById('searchInput').addEventListener('keydown',e=>{if(e.key==='Enter')document.getElementById('searchBtn').click();});
-// LUX OS: reloj local en tiempo real y estado de conectividad.
-const clockEl=document.getElementById('liveClock'),dateEl=document.getElementById('liveDate'),connectionEl=document.getElementById('connectionState');
-function updateSystemClock(){const now=new Date();clockEl.textContent=new Intl.DateTimeFormat('es-AR',{hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false}).format(now);dateEl.textContent=new Intl.DateTimeFormat('es-AR',{weekday:'short',day:'2-digit',month:'short',year:'numeric'}).format(now).toUpperCase();}
-updateSystemClock();setInterval(updateSystemClock,1000);
-function updateConnection(){const online=navigator.onLine;connectionEl.
+resetComet();
+if('serviceWorker' in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
+</script>
+</body></html>
