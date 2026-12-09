@@ -107,39 +107,67 @@ function setComet(x,y){comet.style.left=x+'px';comet.style.top=y+'px';}
 function resetComet(){const c=center();setComet(c.x,c.y);stage.classList.remove('active');modeLabel.textContent='SISTEMA EN REPOSO';}
 function showToast(msg){toast.textContent=msg;toast.classList.add('show');clearTimeout(showToast.timer);showToast.timer=setTimeout(()=>toast.classList.remove('show'),1800);}
 
-// LUX: doble toque en el fondo para activar o salir de pantalla completa.
-let lastBackgroundTap=0;
-let lastBackgroundPosition={x:0,y:0};
+// PANTALLA COMPLETA: doble toque en cualquier zona negra libre.
+let backgroundTapTimer=null;
+let backgroundTapPosition=null;
 
-document.addEventListener('pointerdown',async(e)=>{
+async function toggleLuxFullscreen(){
+  try{
+    if(document.fullscreenElement){
+      await document.exitFullscreen();
+      showToast('LUX · VISTA NORMAL');
+      return;
+    }
+
+    if(document.documentElement.requestFullscreen){
+      await document.documentElement.requestFullscreen({navigationUI:'hide'});
+      showToast('LUX · PANTALLA COMPLETA');
+      return;
+    }
+
+    showToast('Usá Chrome: menú ⋮ > Agregar a pantalla principal');
+  }catch(error){
+    showToast('Chrome bloqueó pantalla completa. Probá desde el menú ⋮');
+  }
+}
+
+document.addEventListener('pointerup',(e)=>{
   if(panel.classList.contains('open'))return;
 
-  // No interferir con los controles ni con la navegación orbital.
   if(e.target.closest('button,input,.search,.core-wrap,#comet,.compass,.panel,.toast'))return;
 
   const now=Date.now();
-  const distance=Math.hypot(
-    e.clientX-lastBackgroundPosition.x,
-    e.clientY-lastBackgroundPosition.y
-  );
+  const position={x:e.clientX,y:e.clientY};
 
-  if(now-lastBackgroundTap<400&&distance<35){
-    lastBackgroundTap=0;
+  if(backgroundTapTimer && backgroundTapPosition){
+    const distance=Math.hypot(
+      position.x-backgroundTapPosition.x,
+      position.y-backgroundTapPosition.y
+    );
 
-    try{
-      if(!document.fullscreenElement){
-        await document.documentElement.requestFullscreen();
-        showToast('LUX · PANTALLA COMPLETA');
-      }else{
-        await document.exitFullscreen();
-        showToast('LUX · VISTA NORMAL');
-      }
-    }catch(error){
-      showToast('Pantalla completa no disponible en este navegador');
+    if(distance<45){
+      clearTimeout(backgroundTapTimer);
+      backgroundTapTimer=null;
+      backgroundTapPosition=null;
+      toggleLuxFullscreen();
+      return;
     }
+  }
+
+  backgroundTapPosition=position;
+  clearTimeout(backgroundTapTimer);
+  backgroundTapTimer=setTimeout(()=>{
+    backgroundTapTimer=null;
+    backgroundTapPosition=null;
+  },450);
+});
+
+// Detectar cambios de pantalla completa.
+document.addEventListener('fullscreenchange',()=>{
+  if(document.fullscreenElement){
+    document.body.classList.add('lux-fullscreen');
   }else{
-    lastBackgroundTap=now;
-    lastBackgroundPosition={x:e.clientX,y:e.clientY};
+    document.body.classList.remove('lux-fullscreen');
   }
 });
 
