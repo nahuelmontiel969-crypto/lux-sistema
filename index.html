@@ -1,728 +1,96 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>LUX</title>
-  <style>
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      user-select: none;
-      -webkit-tap-highlight-color: transparent;
-    }
-
-    html, body {
-      width: 100%;
-      height: 100%;
-      overflow: hidden;
-      background: radial-gradient(circle at 50% 45%, #0c1633 0%, #03050c 82%);
-      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
-      color: #f1f5f9;
-    }
-
-    #skyCanvas {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      z-index: 1;
-      pointer-events: none;
-    }
-
-    .lux-header {
-      position: fixed;
-      top: 15%;
-      left: 50%;
-      transform: translateX(-50%);
-      z-index: 2;
-      text-align: center;
-      pointer-events: none;
-    }
-
-    .lux-title {
-      font-size: clamp(2.8rem, 8vw, 4.5rem);
-      font-weight: 300;
-      letter-spacing: 0.45em;
-      padding-left: 0.45em;
-      color: #ffffff;
-      text-shadow:
-        0 0 12px rgba(255, 255, 255, 0.95),
-        0 0 28px rgba(76, 201, 240, 0.85),
-        0 0 55px rgba(255, 209, 102, 0.55);
-    }
-
-    .lux-clock {
-      margin-top: 8px;
-      font-size: clamp(1rem, 3.6vw, 1.35rem);
-      font-weight: 400;
-      letter-spacing: 0.22em;
-      color: #e0f2fe;
-      text-shadow:
-        0 0 10px rgba(76, 201, 240, 0.8),
-        0 0 22px rgba(255, 209, 102, 0.45);
-    }
-
-    #shootingStar {
-      position: fixed;
-      width: 68px;
-      height: 68px;
-      border-radius: 50%;
-      z-index: 10;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      touch-action: none;
-      transform: translate(-50%, -50%);
-    }
-
-    .star-core {
-      width: 16px;
-      height: 16px;
-      border-radius: 50%;
-      background: #ffffff;
-      box-shadow:
-        0 0 12px 4px #ffffff,
-        0 0 26px 8px #ffd166,
-        0 0 46px 14px #4cc9f0;
-      position: relative;
-      z-index: 2;
-    }
-
-    .star-tail {
-      position: absolute;
-      right: 33px;
-      top: 50%;
-      width: 115px;
-      height: 3px;
-      transform-origin: right center;
-      transform: translateY(-50%) rotate(-18deg);
-      background: linear-gradient(90deg, rgba(76,201,240,0) 0%, rgba(76,201,240,0.5) 55%, rgba(255,255,255,0.95) 100%);
-      border-radius: 999px;
-      pointer-events: none;
-    }
-
-    #chatOverlay {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      z-index: 30;
-      background: rgba(2, 4, 10, 0.82);
-      backdrop-filter: blur(8px);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 12px;
-    }
-
-    #chatOverlay.active {
-      display: flex;
-    }
-
-    .chat-window {
-      width: 100%;
-      max-width: 520px;
-      height: 88vh;
-      max-height: 760px;
-      background: rgba(10, 17, 40, 0.94);
-      border: 1px solid rgba(76, 201, 240, 0.3);
-      border-radius: 20px;
-      display: flex;
-      flex-direction: column;
-      overflow: hidden;
-    }
-
-    .chat-top {
-      padding: 12px 16px;
-      border-bottom: 1px solid rgba(76, 201, 240, 0.25);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      background: rgba(6, 11, 26, 0.85);
-      gap: 8px;
-    }
-
-    .chat-top-title {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      font-weight: 600;
-      letter-spacing: 0.12em;
-      font-size: 0.88rem;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
-    }
-
-    .status-dot {
-      width: 9px;
-      height: 9px;
-      border-radius: 50%;
-      background: #ffd166;
-      box-shadow: 0 0 10px #ffd166;
-      flex-shrink: 0;
-    }
-
-    .top-actions {
-      display: flex;
-      gap: 6px;
-      flex-shrink: 0;
-    }
-
-    .icon-btn {
-      background: rgba(255, 255, 255, 0.08);
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      color: #f1f5f9;
-      padding: 5px 10px;
-      border-radius: 8px;
-      font-size: 0.75rem;
-      cursor: pointer;
-    }
-
-    .nav-tabs {
-      display: flex;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-      background: rgba(6, 11, 26, 0.55);
-    }
-
-    .nav-tab {
-      flex: 1;
-      padding: 9px 6px;
-      text-align: center;
-      font-size: 0.75rem;
-      color: #94a3b8;
-      background: transparent;
-      border: none;
-      border-bottom: 2px solid transparent;
-      cursor: pointer;
-    }
-
-    .nav-tab.active {
-      color: #ffffff;
-      border-bottom-color: #4cc9f0;
-      background: rgba(76, 201, 240, 0.1);
-    }
-
-    .agents-bar {
-      display: flex;
-      gap: 6px;
-      padding: 8px 12px;
-      overflow-x: auto;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-    }
-
-    .agent-chip {
-      padding: 5px 11px;
-      border-radius: 999px;
-      font-size: 0.73rem;
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      color: #cbd5e1;
-      cursor: pointer;
-      white-space: nowrap;
-    }
-
-    .agent-chip.active {
-      background: rgba(76, 201, 240, 0.22);
-      border-color: #4cc9f0;
-      color: #ffffff;
-    }
-
-    .view-panel {
-      flex: 1;
-      display: none;
-      flex-direction: column;
-      overflow: hidden;
-    }
-
-    .view-panel.active {
-      display: flex;
-    }
-
-    .chat-messages {
-      flex: 1;
-      padding: 14px;
-      overflow-y: auto;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      user-select: text;
-    }
-
-    .msg {
-      max-width: 85%;
-      padding: 10px 13px;
-      border-radius: 14px;
-      font-size: 0.88rem;
-      line-height: 1.42;
-      word-wrap: break-word;
-    }
-
-    .msg.lux {
-      align-self: flex-start;
-      background: rgba(30, 41, 59, 0.85);
-      border: 1px solid rgba(76, 201, 240, 0.24);
-    }
-
-    .msg.user {
-      align-self: flex-end;
-      background: linear-gradient(135deg, rgba(76, 201, 240, 0.3), rgba(59, 130, 246, 0.35));
-      border: 1px solid rgba(76, 201, 240, 0.45);
-    }
-
-    .msg-meta {
-      font-size: 0.66rem;
-      color: #ffd166;
-      margin-bottom: 4px;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-    }
-
-    .msg img {
-      max-width: 100%;
-      max-height: 220px;
-      border-radius: 10px;
-      margin-top: 6px;
-      display: block;
-    }
-
-    .msg audio {
-      width: 100%;
-      max-width: 250px;
-      height: 36px;
-      margin-top: 6px;
-    }
-
-    .chat-input-area {
-      padding: 10px;
-      border-top: 1px solid rgba(76, 201, 240, 0.25);
-      display: flex;
-      gap: 6px;
-      align-items: center;
-      background: rgba(6, 11, 26, 0.88);
-    }
-
-    .chat-input-area input[type="text"] {
-      flex: 1;
-      min-width: 0;
-      background: rgba(255, 255, 255, 0.08);
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      border-radius: 12px;
-      padding: 9px 12px;
-      color: #ffffff;
-      font-size: 0.88rem;
-      outline: none;
-    }
-
-    .media-btn {
-      background: rgba(255, 255, 255, 0.08);
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      color: #f1f5f9;
-      border-radius: 10px;
-      padding: 8px 10px;
-      font-size: 0.85rem;
-      cursor: pointer;
-    }
-
-    .media-btn.recording {
-      background: rgba(239, 68, 68, 0.4);
-      border-color: #ef4444;
-    }
-
-    .send-btn {
-      background: #4cc9f0;
-      color: #03050c;
-      border: none;
-      border-radius: 12px;
-      padding: 9px 14px;
-      font-weight: 600;
-      font-size: 0.85rem;
-      cursor: pointer;
-    }
-
-    .sub-panel {
-      padding: 14px;
-      overflow-y: auto;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      user-select: text;
-    }
-
-    .card-box {
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      border-radius: 14px;
-      padding: 12px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .card-box h4 {
-      font-size: 0.82rem;
-      color: #ffd166;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-    }
-
-    .field-input {
-      background: rgba(255, 255, 255, 0.08);
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      border-radius: 10px;
-      padding: 8px 11px;
-      color: #ffffff;
-      font-size: 0.86rem;
-      outline: none;
-      width: 100%;
-    }
-
-    .primary-btn {
-      background: #4cc9f0;
-      color: #03050c;
-      border: none;
-      border-radius: 10px;
-      padding: 8px 12px;
-      font-weight: 600;
-      font-size: 0.82rem;
-      cursor: pointer;
-    }
-
-    .secondary-btn {
-      background: rgba(255, 255, 255, 0.08);
-      color: #f1f5f9;
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      border-radius: 10px;
-      padding: 7px 11px;
-      font-size: 0.8rem;
-      cursor: pointer;
-    }
-
-    .contact-item {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 9px 11px;
-      border-radius: 10px;
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      font-size: 0.84rem;
-    }
-
-    .search-result {
-      padding: 10px 12px;
-      border-radius: 10px;
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid rgba(76, 201, 240, 0.2);
-      font-size: 0.83rem;
-    }
-
-    .muted-note {
-      font-size: 0.75rem;
-      color: #94a3b8;
-      line-height: 1.35;
-    }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#050914">
+<meta name="description" content="LUX — un nuevo espacio para explorar, crear y conectar.">
+<link rel="manifest" href="manifest.json">
+<title>LUX — Intelligence, beyond limits</title>
+<style>
+:root{color-scheme:dark;--bg:#050914;--panel:rgba(12,22,42,.72);--line:rgba(148,190,255,.16);--cyan:#73e3f5;--violet:#9d8cff;--muted:#9aaac4;--gold:#e8c98a}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif;background:var(--bg);color:#eef5ff}
+body{overflow-x:hidden;background:radial-gradient(ellipse at 50% 35%,#142347 0%,#091327 38%,#050914 75%);min-height:100vh}
+#stars{position:fixed;inset:0;pointer-events:none;opacity:.75;background-image:radial-gradient(1px 1px at 8% 18%,#fff 99%,transparent),radial-gradient(1px 1px at 24% 72%,#b9dfff 99%,transparent),radial-gradient(2px 2px at 78% 23%,#fff 99%,transparent),radial-gradient(1px 1px at 91% 68%,#c8d9ff 99%,transparent),radial-gradient(1px 1px at 57% 12%,#fff 99%,transparent),radial-gradient(1px 1px at 42% 88%,#a6d9ff 99%,transparent);background-size:370px 310px}
+header{position:relative;z-index:2;display:flex;align-items:center;justify-content:space-between;padding:calc(16px + env(safe-area-inset-top)) 20px 14px;max-width:1100px;margin:auto}
+.brand{display:flex;align-items:center;gap:10px;letter-spacing:.32em;font-size:18px;font-weight:700}.brand-mark{width:28px;height:28px;border:1px solid #7be5f4;border-radius:50%;display:grid;place-items:center;box-shadow:0 0 22px #51d7f755;color:var(--cyan);font-size:14px}
+.status{font-size:11px;color:#9cb0cb;letter-spacing:.12em;border:1px solid var(--line);padding:8px 11px;border-radius:30px;background:#0a1427aa}
+main{position:relative;z-index:1;max-width:920px;margin:0 auto;padding:22px 18px 100px}
+.eyebrow{text-align:center;color:var(--cyan);font-size:10px;letter-spacing:.28em;text-transform:uppercase;margin-top:22px}
+h1{text-align:center;font-size:clamp(42px,10vw,76px);font-weight:300;letter-spacing:.18em;margin:12px 0 8px;text-shadow:0 0 35px #68d9f533}
+.sub{text-align:center;color:var(--muted);font-size:14px;letter-spacing:.04em;margin:0 auto 24px;max-width:480px;line-height:1.6}
+.search{position:relative;max-width:620px;margin:0 auto 28px;border:1px solid #8bdcf044;border-radius:18px;background:linear-gradient(120deg,#101e38dd,#11152cdd);box-shadow:0 12px 50px #0008,inset 0 1px #ffffff12;display:flex;align-items:center;padding:6px 8px 6px 16px;overflow:hidden}
+.search input{min-width:0;flex:1;background:transparent;border:0;outline:0;color:white;padding:12px 8px;font-size:14px}.search input::placeholder{color:#8292ad}
+.search button{border:0;background:linear-gradient(135deg,#8ae8f4,#9b8aff);color:#06101d;border-radius:12px;padding:11px 15px;font-weight:700}
+.shooting{position:absolute;top:12px;right:95px;width:56px;height:1px;background:linear-gradient(90deg,transparent,#d7faff,transparent);transform:rotate(-28deg);opacity:.8;animation:shoot 5s infinite;pointer-events:none}
+@keyframes shoot{0%,65%{transform:translate(-80px,35px) rotate(-28deg);opacity:0}70%{opacity:1}82%{transform:translate(45px,-20px) rotate(-28deg);opacity:0}100%{opacity:0}}
+.orbit-wrap{height:270px;display:grid;place-items:center;position:relative;margin:0 auto 20px;max-width:540px}
+.orbit{width:230px;height:230px;border:1px solid #78dff433;border-radius:50%;position:absolute;box-shadow:0 0 65px #6e8bff10,inset 0 0 55px #55d5f508}
+.orbit:before,.orbit:after{content:"";position:absolute;inset:20px;border:1px solid #a28fff24;border-radius:50%;transform:rotateX(68deg) rotate(-25deg)}
+.orbit:after{inset:-14px;transform:rotateX(68deg) rotate(35deg)}
+.core{width:112px;height:112px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 38% 32%,#d5ffff 0,#71ddec 8%,#5263b4 32%,#182449 66%,#070e20 80%);box-shadow:0 0 35px #63d9f799,0 0 100px #6d7aff35;position:relative}
+.core:after{content:"";position:absolute;inset:-14px;border:1px solid #8be6f477;border-radius:50%;animation:pulse 4s infinite}
+.core span{font-size:22px;letter-spacing:.18em;color:#f3ffff;text-shadow:0 0 14px #fff}
+@keyframes pulse{50%{transform:scale(1.12);opacity:.35}}
+.constellation{position:absolute;width:100%;height:100%;max-width:450px;opacity:.75}
+.constellation line{stroke:#8cc8ed;stroke-width:1;opacity:.42}.constellation circle{fill:#d8f4ff;filter:drop-shadow(0 0 4px #8be7ff)}
+.star-label{position:absolute;font-size:9px;color:#9eb9d7;letter-spacing:.08em}
+.label-a{top:35px;left:13%}.label-b{top:58px;left:49%}.label-c{top:85px;right:12%}
+.menu{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;max-width:650px;margin:0 auto 26px}
+.tile{border:1px solid var(--line);border-radius:16px;background:linear-gradient(145deg,#13213a9c,#0b1428b8);padding:15px 8px;text-align:center;color:#eaf5ff;cursor:pointer;transition:.2s}
+.tile:active,.tile:hover{transform:translateY(-2px);border-color:#77dff477;background:#172b48}
+.tile .ico{font-size:20px;display:block;margin-bottom:8px;color:var(--cyan)}.tile b{font-size:11px;font-weight:600;letter-spacing:.04em}.tile small{display:block;color:#8296b5;font-size:9px;margin-top:5px}
+.info{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:650px;margin:auto}
+.card{border:1px solid var(--line);background:var(--panel);backdrop-filter:blur(16px);border-radius:18px;padding:16px}
+.card-head{display:flex;align-items:center;justify-content:space-between;color:#dcecff;font-size:12px;margin-bottom:10px}
+.card p{margin:0;color:var(--muted);font-size:11px;line-height:1.55}
+.moon{font-size:26px;color:var(--gold);margin-right:8px}.moonrow{display:flex;align-items:center}
+.chat{position:fixed;z-index:5;left:0;right:0;bottom:0;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:linear-gradient(180deg,transparent,#050914 28%);pointer-events:none}
+.chatbar{pointer-events:auto;max-width:760px;margin:auto;border:1px solid #84dff044;border-radius:18px;background:#101b31ee;display:flex;align-items:center;padding:6px 7px 6px 15px;box-shadow:0 8px 35px #0009}
+.chatbar input{flex:1;min-width:0;border:0;outline:0;background:transparent;color:white;padding:10px 5px;font-size:13px}.chatbar button{width:38px;height:38px;border:0;border-radius:12px;background:#83e2ef;color:#071321;font-size:17px;margin-left:5px}
+.toast{position:fixed;z-index:10;left:50%;bottom:90px;transform:translateX(-50%);background:#182944;border:1px solid #77dff455;padding:11px 16px;border-radius:12px;color:#dffaff;font-size:12px;max-width:90%;text-align:center;display:none}
+@media(min-width:700px){main{padding-top:35px}.orbit-wrap{height:310px}.orbit{width:260px;height:260px}.core{width:128px;height:128px}.menu{gap:14px}.tile{padding:19px 12px}}
+@media(max-width:390px){.menu{grid-template-columns:repeat(4,1fr);gap:7px}.tile{padding:12px 4px}.tile b{font-size:10px}.tile small{font-size:8px}.info{gap:8px}.card{padding:12px}}
+</style>
 </head>
 <body>
-
-  <canvas id="skyCanvas"></canvas>
-
-  <div class="lux-header">
-    <div class="lux-title">LUX</div>
-    <div class="lux-clock" id="luxClock"></div>
-  </div>
-
-  <div id="shootingStar" role="button" tabindex="0" aria-label="Abrir chat LUX">
-    <div class="star-tail"></div>
-    <div class="star-core"></div>
-  </div>
-
-  <div id="chatOverlay">
-    <div class="chat-window">
-      <div class="chat-top">
-        <div class="chat-top-title">
-          <span class="status-dot"></span>
-          <span id="activeSessionLabel">LUX // SESIÓN</span>
-        </div>
-        <div class="top-actions">
-          <button type="button" class="icon-btn" id="exportJsonBtn">JSON</button>
-          <button type="button" class="icon-btn" id="closeChatBtn">Cerrar</button>
-        </div>
-      </div>
-
-      <div class="nav-tabs">
-        <button type="button" class="nav-tab active" data-tab="chat">Chat</button>
-        <button type="button" class="nav-tab" data-tab="contacts">Contactos</button>
-        <button type="button" class="nav-tab" data-tab="search">Buscar</button>
-        <button type="button" class="nav-tab" data-tab="account">Usuario</button>
-      </div>
-
-      <div class="view-panel active" id="panel-chat">
-        <div class="agents-bar" id="targetsBar"></div>
-        <div class="chat-messages" id="chatMessages"></div>
-        <form class="chat-input-area" id="chatForm">
-          <input type="file" id="photoInput" accept="image/*" style="display:none;" />
-          <button type="button" class="media-btn" id="photoBtn" title="Enviar foto">📷</button>
-          <button type="button" class="media-btn" id="audioBtn" title="Grabar audio">🎙️</button>
-          <input type="text" id="chatInput" placeholder="Escribe un mensaje..." autocomplete="off" />
-          <button type="submit" class="send-btn">Enviar</button>
-        </form>
-      </div>
-
-      <div class="view-panel" id="panel-contacts">
-        <div class="sub-panel">
-          <div class="card-box">
-            <h4>Agregar contacto</h4>
-            <input type="text" class="field-input" id="contactNameInput" placeholder="Nombre (ej. Mi mujer)" />
-            <input type="text" class="field-input" id="contactAliasInput" placeholder="Detalle o usuario" />
-            <button type="button" class="primary-btn" id="addContactBtn">Guardar contacto</button>
-          </div>
-          <div class="card-box">
-            <h4>Lista de contactos</h4>
-            <div id="contactsList" style="display:flex; flex-direction:column; gap:8px;"></div>
-          </div>
-        </div>
-      </div>
-
-      <div class="view-panel" id="panel-search">
-        <div class="sub-panel">
-          <div class="card-box">
-            <h4>Buscar información en LUX</h4>
-            <input type="text" class="field-input" id="searchQueryInput" placeholder="Buscar en mensajes o contactos..." />
-            <button type="button" class="primary-btn" id="runSearchBtn">Buscar</button>
-          </div>
-          <div id="searchResults" style="display:flex; flex-direction:column; gap:8px;"></div>
-        </div>
-      </div>
-
-      <div class="view-panel" id="panel-account">
-        <div class="sub-panel">
-          <div class="card-box">
-            <h4>Usuario y contraseña</h4>
-            <p class="muted-note">Crea una cuenta o inicia sesión con usuario y contraseña.</p>
-            <input type="text" class="field-input" id="loginUserInput" placeholder="Usuario" />
-            <input type="password" class="field-input" id="loginPassInput" placeholder="Contraseña" />
-            <div style="display:flex; gap:8px;">
-              <button type="button" class="primary-btn" id="loginBtn" style="flex:1;">Entrar</button>
-              <button type="button" class="secondary-btn" id="registerBtn" style="flex:1;">Crear cuenta</button>
-            </div>
-            <div id="authStatus" class="muted-note"></div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <script>
-    (function () {
-      var clockEl = document.getElementById('luxClock');
-      function updateClock() {
-        var now = new Date();
-        var hh = String(now.getHours()).padStart(2, '0');
-        var mm = String(now.getMinutes()).padStart(2, '0');
-        var ss = String(now.getSeconds()).padStart(2, '0');
-        if (clockEl) clockEl.textContent = hh + ':' + mm + ':' + ss;
-      }
-      updateClock();
-      setInterval(updateClock, 1000);
-
-      var canvas = document.getElementById('skyCanvas');
-      var ctx = canvas && canvas.getContext ? canvas.getContext('2d') : null;
-      var width = window.innerWidth || 360;
-      var height = window.innerHeight || 640;
-      var stars = [];
-
-      var constellations = [
-        {
-          stars: [
-            { x: 0.22, y: 0.36 },
-            { x: 0.30, y: 0.38 },
-            { x: 0.25, y: 0.47 },
-            { x: 0.265, y: 0.475 },
-            { x: 0.28, y: 0.48 },
-            { x: 0.21, y: 0.58 },
-            { x: 0.31, y: 0.57 }
-          ],
-          lines: [[0,1],[0,2],[1,4],[2,3],[3,4],[2,5],[4,6],[5,6]]
-        },
-        {
-          stars: [
-            { x: 0.76, y: 0.34 },
-            { x: 0.76, y: 0.48 },
-            { x: 0.71, y: 0.40 },
-            { x: 0.81, y: 0.41 }
-          ],
-          lines: [[0,1],[2,3]]
-        },
-        {
-          stars: [
-            { x: 0.55, y: 0.68 },
-            { x: 0.61, y: 0.66 },
-            { x: 0.66, y: 0.69 },
-            { x: 0.71, y: 0.72 },
-            { x: 0.72, y: 0.79 },
-            { x: 0.80, y: 0.78 },
-            { x: 0.81, y: 0.71 }
-          ],
-          lines: [[0,1],[1,2],[2,3],[3,4],[4,5],[5,6],[6,3]]
-        }
-      ];
-
-      function buildStars() {
-        var count = Math.max(70, Math.floor((width * height) / 6000));
-        stars = [];
-        for (var i = 0; i < count; i++) {
-          stars.push({
-            x: Math.random() * width,
-            y: Math.random() * height,
-            r: Math.random() * 1.6 + 0.5,
-            a: Math.random() * 0.75 + 0.25,
-            s: Math.random() * 0.015 + 0.005
-          });
-        }
-      }
-
-      function setCanvasSize() {
-        width = window.innerWidth || (document.documentElement && document.documentElement.clientWidth) || 360;
-        height = window.innerHeight || (document.documentElement && document.documentElement.clientHeight) || 640;
-        if (canvas) {
-          canvas.width = width;
-          canvas.height = height;
-        }
-        buildStars();
-      }
-
-      function renderSky(t) {
-        if (ctx) {
-          ctx.clearRect(0, 0, width, height);
-          for (var i = 0; i < stars.length; i++) {
-            var st = stars[i];
-            var alpha = Math.max(0.2, Math.min(1, st.a + Math.sin((t || 0) * st.s) * 0.25));
-            ctx.beginPath();
-            ctx.arc(st.x, st.y, st.r, 0, Math.PI * 2);
-            ctx.fillStyle = 'rgba(255,255,255,' + alpha.toFixed(3) + ')';
-            ctx.fill();
-          }
-
-          for (var c = 0; c < constellations.length; c++) {
-            var grp = constellations[c];
-            ctx.strokeStyle = 'rgba(76, 201, 240, 0.28)';
-            ctx.lineWidth = 1;
-            for (var l = 0; l < grp.lines.length; l++) {
-              var p1 = grp.stars[grp.lines[l][0]];
-              var p2 = grp.stars[grp.lines[l][1]];
-              ctx.beginPath();
-              ctx.moveTo(p1.x * width, p1.y * height);
-              ctx.lineTo(p2.x * width, p2.y * height);
-              ctx.stroke();
-            }
-            for (var k = 0; k < grp.stars.length; k++) {
-              var pt = grp.stars[k];
-              ctx.beginPath();
-              ctx.arc(pt.x * width, pt.y * height, 2.5, 0, Math.PI * 2);
-              ctx.fillStyle = '#e0f2fe';
-              ctx.fill();
-            }
-          }
-        }
-        requestAnimationFrame(renderSky);
-      }
-
-      window.addEventListener('resize', setCanvasSize);
-      setCanvasSize();
-      requestAnimationFrame(renderSky);
-
-      var starEl = document.getElementById('shootingStar');
-      var chatOverlay = document.getElementById('chatOverlay');
-      var chatInput = document.getElementById('chatInput');
-
-      var starX = width * 0.5;
-      var starY = height * 0.52;
-      var dragging = false;
-      var moved = false;
-      var startX = 0;
-      var startY = 0;
-      var orbiting = true;
-      var theta = 0;
-
-      function openLuxChat() {
-        if (!chatOverlay) return;
-        chatOverlay.classList.add('active');
-        refreshSessionText();
-        renderTargets();
-        renderMessages();
-        renderContacts();
-        setTimeout(function () {
-          if (chatInput) chatInput.focus();
-        }, 120);
-      }
-
-      function closeLuxChat() {
-        if (!chatOverlay) return;
-        chatOverlay.classList.remove('active');
-      }
-
-      function loopStar() {
-        if (starEl) {
-          if (orbiting && !dragging) {
-            theta += 0.014;
-            var rx = Math.min(width * 0.34, 220);
-            var ry = Math.min(height * 0.14, 90);
-            starX = width * 0.5 + Math.cos(theta) * rx;
-            starY = height * 0.52 + Math.sin(theta) * ry;
-          }
-          starEl.style.left = starX + 'px';
-          starEl.style.top = starY + 'px';
-        }
-        requestAnimationFrame(loopStar);
-      }
-      requestAnimationFrame(loopStar);
-
-      function pointFromEvent(ev) {
-        if (ev.touches && ev.touches.length > 0) {
-          return { x: ev.touches[0].clientX, y: ev.touches[0].clientY };
-        }
-        if (ev.changedTouches && ev.changedTouches.length > 0) {
-          return { x: ev.changedTouches[0].clientX, y: ev.changedTouches[0].clientY };
-        }
-        return { x: ev.clientX || 0, y: ev.clientY || 0 };
-      }
-
-      function onDown(ev) {
-        var p = pointFromEvent(ev);
-        dragging = true;
-        moved = false;
-        orbiting = false;
-        startX = p.x;
-        startY = p.y;
-      }
-
-      function onMove(ev) {
-        if (!dragging) return;
-        var p = pointFromEvent(ev);
-        if (Math.hypot(p.x - startX, p.y - startY) > 14) {
-          moved = true;
-        }
-        starX = Math.max(30, Math.min(width - 30, p.x));
-        starY = Math.max(30, Math.min(height - 30, p.y));
-      }
-
-      function onUp() {
-        if (!dragging) return;
-        var wasTap = !moved;
-        dragging = false;
-        moved = false;
-        if (wasTap) {
-          openLuxChat();
-        }
-      }
-
-      if (starEl) {
-        starEl.addEventListener('mousedown', onDown);
-        starEl.addEventListener('touchstar
+<div id="stars"></div>
+<header><div class="brand"><div class="brand-mark">✦</div><span>LUX</span></div><div class="status">● SISTEMA EN LÍNEA · DEMO</div></header>
+<main>
+  <div class="eyebrow">Un nuevo espacio para explorar</div>
+  <h1>LUX</h1>
+  <p class="sub">Inteligencia, conocimiento y conexión.<br>Más allá de los límites.</p>
+  <form class="search" id="searchForm"><span style="color:#82ddeb">⌕</span><input id="searchInput" placeholder="Explorá el universo de posibilidades..." autocomplete="off"><div class="shooting"></div><button type="submit">Explorar</button></form>
+  <section class="orbit-wrap" aria-label="Núcleo visual de LUX">
+    <svg class="constellation" viewBox="0 0 450 270" aria-hidden="true">
+      <line x1="55" y1="68" x2="190" y2="100"/><line x1="190" y1="100" x2="285" y2="58"/><line x1="285" y1="58" x2="390" y2="112"/>
+      <line x1="190" y1="100" x2="220" y2="195"/><line x1="220" y1="195" x2="300" y2="222"/>
+      <circle cx="55" cy="68" r="2.5"/><circle cx="190" cy="100" r="3"/><circle cx="285" cy="58" r="2.5"/><circle cx="390" cy="112" r="2.5"/><circle cx="220" cy="195" r="2"/><circle cx="300" cy="222" r="2"/>
+    </svg>
+    <div class="orbit"></div><div class="core"><span>✦</span></div>
+    <span class="star-label label-a">ALNITAK</span><span class="star-label label-b">ALNILAM</span><span class="star-label label-c">MINTAKA</span>
+  </section>
+  <nav class="menu" aria-label="Módulos principales">
+    <button class="tile" data-msg="IAN será el núcleo coordinador de inteligencia de LUX."><span class="ico">✧</span><b>IAN</b><small>Inteligencia</small></button>
+    <button class="tile" data-msg="VORTEX estará dedicado a explorar problemas, descomponer tareas y calcular."><span class="ico">⟁</span><b>VORTEX</b><small>Exploración</small></button>
+    <button class="tile" data-msg="ECO verificará resultados, evidencias e integridad."><span class="ico">◈</span><b>ECO</b><small>Verificación</small></button>
+    <button class="tile" data-msg="LUX MESH permitirá conectar dispositivos cercanos sin Internet."><span class="ico">⌘</span><b>MESH</b><small>Conexión</small></button>
+  </nav>
+  <section class="info">
+    <div class="card"><div class="card-head"><span>FASE LUNAR</span><span>◌</span></div><div class="moonrow"><span class="moon" id="moonIcon">🌒</span><div><div id="moonName" style="font-size:12px">Calculando...</div><p id="moonDate"></p></div></div></div>
+    <div class="card"><div class="card-head"><span>ESTADO DE LUX</span><span style="color:#83e2b8">●</span></div><p>Interfaz de demostración activa. Los motores de IA y la red distribuida se conectarán en próximas etapas.</p></div>
+  </section>
+</main>
+<div class="chat"><form class="chatbar" id="chatForm"><span style="color:#7dddec">✧</span><input id="chatInput" placeholder="Escribí tu mensaje a LUX..." autocomplete="off"><button aria-label="Enviar mensaje" type="submit">↑</button></form></div>
+<div class="toast" id="toast" role="status"></div>
+<script>
+const toast=document.getElementById('toast');let toastTimer;
+function notify(msg){toast.textContent=msg;toast.style.display='block';clearTimeout(toastTimer);toastTimer=setTimeout(()=>toast.style.display='none',3000)}
+document.querySelectorAll('.tile').forEach(b=>b.addEventListener('click',()=>notify(b.dataset.msg)));
+document.getElementById('searchForm').addEventListener('submit',e=>{e.preventDefault();const v=document.getElementById('searchInput').value.trim();notify(v?`Exploración preparada: ${v}`:'Escribí algo para explorar.')});
+document.getElementById('chatForm').addEventListener('submit',e=>{e.preventDefault();const i=document.getElementById('chatInput');const v=i.value.trim();if(!v){notify('Escribí un mensaje para comenzar.');return}notify('Chat de demostración: el motor IAN se conectará en la siguiente etapa.');i.value=''});
+function moonPhase(date){const synodic=29.530588853,known=Date.UTC(2000,0,6,18,14);let days=(date.getTime()-known)/86400000;let age=((days%synodic)+synodic)%synodic;let p=age/synodic;let names=['Luna nueva','Luna creciente','Cuarto creciente','Gibosa creciente','Luna llena','Gibosa menguante','Cuarto menguante','Luna menguante'];let icons=['🌑','🌒','🌓','🌔','🌕','🌖','🌗','🌘'];let idx=Math.floor((p*8)+.5)%8;return {name:names[idx],icon:icons[idx]}}
+const m=moonPhase(new Date());document.getElementById('moonName').textContent=m.name;document.getElementById('moonIcon').textContent=m.icon;document.getElementById('moonDate').textContent=new Intl.DateTimeFormat('es-AR',{day:'2-digit',month:'short',year:'numeric'}).format(new Date());
+if('serviceWorker' in navigator && location.protocol.startsWith('http')){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}))}
+</script>
+</body></html>
