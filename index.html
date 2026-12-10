@@ -1,117 +1,20 @@
-<!doctype html>
-<html lang="es">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#070b14">
-<title>LUX Genesis — Economía digital en construcción</title>
-<style>
-:root{--bg:#070b14;--panel:#101827;--panel2:#0b1220;--gold:#e8c46b;--blue:#6ab9ff;--muted:#aab6c8;--line:rgba(232,196,107,.2);--white:#f4f7fb}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#1b3152 0%,#0a1220 42%,var(--bg) 75%);color:var(--white);font:16px/1.55 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
-a{color:inherit;text-decoration:none}.wrap{width:min(1120px,92%);margin:auto}.nav{display:flex;align-items:center;justify-content:space-between;padding:22px 0;border-bottom:1px solid rgba(255,255,255,.08)}.brand{font-weight:900;letter-spacing:.2em;color:var(--gold);font-size:1.15rem}.navlinks{display:flex;gap:22px;color:var(--muted);font-size:.9rem}.pill{border:1px solid var(--line);border-radius:999px;padding:7px 12px;color:var(--gold);font-size:.78rem;letter-spacing:.08em;text-transform:uppercase}
-.hero{padding:86px 0 68px;text-align:center;position:relative}.orb{width:118px;height:118px;border-radius:50%;margin:0 auto 28px;background:radial-gradient(circle at 35% 30%,#fff4c5 0,#e8c46b 13%,#916b29 42%,#15263e 70%,#080d17 100%);box-shadow:0 0 35px #e8c46b55,0 0 100px #4a9eea30,inset -15px -18px 28px #0009;position:relative}.orb:after{content:"";position:absolute;inset:-17px;border:1px solid #e8c46b55;border-radius:50%;transform:rotate(-22deg) scaleY(.34)}h1{font-size:clamp(2.7rem,8vw,5.7rem);line-height:.98;letter-spacing:.04em;margin:0;color:#fff}.gold{color:var(--gold)}.lead{max-width:720px;margin:24px auto;color:#c2cede;font-size:clamp(1rem,2.5vw,1.2rem)}.actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:30px}.btn{display:inline-flex;align-items:center;justify-content:center;padding:13px 20px;border-radius:12px;font-weight:750;border:1px solid var(--line);cursor:pointer}.primary{background:linear-gradient(135deg,#f2d78f,#b98736);color:#111827;border:0}.secondary{background:#ffffff08;color:var(--white)}.notice{margin:24px auto 0;max-width:780px;padding:12px 16px;border:1px solid #6ab9ff35;background:#6ab9ff0b;border-radius:12px;color:#b9d9f6;font-size:.88rem}
-section{padding:58px 0}.eyebrow{color:var(--gold);letter-spacing:.16em;text-transform:uppercase;font-size:.75rem;font-weight:800}.section-title{font-size:clamp(1.8rem,4vw,3rem);line-height:1.1;margin:10px 0 14px}.sub{color:var(--muted);max-width:720px}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:28px}.card{background:linear-gradient(160deg,#121d2d,#0b1220);border:1px solid rgba(255,255,255,.09);border-radius:18px;padding:22px;min-height:190px}.icon{font-size:1.55rem;color:var(--gold)}.card h3{margin:12px 0 7px}.card p{margin:0;color:var(--muted);font-size:.94rem}
-.split{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:stretch}.panel{background:linear-gradient(160deg,#121d2d,#0b1220);border:1px solid var(--line);border-radius:20px;padding:26px}.stat{font-size:2rem;font-weight:850;color:var(--gold)}label{display:block;color:#c8d3e1;font-size:.9rem;margin:15px 0 6px}input,select{width:100%;padding:12px 13px;border-radius:10px;background:#080f1b;color:#fff;border:1px solid #344258;font:inherit}input:focus,select:focus{outline:2px solid #6ab9ff88;border-color:var(--blue)}.result{padding:14px;background:#080f1b;border-radius:12px;margin-top:14px;border:1px solid #ffffff12}.result strong{color:var(--gold)}.allocation{display:flex;height:12px;border-radius:99px;overflow:hidden;background:#263348;margin:16px 0}.allocation span:nth-child(1){width:40%;background:#e8c46b}.allocation span:nth-child(2){width:25%;background:#6ab9ff}.allocation span:nth-child(3){width:20%;background:#9b8cf4}.allocation span:nth-child(4){width:15%;background:#66827b}.list{padding-left:19px;color:var(--muted)}.list li{margin:9px 0}.roadmap{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:25px}.step{border-top:2px solid var(--gold);padding:15px 12px;background:#ffffff06;border-radius:0 0 12px 12px}.step b{display:block;margin-bottom:6px}.step small{color:var(--muted)}
-footer{border-top:1px solid #ffffff15;padding:30px 0 45px;color:var(--muted);font-size:.85rem}.footerrow{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}.disclaimer{font-size:.82rem;color:#98a8bc;max-width:900px;margin-top:16px}
-@media(max-width:760px){.navlinks{display:none}.grid{grid-template-columns:1fr}.split{grid-template-columns:1fr}.roadmap{grid-template-columns:1fr 1fr}.hero{padding:64px 0 48px}.panel{padding:20px}}
-@media(max-width:420px){.roadmap{grid-template-columns:1fr}}
-</style>
-</head>
-<body>
-<header class="wrap nav">
-  <a class="brand" href="#">LUX / GENESIS</a>
-  <nav class="navlinks"><a href="#vision">Visión</a><a href="#ecosistema">Ecosistema</a><a href="#economia">Modelo económico</a><a href="#ruta">Hoja de ruta</a></nav>
-  <span class="pill">Proyecto en desarrollo</span>
-</header>
-<main>
-  <section class="hero wrap">
-    <div class="orb" aria-hidden="true"></div>
-    <div class="pill">Una economía digital conectada</div>
-    <h1>LUX <span class="gold">GENESIS</span></h1>
-    <p class="lead">Una infraestructura en construcción para conectar servicios digitales, inteligencia artificial y capacidad de cómputo mediante una economía transparente y verificable.</p>
-    <div class="actions"><a class="btn primary" href="#vision">Explorar el proyecto</a><a class="btn secondary" href="#economia">Ver simulador económico</a></div>
-    <div class="notice"><b>Transparencia:</b> LUX Genesis es actualmente un proyecto conceptual y demostrativo. No hay una moneda emitida, venta de tokens, rendimiento prometido ni inversión abierta.</div>
-  </section>
-
-  <section id="vision" class="wrap">
-    <div class="eyebrow">01 / La visión</div>
-    <h2 class="section-title">No empezar por especular.<br><span class="gold">Empezar por crear utilidad.</span></h2>
-    <p class="sub">La propuesta es construir primero servicios que las personas y empresas puedan usar. La moneda solo tendrá sentido cuando exista una economía real que necesite pagar, acceder o intercambiar valor dentro del ecosistema.</p>
-  </section>
-
-  <section id="ecosistema" class="wrap">
-    <div class="eyebrow">02 / Ecosistema</div>
-    <h2 class="section-title">Cuatro piezas, una dirección.</h2>
-    <div class="grid">
-      <article class="card"><div class="icon">◈</div><h3>LUX Coin</h3><p>Activo digital previsto para utilidad dentro del ecosistema. Emisión y distribución todavía sin definir ni desplegar.</p></article>
-      <article class="card"><div class="icon">⌘</div><h3>LUX Chain</h3><p>Evaluación de una blockchain existente para validar una primera versión con menores costos y herramientas auditadas.</p></article>
-      <article class="card"><div class="icon">✳</div><h3>IAN + LUX Compute</h3><p>Servicios de IA y cómputo que puedan convertirse en utilidad verificable y fuentes de ingresos reales.</p></article>
-    </div>
-  </section>
-
-  <section id="economia" class="wrap">
-    <div class="eyebrow">03 / Laboratorio económico</div>
-    <h2 class="section-title">Simulador de escenarios</h2>
-    <p class="sub">Explorá cómo cambia una distribución hipotética. Esto no representa una oferta, precio de mercado, valoración ni recomendación de inversión.</p>
-    <div class="split" style="margin-top:25px">
-      <div class="panel">
-        <h3>Parámetros de simulación</h3>
-        <label for="supply">Unidades hipotéticas totales</label>
-        <input id="supply" type="number" min="1" step="1000000" value="1000000000">
-        <label for="community">Comunidad (%)</label><input id="community" type="number" min="0" max="100" value="40">
-        <label for="development">Desarrollo (%)</label><input id="development" type="number" min="0" max="100" value="25">
-        <label for="treasury">Tesorería y operación (%)</label><input id="treasury" type="number" min="0" max="100" value="20">
-        <label for="reserve">Reserva (%)</label><input id="reserve" type="number" min="0" max="100" value="15">
-        <div class="result" id="validation" aria-live="polite">Distribución total: <strong>100%</strong></div>
-      </div>
-      <div class="panel">
-        <h3>Distribución calculada</h3>
-        <div class="stat" id="totalDisplay">1.000.000.000</div>
-        <div class="allocation"><span></span><span></span><span></span><span></span></div>
-        <div id="breakdown" class="list">
-          <p>Comunidad: 400.000.000</p><p>Desarrollo: 250.000.000</p><p>Tesorería: 200.000.000</p><p>Reserva: 150.000.000</p>
-        </div>
-        <div class="result"><strong>Regla de diseño:</strong> no fijar suministro definitivo ni asignaciones del equipo hasta completar análisis legal, económico, de seguridad y gobernanza.</div>
-      </div>
-    </div>
-  </section>
-
-  <section id="ruta" class="wrap">
-    <div class="eyebrow">04 / Ejecución</div>
-    <h2 class="section-title">Avanzar rápido, sin saltarnos verificaciones.</h2>
-    <div class="roadmap">
-      <div class="step"><b>1. Fundamentos</b><small>Documento técnico, casos de uso, riesgos y modelo económico.</small></div>
-      <div class="step"><b>2. Prototipo</b><small>Testnet, contrato de prueba y exploración pública verificable.</small></div>
-      <div class="step"><b>3. Utilidad</b><small>Primer servicio LUX que pueda cobrarse sin depender de la cotización de un token.</small></div>
-      <div class="step"><b>4. Auditoría</b><small>Revisión independiente, legal y de seguridad antes de cualquier lanzamiento real.</small></div>
-    </div>
-  </section>
-</main>
-<footer>
-  <div class="wrap">
-    <div class="footerrow"><b class="brand">LUX / GENESIS</b><span>Prototipo público · Versión 0.1</span></div>
-    <p class="disclaimer">Este sitio es una demostración informativa. No constituye una oferta de valores, solicitud de inversión, asesoramiento financiero ni promesa de rentabilidad. No conecta billeteras, no recibe fondos, no emite tokens y no almacena datos personales. Los parámetros del simulador son hipotéticos.</p>
-    <p>© LUX — Identidad y concepto en desarrollo.</p>
-  </div>
-</footer>
-<script>
-(function(){
- const ids=['supply','community','development','treasury','reserve'];
- const fmt=n=>new Intl.NumberFormat('es-AR',{maximumFractionDigits:0}).format(n);
- function update(){
-  const vals=ids.map(id=>Number(document.getElementById(id).value));
-  const [s,c,d,t,r]=vals; const sum=c+d+t+r;
-  const validation=document.getElementById('validation');
-  const valid=Number.isFinite(s)&&s>0&&[c,d,t,r].every(x=>Number.isFinite(x)&&x>=0&&x<=100)&&sum===100;
-  validation.innerHTML=valid?'Distribución total: <strong>100% — válida para simulación</strong>':'<strong style="color:#ff9b9b">Revisar parámetros:</strong> los porcentajes deben sumar exactamente 100% y el suministro debe ser positivo.';
-  document.getElementById('totalDisplay').textContent=fmt(s>0?s:0);
-  const percentages=[c,d,t,r];
-  document.querySelectorAll('.allocation span').forEach((el,i)=>el.style.width=Math.max(0,percentages[i])+'%');
-  const names=['Comunidad','Desarrollo','Tesorería y operación','Reserva'];
-  document.getElementById('breakdown').innerHTML=names.map((name,i)=>'<p>'+name+': <strong>'+fmt(valid?s*percentages[i]/100:0)+'</strong></p>').join('');
- }
- ids.forEach(id=>document.getElementById(id).addEventListener('input',update)); update();
-})();
-</script>
-</body>
-</html>
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#050914"><title>IAN · LUX Evolution</title><style>
+:root{--bg:#050914;--panel:#0b1425;--panel2:#101d33;--blue:#42a5ff;--blue2:#1769c2;--gold:#d9b66f;--gold2:#ffe0a0;--text:#eaf2ff;--muted:#91a4bd;--line:#203654;--ok:#55d6a1;--warn:#f4c66b}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% 0%,#10294a 0,#071326 34%,var(--bg) 75%);color:var(--text);font:15px system-ui,Segoe UI,Arial;min-height:100vh}button,input,textarea,select{font:inherit}.app{max-width:1280px;margin:auto;padding:20px}.top{display:flex;align-items:center;justify-content:space-between;gap:14px;border-bottom:1px solid var(--line);padding:8px 0 18px}.brand{display:flex;align-items:center;gap:12px}.sigil{width:44px;height:44px;border:1px solid var(--gold);border-radius:50%;display:grid;place-items:center;color:var(--gold2);font-size:23px;box-shadow:0 0 26px #d9b66f30}.brand h1{font-size:19px;letter-spacing:.18em;margin:0;color:var(--gold2)}.brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:.16em;margin-top:3px}.status{color:var(--muted);font-size:12px}.dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--ok);margin-right:7px;box-shadow:0 0 10px var(--ok)}.hero{text-align:center;padding:35px 10px 25px}.hero .eyebrow{color:var(--blue);letter-spacing:.28em;font-size:10px}.hero h2{font-size:clamp(26px,5vw,42px);font-weight:500;letter-spacing:.06em;margin:10px 0;color:var(--gold2)}.hero p{color:var(--muted);max-width:720px;margin:0 auto;line-height:1.6}.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:14px}.card{background:linear-gradient(145deg,#0d1a2d,#08111f);border:1px solid var(--line);border-radius:16px;padding:17px;box-shadow:0 12px 40px #0005}.card h3{margin:0 0 13px;font-size:13px;letter-spacing:.13em;color:var(--gold2);font-weight:600}.metric{grid-column:span 3}.metric strong{display:block;font-size:28px;color:var(--blue);font-weight:500}.metric span{color:var(--muted);font-size:12px}.wide{grid-column:span 8}.side{grid-column:span 4}.half{grid-column:span 6}.layers{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}.layer{border:1px solid #28466b;background:#0a1a2d;border-radius:12px;padding:12px 8px;text-align:center}.layer b{display:block;color:var(--blue);font-size:12px}.layer small{display:block;color:var(--muted);font-size:10px;margin-top:5px}.field{width:100%;background:#050c17;color:var(--text);border:1px solid #294463;border-radius:9px;padding:11px;margin:5px 0 10px;outline:none}.field:focus{border-color:var(--blue);box-shadow:0 0 0 2px #42a5ff20}textarea.field{min-height:80px;resize:vertical}.btn{border:1px solid #3a6590;border-radius:9px;background:linear-gradient(135deg,#12365b,#0b2440);color:#eaf4ff;padding:10px 14px;cursor:pointer}.btn.gold{background:linear-gradient(135deg,#9a7134,#d8b36c);border-color:#f1d28f;color:#15100a;font-weight:700}.btn:active{transform:translateY(1px)}.row{display:flex;gap:8px;flex-wrap:wrap}.muted{color:var(--muted);font-size:12px}.list{display:grid;gap:8px}.item{padding:10px;border:1px solid #203653;border-radius:10px;background:#091525}.item b{color:#dceaff}.item small{display:block;color:var(--muted);margin-top:4px;overflow-wrap:anywhere}.pill{font-size:10px;padding:4px 7px;border:1px solid #315579;border-radius:30px;color:var(--blue)}.goldtxt{color:var(--gold2)}.notice{border-left:3px solid var(--gold);padding:9px 12px;background:#d9b66f0c;color:var(--muted);font-size:12px;line-height:1.5}.footer{padding:25px 0;color:#61748d;text-align:center;font-size:10px;letter-spacing:.14em}@media(max-width:800px){.metric{grid-column:span 6}.wide,.side,.half{grid-column:span 12}.layers{grid-template-columns:repeat(2,1fr)}.top{align-items:flex-start}.status{text-align:right}}@media(max-width:420px){.app{padding:13px}.metric{grid-column:span 6}.hero{padding:25px 4px}.brand h1{font-size:16px}}
+</style></head><body><main class="app"><header class="top"><div class="brand"><div class="sigil">✧</div><div><h1>IAN <span style="color:var(--blue)">/</span> LUX</h1><small>EVOLUTION INTELLIGENCE CORE</small></div></div><div class="status"><span class="dot"></span><span id="connection">NÚCLEO LOCAL</span><br><span id="clock"></span></div></header><section class="hero"><div class="eyebrow">SISTEMA HÍBRIDO · MEMORIA EVOLUTIVA</div><h2>Inteligencia sin fecha de caducidad</h2><p>Memoria persistente, conocimiento verificable, proveedores intercambiables y aprendizaje bajo auditoría. Un núcleo modular preparado para evolucionar.</p></section><section class="grid">
+<div class="card metric"><span>RECUERDOS ACTIVOS</span><strong id="memCount">—</strong><span>Memoria persistente</span></div><div class="card metric"><span>PROPUESTAS</span><strong id="learnCount">—</strong><span>En cuarentena</span></div><div class="card metric"><span>PROVEEDORES</span><strong id="providerCount">—</strong><span>Configurados y listos</span></div><div class="card metric"><span>INTEGRIDAD</span><strong id="auditState">—</strong><span>Ledger de evidencia</span></div>
+<div class="card wide"><h3>ARQUITECTURA DE MEMORIA POR CAPAS</h3><div class="layers"><div class="layer"><b>EPISÓDICA</b><small>Experiencias y eventos</small></div><div class="layer"><b>SEMÁNTICA</b><small>Hechos y conocimiento</small></div><div class="layer"><b>PROCEDURAL</b><small>Métodos y habilidades</small></div><div class="layer"><b>PROYECTOS</b><small>Objetivos y decisiones</small></div><div class="layer"><b>PERFIL</b><small>Preferencias autorizadas</small></div></div><p class="muted">Los recuerdos se guardan con consentimiento explícito, fuente, confianza, fecha y posibilidad de reemplazo.</p></div>
+<div class="card side"><h3>ESTADO DEL NÚCLEO</h3><div id="providers" class="list"><div class="item muted">Consultando estado…</div></div><p class="notice">Los modelos son motores reemplazables. La memoria, las reglas y las evidencias permanecen independientes del proveedor.</p></div>
+<div class="card half"><h3>INCORPORAR UN RECUERDO</h3><label class="muted">Capa</label><select class="field" id="layer"><option value="semantic">Semántica</option><option value="episodic">Episódica</option><option value="procedural">Procedural</option><option value="project">Proyecto</option><option value="profile">Perfil</option></select><input class="field" id="title" placeholder="Título del recuerdo"><textarea class="field" id="content" placeholder="Contenido que querés conservar"></textarea><label class="muted"><input type="checkbox" id="consent"> Confirmo que quiero guardar este recuerdo en la memoria persistente.</label><p><button class="btn gold" onclick="saveMemory()">Guardar recuerdo</button></p><div id="memoryMsg" class="muted"></div></div>
+<div class="card half"><h3>BUSCAR EN LA MEMORIA</h3><input class="field" id="query" placeholder="Buscar por palabra o concepto"><div class="row"><button class="btn" onclick="searchMemory()">Buscar</button><button class="btn" onclick="loadMemory()">Ver recientes</button></div><div id="memoryResults" class="list" style="margin-top:12px"></div></div>
+<div class="card half"><h3>PROPONER UN APRENDIZAJE</h3><input class="field" id="ltitle" placeholder="Qué descubrió o qué debería aprender"><textarea class="field" id="ldetail" placeholder="Explicación y por qué podría mejorar IAN"></textarea><input class="field" id="lsource" placeholder="Fuente / referencia"><button class="btn" onclick="proposeLearning()">Enviar a cuarentena</button><p class="muted">Nada modifica el núcleo automáticamente. Primero se registra, luego se revisa.</p><div id="learningMsg" class="muted"></div></div>
+<div class="card half"><h3>VORTEX · ECO · EVIDENCE</h3><div class="item"><b>VORTEX</b><small>Explora hipótesis y genera candidatos; no decide qué es verdad.</small></div><div class="item"><b>ECO</b><small>Comprueba contratos, integridad y pruebas reproducibles.</small></div><div class="item"><b>EVIDENCE LEDGER</b><small id="auditText">Verificando cadena de auditoría…</small></div><button class="btn" onclick="verifyAudit()">Verificar integridad</button></div>
+<div class="card" style="grid-column:span 12"><h3>PRINCIPIOS INMUTABLES</h3><div class="row"><span class="pill">COMPUTED ≠ PROVED</span><span class="pill">AGENT ≠ AUTHORITY</span><span class="pill">VORTEX DISCOVERS</span><span class="pill">ECO VERIFIES</span><span class="pill">HUMAN-APPROVED LEARNING</span><span class="pill">PROVIDER-AGNOSTIC</span></div></div></section><footer class="footer">LUX INTELLIGENCE NETWORK · IAN EVOLUTION CORE · BUILD 0.1.0</footer></main><script>
+const $=id=>document.getElementById(id);const api=async(path,opts={})=>{const r=await fetch(path,{headers:{'Content-Type':'application/json'},...opts});const d=await r.json();if(!r.ok)throw Error(d.error||'Error de servidor');return d};const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function clock(){ $('clock').textContent=new Date().toLocaleString('es-AR',{dateStyle:'medium',timeStyle:'medium'});}setInterval(clock,1000);clock();
+async function refresh(){try{const s=await api('/api/status');$('connection').textContent='NÚCLEO ACTIVO';$('memCount').textContent=s.memory.total;$('learnCount').textContent=s.learning_quarantine;$('providerCount').textContent=s.providers.filter(p=>p.ready).length;$('auditState').textContent=s.audit.ok?'ÍNTEGRO':'REVISAR';$('auditText').textContent=s.audit.reason+' · '+s.audit.entries+' registros';$('providers').innerHTML=s.providers.length?s.providers.map(p=>`<div class="item"><b>${esc(p.name)}</b><small>${esc(p.model)} · ${p.ready?'DISPONIBLE':'SIN CREDENCIALES'}</small></div>`).join(''):'<div class="item muted">No hay proveedor configurado. Memoria y auditoría siguen funcionando.</div>';}catch(e){$('connection').textContent='SERVIDOR NO CONECTADO';$('providers').innerHTML='<div class="item muted">Abrí el servidor Python para conectar el núcleo.</div>'}};
+async function saveMemory(){try{if(!$('consent').checked)throw Error('Confirmá el consentimiento para guardar.');const d=await api('/api/memory',{method:'POST',body:JSON.stringify({layer:$('layer').value,title:$('title').value,content:$('content').value,explicit_consent:true})});$('memoryMsg').textContent='Recuerdo guardado: '+d.item.id.slice(0,8);$('title').value='';$('content').value='';$('consent').checked=false;refresh();loadMemory();}catch(e){$('memoryMsg').textContent=e.message}}
+function renderMem(items){$('memoryResults').innerHTML=items.length?items.map(m=>`<div class="item"><b>${esc(m.title)}</b><small>${esc(m.layer)} · confianza ${Math.round(m.confidence*100)}% · ${esc(m.source)}</small><small>${esc(m.content)}</small></div>`).join(''):'<div class="muted">No hay resultados.</div>'}
+async function loadMemory(){try{renderMem((await api('/api/memory')).items)}catch(e){$('memoryResults').textContent=e.message}}async function searchMemory(){try{renderMem((await api('/api/memory/search',{method:'POST',body:JSON.stringify({query:$('query').value})})).items)}catch(e){$('memoryResults').textContent=e.message}}
+async function proposeLearning(){try{const p=await api('/api/learning',{method:'POST',body:JSON.stringify({title:$('ltitle').value,detail:$('ldetail').value,source:$('lsource').value})});$('learningMsg').textContent='Propuesta en cuarentena: '+p.proposal.id.slice(0,8);$('ltitle').value='';$('ldetail').value='';refresh()}catch(e){$('learningMsg').textContent=e.message}}
+async function verifyAudit(){try{const a=await api('/api/audit');$('auditText').textContent=a.reason+' · '+a.entries+' registros';$('auditState').textContent=a.ok?'ÍNTEGRO':'REVISAR'}catch(e){$('auditText').textContent=e.message}}refresh();loadMemory();
+</script></body></html>
