@@ -1,20 +1,372 @@
-<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#050914"><title>IAN · LUX Evolution</title><style>
-:root{--bg:#050914;--panel:#0b1425;--panel2:#101d33;--blue:#42a5ff;--blue2:#1769c2;--gold:#d9b66f;--gold2:#ffe0a0;--text:#eaf2ff;--muted:#91a4bd;--line:#203654;--ok:#55d6a1;--warn:#f4c66b}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% 0%,#10294a 0,#071326 34%,var(--bg) 75%);color:var(--text);font:15px system-ui,Segoe UI,Arial;min-height:100vh}button,input,textarea,select{font:inherit}.app{max-width:1280px;margin:auto;padding:20px}.top{display:flex;align-items:center;justify-content:space-between;gap:14px;border-bottom:1px solid var(--line);padding:8px 0 18px}.brand{display:flex;align-items:center;gap:12px}.sigil{width:44px;height:44px;border:1px solid var(--gold);border-radius:50%;display:grid;place-items:center;color:var(--gold2);font-size:23px;box-shadow:0 0 26px #d9b66f30}.brand h1{font-size:19px;letter-spacing:.18em;margin:0;color:var(--gold2)}.brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:.16em;margin-top:3px}.status{color:var(--muted);font-size:12px}.dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--ok);margin-right:7px;box-shadow:0 0 10px var(--ok)}.hero{text-align:center;padding:35px 10px 25px}.hero .eyebrow{color:var(--blue);letter-spacing:.28em;font-size:10px}.hero h2{font-size:clamp(26px,5vw,42px);font-weight:500;letter-spacing:.06em;margin:10px 0;color:var(--gold2)}.hero p{color:var(--muted);max-width:720px;margin:0 auto;line-height:1.6}.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:14px}.card{background:linear-gradient(145deg,#0d1a2d,#08111f);border:1px solid var(--line);border-radius:16px;padding:17px;box-shadow:0 12px 40px #0005}.card h3{margin:0 0 13px;font-size:13px;letter-spacing:.13em;color:var(--gold2);font-weight:600}.metric{grid-column:span 3}.metric strong{display:block;font-size:28px;color:var(--blue);font-weight:500}.metric span{color:var(--muted);font-size:12px}.wide{grid-column:span 8}.side{grid-column:span 4}.half{grid-column:span 6}.layers{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}.layer{border:1px solid #28466b;background:#0a1a2d;border-radius:12px;padding:12px 8px;text-align:center}.layer b{display:block;color:var(--blue);font-size:12px}.layer small{display:block;color:var(--muted);font-size:10px;margin-top:5px}.field{width:100%;background:#050c17;color:var(--text);border:1px solid #294463;border-radius:9px;padding:11px;margin:5px 0 10px;outline:none}.field:focus{border-color:var(--blue);box-shadow:0 0 0 2px #42a5ff20}textarea.field{min-height:80px;resize:vertical}.btn{border:1px solid #3a6590;border-radius:9px;background:linear-gradient(135deg,#12365b,#0b2440);color:#eaf4ff;padding:10px 14px;cursor:pointer}.btn.gold{background:linear-gradient(135deg,#9a7134,#d8b36c);border-color:#f1d28f;color:#15100a;font-weight:700}.btn:active{transform:translateY(1px)}.row{display:flex;gap:8px;flex-wrap:wrap}.muted{color:var(--muted);font-size:12px}.list{display:grid;gap:8px}.item{padding:10px;border:1px solid #203653;border-radius:10px;background:#091525}.item b{color:#dceaff}.item small{display:block;color:var(--muted);margin-top:4px;overflow-wrap:anywhere}.pill{font-size:10px;padding:4px 7px;border:1px solid #315579;border-radius:30px;color:var(--blue)}.goldtxt{color:var(--gold2)}.notice{border-left:3px solid var(--gold);padding:9px 12px;background:#d9b66f0c;color:var(--muted);font-size:12px;line-height:1.5}.footer{padding:25px 0;color:#61748d;text-align:center;font-size:10px;letter-spacing:.14em}@media(max-width:800px){.metric{grid-column:span 6}.wide,.side,.half{grid-column:span 12}.layers{grid-template-columns:repeat(2,1fr)}.top{align-items:flex-start}.status{text-align:right}}@media(max-width:420px){.app{padding:13px}.metric{grid-column:span 6}.hero{padding:25px 4px}.brand h1{font-size:16px}}
-</style></head><body><main class="app"><header class="top"><div class="brand"><div class="sigil">✧</div><div><h1>IAN <span style="color:var(--blue)">/</span> LUX</h1><small>EVOLUTION INTELLIGENCE CORE</small></div></div><div class="status"><span class="dot"></span><span id="connection">NÚCLEO LOCAL</span><br><span id="clock"></span></div></header><section class="hero"><div class="eyebrow">SISTEMA HÍBRIDO · MEMORIA EVOLUTIVA</div><h2>Inteligencia sin fecha de caducidad</h2><p>Memoria persistente, conocimiento verificable, proveedores intercambiables y aprendizaje bajo auditoría. Un núcleo modular preparado para evolucionar.</p></section><section class="grid">
-<div class="card metric"><span>RECUERDOS ACTIVOS</span><strong id="memCount">—</strong><span>Memoria persistente</span></div><div class="card metric"><span>PROPUESTAS</span><strong id="learnCount">—</strong><span>En cuarentena</span></div><div class="card metric"><span>PROVEEDORES</span><strong id="providerCount">—</strong><span>Configurados y listos</span></div><div class="card metric"><span>INTEGRIDAD</span><strong id="auditState">—</strong><span>Ledger de evidencia</span></div>
-<div class="card wide"><h3>ARQUITECTURA DE MEMORIA POR CAPAS</h3><div class="layers"><div class="layer"><b>EPISÓDICA</b><small>Experiencias y eventos</small></div><div class="layer"><b>SEMÁNTICA</b><small>Hechos y conocimiento</small></div><div class="layer"><b>PROCEDURAL</b><small>Métodos y habilidades</small></div><div class="layer"><b>PROYECTOS</b><small>Objetivos y decisiones</small></div><div class="layer"><b>PERFIL</b><small>Preferencias autorizadas</small></div></div><p class="muted">Los recuerdos se guardan con consentimiento explícito, fuente, confianza, fecha y posibilidad de reemplazo.</p></div>
-<div class="card side"><h3>ESTADO DEL NÚCLEO</h3><div id="providers" class="list"><div class="item muted">Consultando estado…</div></div><p class="notice">Los modelos son motores reemplazables. La memoria, las reglas y las evidencias permanecen independientes del proveedor.</p></div>
-<div class="card half"><h3>INCORPORAR UN RECUERDO</h3><label class="muted">Capa</label><select class="field" id="layer"><option value="semantic">Semántica</option><option value="episodic">Episódica</option><option value="procedural">Procedural</option><option value="project">Proyecto</option><option value="profile">Perfil</option></select><input class="field" id="title" placeholder="Título del recuerdo"><textarea class="field" id="content" placeholder="Contenido que querés conservar"></textarea><label class="muted"><input type="checkbox" id="consent"> Confirmo que quiero guardar este recuerdo en la memoria persistente.</label><p><button class="btn gold" onclick="saveMemory()">Guardar recuerdo</button></p><div id="memoryMsg" class="muted"></div></div>
-<div class="card half"><h3>BUSCAR EN LA MEMORIA</h3><input class="field" id="query" placeholder="Buscar por palabra o concepto"><div class="row"><button class="btn" onclick="searchMemory()">Buscar</button><button class="btn" onclick="loadMemory()">Ver recientes</button></div><div id="memoryResults" class="list" style="margin-top:12px"></div></div>
-<div class="card half"><h3>PROPONER UN APRENDIZAJE</h3><input class="field" id="ltitle" placeholder="Qué descubrió o qué debería aprender"><textarea class="field" id="ldetail" placeholder="Explicación y por qué podría mejorar IAN"></textarea><input class="field" id="lsource" placeholder="Fuente / referencia"><button class="btn" onclick="proposeLearning()">Enviar a cuarentena</button><p class="muted">Nada modifica el núcleo automáticamente. Primero se registra, luego se revisa.</p><div id="learningMsg" class="muted"></div></div>
-<div class="card half"><h3>VORTEX · ECO · EVIDENCE</h3><div class="item"><b>VORTEX</b><small>Explora hipótesis y genera candidatos; no decide qué es verdad.</small></div><div class="item"><b>ECO</b><small>Comprueba contratos, integridad y pruebas reproducibles.</small></div><div class="item"><b>EVIDENCE LEDGER</b><small id="auditText">Verificando cadena de auditoría…</small></div><button class="btn" onclick="verifyAudit()">Verificar integridad</button></div>
-<div class="card" style="grid-column:span 12"><h3>PRINCIPIOS INMUTABLES</h3><div class="row"><span class="pill">COMPUTED ≠ PROVED</span><span class="pill">AGENT ≠ AUTHORITY</span><span class="pill">VORTEX DISCOVERS</span><span class="pill">ECO VERIFIES</span><span class="pill">HUMAN-APPROVED LEARNING</span><span class="pill">PROVIDER-AGNOSTIC</span></div></div></section><footer class="footer">LUX INTELLIGENCE NETWORK · IAN EVOLUTION CORE · BUILD 0.1.0</footer></main><script>
-const $=id=>document.getElementById(id);const api=async(path,opts={})=>{const r=await fetch(path,{headers:{'Content-Type':'application/json'},...opts});const d=await r.json();if(!r.ok)throw Error(d.error||'Error de servidor');return d};const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-function clock(){ $('clock').textContent=new Date().toLocaleString('es-AR',{dateStyle:'medium',timeStyle:'medium'});}setInterval(clock,1000);clock();
-async function refresh(){try{const s=await api('/api/status');$('connection').textContent='NÚCLEO ACTIVO';$('memCount').textContent=s.memory.total;$('learnCount').textContent=s.learning_quarantine;$('providerCount').textContent=s.providers.filter(p=>p.ready).length;$('auditState').textContent=s.audit.ok?'ÍNTEGRO':'REVISAR';$('auditText').textContent=s.audit.reason+' · '+s.audit.entries+' registros';$('providers').innerHTML=s.providers.length?s.providers.map(p=>`<div class="item"><b>${esc(p.name)}</b><small>${esc(p.model)} · ${p.ready?'DISPONIBLE':'SIN CREDENCIALES'}</small></div>`).join(''):'<div class="item muted">No hay proveedor configurado. Memoria y auditoría siguen funcionando.</div>';}catch(e){$('connection').textContent='SERVIDOR NO CONECTADO';$('providers').innerHTML='<div class="item muted">Abrí el servidor Python para conectar el núcleo.</div>'}};
-async function saveMemory(){try{if(!$('consent').checked)throw Error('Confirmá el consentimiento para guardar.');const d=await api('/api/memory',{method:'POST',body:JSON.stringify({layer:$('layer').value,title:$('title').value,content:$('content').value,explicit_consent:true})});$('memoryMsg').textContent='Recuerdo guardado: '+d.item.id.slice(0,8);$('title').value='';$('content').value='';$('consent').checked=false;refresh();loadMemory();}catch(e){$('memoryMsg').textContent=e.message}}
-function renderMem(items){$('memoryResults').innerHTML=items.length?items.map(m=>`<div class="item"><b>${esc(m.title)}</b><small>${esc(m.layer)} · confianza ${Math.round(m.confidence*100)}% · ${esc(m.source)}</small><small>${esc(m.content)}</small></div>`).join(''):'<div class="muted">No hay resultados.</div>'}
-async function loadMemory(){try{renderMem((await api('/api/memory')).items)}catch(e){$('memoryResults').textContent=e.message}}async function searchMemory(){try{renderMem((await api('/api/memory/search',{method:'POST',body:JSON.stringify({query:$('query').value})})).items)}catch(e){$('memoryResults').textContent=e.message}}
-async function proposeLearning(){try{const p=await api('/api/learning',{method:'POST',body:JSON.stringify({title:$('ltitle').value,detail:$('ldetail').value,source:$('lsource').value})});$('learningMsg').textContent='Propuesta en cuarentena: '+p.proposal.id.slice(0,8);$('ltitle').value='';$('ldetail').value='';refresh()}catch(e){$('learningMsg').textContent=e.message}}
-async function verifyAudit(){try{const a=await api('/api/audit');$('auditText').textContent=a.reason+' · '+a.entries+' registros';$('auditState').textContent=a.ok?'ÍNTEGRO':'REVISAR'}catch(e){$('auditText').textContent=e.message}}refresh();loadMemory();
-</script></body></html>
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#050914">
+  <meta name="description" content="IAN LUX Evolution: núcleo híbrido de memoria, conocimiento y aprendizaje verificable.">
+  <title>IAN · LUX Evolution</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #050914;
+      --panel: #0b1425;
+      --panel-2: #101d33;
+      --blue: #42a5ff;
+      --blue-2: #1769c2;
+      --gold: #d9b66f;
+      --gold-light: #ffe0a0;
+      --text: #eaf2ff;
+      --muted: #91a4bd;
+      --line: #203654;
+      --ok: #55d6a1;
+      --warn: #f4c66b;
+      --danger: #ff8585;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--text);
+      background: radial-gradient(ellipse at 50% 0%, #10294a 0, #071326 34%, var(--bg) 75%);
+      font: 15px/1.5 system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+    }
+    button, input, textarea, select { font: inherit; }
+    button { touch-action: manipulation; }
+    .app { width: min(1240px, 100%); margin: 0 auto; padding: 20px; }
+    .topbar {
+      display: flex; align-items: center; justify-content: space-between; gap: 14px;
+      padding: 8px 0 18px; border-bottom: 1px solid var(--line);
+    }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .sigil {
+      width: 46px; height: 46px; display: grid; place-items: center; border-radius: 50%;
+      border: 1px solid var(--gold); color: var(--gold-light); font-size: 25px;
+      box-shadow: 0 0 26px #d9b66f30;
+    }
+    .brand h1 { margin: 0; color: var(--gold-light); font-size: 19px; letter-spacing: .16em; }
+    .brand small { display: block; color: var(--muted); font-size: 10px; letter-spacing: .15em; }
+    .status { color: var(--muted); font-size: 12px; text-align: right; }
+    .status-dot { display: inline-block; width: 8px; height: 8px; margin-right: 7px; border-radius: 50%; background: var(--warn); }
+    .status-dot.online { background: var(--ok); box-shadow: 0 0 10px var(--ok); }
+    .hero { padding: 36px 10px 27px; text-align: center; }
+    .eyebrow { color: var(--blue); font-size: 10px; letter-spacing: .28em; }
+    .hero h2 { margin: 10px 0; color: var(--gold-light); font-size: clamp(27px, 5vw, 43px); font-weight: 500; letter-spacing: .04em; }
+    .hero p { max-width: 740px; margin: auto; color: var(--muted); }
+    .grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 14px; }
+    .card {
+      min-width: 0; padding: 17px; border: 1px solid var(--line); border-radius: 16px;
+      background: linear-gradient(145deg, #0d1a2d, #08111f); box-shadow: 0 12px 40px #0005;
+    }
+    .card h3 { margin: 0 0 13px; color: var(--gold-light); font-size: 13px; font-weight: 650; letter-spacing: .12em; }
+    .metric { grid-column: span 3; }
+    .metric strong { display: block; color: var(--blue); font-size: 28px; font-weight: 500; }
+    .metric span { color: var(--muted); font-size: 12px; }
+    .wide { grid-column: span 8; }
+    .side { grid-column: span 4; }
+    .half { grid-column: span 6; }
+    .layers { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; }
+    .layer {
+      padding: 12px 8px; border: 1px solid #28466b; border-radius: 12px;
+      background: #0a1a2d; text-align: center;
+    }
+    .layer b { display: block; color: var(--blue); font-size: 12px; }
+    .layer small { display: block; margin-top: 5px; color: var(--muted); font-size: 10px; }
+    .field {
+      width: 100%; margin: 5px 0 10px; padding: 11px; border: 1px solid #294463;
+      border-radius: 9px; outline: none; background: #050c17; color: var(--text);
+    }
+    .field:focus { border-color: var(--blue); box-shadow: 0 0 0 2px #42a5ff20; }
+    textarea.field { min-height: 86px; resize: vertical; }
+    .btn {
+      padding: 10px 14px; border: 1px solid #3a6590; border-radius: 9px; cursor: pointer;
+      color: #eaf4ff; background: linear-gradient(135deg, #12365b, #0b2440);
+    }
+    .btn.gold { border-color: #f1d28f; color: #15100a; font-weight: 700; background: linear-gradient(135deg, #9a7134, #d8b36c); }
+    .btn:disabled { cursor: not-allowed; opacity: .55; }
+    .row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .muted { color: var(--muted); font-size: 12px; }
+    .list { display: grid; gap: 8px; }
+    .item { padding: 10px; border: 1px solid #203653; border-radius: 10px; background: #091525; overflow-wrap: anywhere; }
+    .item b { color: #dceaff; }
+    .item small { display: block; margin-top: 4px; color: var(--muted); overflow-wrap: anywhere; }
+    .pill { padding: 4px 8px; border: 1px solid #315579; border-radius: 30px; color: var(--blue); font-size: 10px; }
+    .notice { padding: 10px 12px; border-left: 3px solid var(--gold); background: #d9b66f0c; color: var(--muted); font-size: 12px; }
+    .message { min-height: 18px; margin-top: 8px; color: var(--muted); font-size: 12px; overflow-wrap: anywhere; }
+    .chat-log { display: grid; gap: 8px; max-height: 310px; overflow: auto; margin: 10px 0; }
+    .bubble { max-width: 92%; padding: 10px 12px; border: 1px solid #203653; border-radius: 12px; white-space: pre-wrap; overflow-wrap: anywhere; }
+    .bubble.user { justify-self: end; border-color: #315579; background: #10243a; }
+    .bubble.ian { justify-self: start; background: #091525; }
+    .footer { padding: 25px 0; color: #61748d; text-align: center; font-size: 10px; letter-spacing: .14em; }
+    @media (max-width: 800px) {
+      .metric { grid-column: span 6; }
+      .wide, .side, .half { grid-column: span 12; }
+      .layers { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .topbar { align-items: flex-start; }
+    }
+    @media (max-width: 420px) {
+      .app { padding: 13px; }
+      .hero { padding: 26px 4px; }
+      .brand h1 { font-size: 16px; }
+      .status { max-width: 135px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="app">
+    <header class="topbar">
+      <div class="brand">
+        <div class="sigil" aria-hidden="true">✧</div>
+        <div>
+          <h1>IAN <span style="color:var(--blue)">/</span> LUX</h1>
+          <small>EVOLUTION INTELLIGENCE CORE</small>
+        </div>
+      </div>
+      <div class="status">
+        <span id="statusDot" class="status-dot"></span><span id="connection">INICIANDO</span><br>
+        <span id="clock"></span>
+      </div>
+    </header>
+
+    <section class="hero">
+      <div class="eyebrow">SISTEMA HÍBRIDO · MEMORIA EVOLUTIVA</div>
+      <h2>Inteligencia sin fecha de caducidad</h2>
+      <p>Memoria persistente, conocimiento verificable, proveedores intercambiables y aprendizaje bajo auditoría. Un núcleo modular preparado para evolucionar.</p>
+    </section>
+
+    <section class="grid" aria-label="Panel de IAN">
+      <article class="card metric"><span>RECUERDOS ACTIVOS</span><strong id="memCount">0</strong><span>Memoria disponible</span></article>
+      <article class="card metric"><span>PROPUESTAS</span><strong id="learnCount">0</strong><span>En cuarentena</span></article>
+      <article class="card metric"><span>PROVEEDORES IA</span><strong id="providerCount">0</strong><span>Conectados y listos</span></article>
+      <article class="card metric"><span>INTEGRIDAD</span><strong id="auditState">LOCAL</strong><span id="auditCaption">Almacenamiento del navegador</span></article>
+
+      <article class="card wide">
+        <h3>ARQUITECTURA DE MEMORIA POR CAPAS</h3>
+        <div class="layers">
+          <div class="layer"><b>EPISÓDICA</b><small>Experiencias y eventos</small></div>
+          <div class="layer"><b>SEMÁNTICA</b><small>Hechos y conocimiento</small></div>
+          <div class="layer"><b>PROCEDURAL</b><small>Métodos y habilidades</small></div>
+          <div class="layer"><b>PROYECTOS</b><small>Objetivos y decisiones</small></div>
+          <div class="layer"><b>PERFIL</b><small>Preferencias autorizadas</small></div>
+        </div>
+        <p class="muted">Los recuerdos persistentes requieren consentimiento. Cada entrada conserva capa, fuente, confianza y fecha.</p>
+      </article>
+
+      <aside class="card side">
+        <h3>ESTADO DEL NÚCLEO</h3>
+        <div id="providers" class="list"><div class="item muted">Comprobando conexión…</div></div>
+        <p class="notice">La memoria no depende de un proveedor de IA. Para activar respuestas inteligentes en la nube hay que desplegar el servidor y configurar un proveedor seguro.</p>
+      </aside>
+
+      <article class="card half">
+        <h3>INCORPORAR UN RECUERDO</h3>
+        <label class="muted" for="layer">Capa de memoria</label>
+        <select class="field" id="layer">
+          <option value="semantic">Semántica</option>
+          <option value="episodic">Episódica</option>
+          <option value="procedural">Procedural</option>
+          <option value="project">Proyecto</option>
+          <option value="profile">Perfil</option>
+        </select>
+        <label class="muted" for="title">Título</label>
+        <input class="field" id="title" maxlength="160" placeholder="Título del recuerdo">
+        <label class="muted" for="content">Contenido</label>
+        <textarea class="field" id="content" maxlength="12000" placeholder="Información que querés conservar"></textarea>
+        <label class="muted"><input type="checkbox" id="consent"> Confirmo que quiero guardar este recuerdo.</label>
+        <p><button class="btn gold" id="saveMemoryBtn" type="button">Guardar recuerdo</button></p>
+        <div id="memoryMsg" class="message" role="status"></div>
+      </article>
+
+      <article class="card half">
+        <h3>BUSCAR EN LA MEMORIA</h3>
+        <label class="muted" for="query">Palabra o concepto</label>
+        <input class="field" id="query" maxlength="200" placeholder="Buscar en los recuerdos">
+        <div class="row">
+          <button class="btn" id="searchMemoryBtn" type="button">Buscar</button>
+          <button class="btn" id="recentMemoryBtn" type="button">Ver recientes</button>
+        </div>
+        <div id="memoryResults" class="list" style="margin-top:12px"></div>
+      </article>
+
+      <article class="card half">
+        <h3>PROPONER UN APRENDIZAJE</h3>
+        <label class="muted" for="ltitle">Propuesta</label>
+        <input class="field" id="ltitle" maxlength="160" placeholder="Qué debería investigar o aprender IAN">
+        <label class="muted" for="ldetail">Explicación</label>
+        <textarea class="field" id="ldetail" maxlength="12000" placeholder="Qué se descubrió y cómo podría ayudar"></textarea>
+        <label class="muted" for="lsource">Fuente / referencia</label>
+        <input class="field" id="lsource" maxlength="500" placeholder="URL, documento o procedencia">
+        <button class="btn" id="proposeBtn" type="button">Enviar a cuarentena</button>
+        <p class="muted">Una propuesta no cambia el núcleo. Requiere revisión antes de aceptarse.</p>
+        <div id="learningMsg" class="message" role="status"></div>
+      </article>
+
+      <article class="card half">
+        <h3>VORTEX · ECO · EVIDENCE</h3>
+        <div class="item"><b>VORTEX</b><small>Explora hipótesis y genera candidatos; no determina por sí solo qué es verdad.</small></div>
+        <div class="item"><b>ECO</b><small>Comprueba integridad, contratos y pruebas reproducibles.</small></div>
+        <div class="item"><b>EVIDENCE LEDGER</b><small id="auditText">Aún no hay ledger remoto conectado.</small></div>
+        <button class="btn" id="verifyAuditBtn" type="button">Verificar integridad</button>
+      </article>
+
+      <article class="card" style="grid-column:span 12">
+        <h3>CHAT DE IAN</h3>
+        <div id="chatLog" class="chat-log" aria-live="polite">
+          <div class="bubble ian">Núcleo visual iniciado. Para conversar con un modelo real, conectá el backend y configurá un proveedor. No voy a simular respuestas de una IA.</div>
+        </div>
+        <label class="muted" for="chatInput">Mensaje</label>
+        <textarea class="field" id="chatInput" maxlength="8000" placeholder="Escribí un mensaje para IAN"></textarea>
+        <div class="row"><button class="btn gold" id="sendChatBtn" type="button">Enviar a IAN</button><span class="muted" id="chatStatus">Chat IA: requiere backend y proveedor configurado.</span></div>
+      </article>
+
+      <article class="card" style="grid-column:span 12">
+        <h3>PRINCIPIOS DEL SISTEMA</h3>
+        <div class="row">
+          <span class="pill">COMPUTED ≠ PROVED</span>
+          <span class="pill">AGENT ≠ AUTHORITY</span>
+          <span class="pill">VORTEX DISCOVERS</span>
+          <span class="pill">ECO VERIFIES</span>
+          <span class="pill">HUMAN-APPROVED LEARNING</span>
+          <span class="pill">PROVIDER-AGNOSTIC</span>
+        </div>
+      </article>
+    </section>
+    <footer class="footer">LUX INTELLIGENCE NETWORK · IAN EVOLUTION CORE · BUILD 0.1.1</footer>
+  </main>
+
+  <script>
+    "use strict";
+
+    const $ = (id) => document.getElementById(id);
+    const STORAGE = { memories: "ian_lux_memories_v1", learning: "ian_lux_learning_v1" };
+    const API_TIMEOUT_MS = 7000;
+
+    function readLocal(key) {
+      try { return JSON.parse(localStorage.getItem(key) || "[]"); }
+      catch { return []; }
+    }
+    function writeLocal(key, value) {
+      localStorage.setItem(key, JSON.stringify(value));
+    }
+    function escapeHtml(value) {
+      return String(value ?? "").replace(/[&<>"']/g, (ch) => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      })[ch]);
+    }
+    async function api(path, options = {}) {
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), API_TIMEOUT_MS);
+      try {
+        const response = await fetch(path, {
+          ...options,
+          signal: controller.signal,
+          headers: { "Content-Type": "application/json", ...(options.headers || {}) }
+        });
+        const data = await response.json().catch(() => ({}));
+        if (!response.ok) throw new Error(data.error || `Error HTTP ${response.status}`);
+        return data;
+      } finally { clearTimeout(timer); }
+    }
+    function clock() {
+      $("clock").textContent = new Date().toLocaleString("es-AR", { dateStyle: "medium", timeStyle: "medium" });
+    }
+    setInterval(clock, 1000);
+    clock();
+
+    function setConnection(text, online) {
+      $("connection").textContent = text;
+      $("statusDot").classList.toggle("online", Boolean(online));
+    }
+    function localStats() {
+      const memories = readLocal(STORAGE.memories);
+      const proposals = readLocal(STORAGE.learning);
+      $("memCount").textContent = memories.length;
+      $("learnCount").textContent = proposals.filter((p) => p.status === "quarantined").length;
+      $("providerCount").textContent = "0";
+      $("auditState").textContent = "LOCAL";
+      $("auditCaption").textContent = "Sin ledger remoto";
+      $("providers").innerHTML = '<div class="item"><b>Modo navegador</b><small>Memoria guardada en este navegador. No es todavía una copia cloud.</small></div><div class="item"><b>Proveedor IA</b><small>No configurado · el chat real requiere backend.</small></div>';
+      $("auditText").textContent = "La memoria local no tiene ledger criptográfico remoto.";
+      setConnection("MODO NAVEGADOR", false);
+    }
+    async function refresh() {
+      try {
+        const state = await api("/api/status");
+        setConnection("NÚCLEO CONECTADO", true);
+        $("memCount").textContent = state.memory.total;
+        $("learnCount").textContent = state.learning_quarantine;
+        $("providerCount").textContent = state.providers.filter((p) => p.ready).length;
+        $("auditState").textContent = state.audit.ok ? "ÍNTEGRO" : "REVISAR";
+        $("auditCaption").textContent = `${state.audit.entries} registros`;
+        $("auditText").textContent = `${state.audit.reason} · ${state.audit.entries} registros`;
+        $("providers").innerHTML = state.providers.length
+          ? state.providers.map((p) => `<div class="item"><b>${escapeHtml(p.name)}</b><small>${escapeHtml(p.model)} · ${p.ready ? "DISPONIBLE" : "SIN CREDENCIALES"}</small></div>`).join("")
+          : '<div class="item muted">No hay proveedor configurado. La memoria sigue funcionando.</div>';
+        $("chatStatus").textContent = state.providers.some((p) => p.ready)
+          ? "Proveedor configurado. Chat disponible."
+          : "Backend conectado, pero falta configurar un proveedor IA.";
+      } catch {
+        localStats();
+        $("chatStatus").textContent = "Chat IA desactivado: falta desplegar el backend y configurar un proveedor.";
+      }
+    }
+    function renderMemories(items) {
+      $("memoryResults").innerHTML = items.length ? items.map((m) => `
+        <div class="item">
+          <b>${escapeHtml(m.title)}</b>
+          <small>${escapeHtml(m.layer)} · ${Math.round((m.confidence ?? 1) * 100)}% confianza · ${escapeHtml(m.source || "local")}</small>
+          <small>${escapeHtml(m.content)}</small>
+        </div>`).join("") : '<div class="muted">No hay recuerdos coincidentes.</div>';
+    }
+    async function saveMemory() {
+      const title = $("title").value.trim();
+      const content = $("content").value.trim();
+      if (!$("consent").checked) { $("memoryMsg").textContent = "Confirmá el consentimiento antes de guardar."; return; }
+      if (!title || !content) { $("memoryMsg").textContent = "Completá el título y el contenido."; return; }
+      const item = {
+        id: crypto.randomUUID ? crypto.randomUUID() : `${Date.now()}-${Math.random()}`,
+        layer: $("layer").value, title, content, source: "user_confirmed",
+        confidence: 1, created_at: Date.now(), status: "active"
+      };
+      try {
+        const result = await api("/api/memory", { method: "POST", body: JSON.stringify({ ...item, explicit_consent: true }) });
+        $("memoryMsg").textContent = `Recuerdo guardado en el servidor: ${result.item.id.slice(0, 8)}.`;
+      } catch {
+        const memories = readLocal(STORAGE.memories);
+        memories.unshift(item);
+        writeLocal(STORAGE.memories, memories);
+        $("memoryMsg").textContent = "Guardado en este navegador. Para sincronizar entre dispositivos falta conectar el backend cloud.";
+      }
+      $("title").value = "";
+      $("content").value = "";
+      $("consent").checked = false;
+      await refresh();
+      await loadMemory();
+    }
+    async function loadMemory() {
+      try { renderMemories((await api("/api/memory")).items || []); }
+      catch { renderMemories(readLocal(STORAGE.memories)); }
+    }
+    async function searchMemory() {
+      const query = $("query").value.trim();
+      if (!query) { await loadMemory(); return; }
+      try {
+        renderMemories((await api("/api/memory/search", { method: "POST", body: JSON.stringify({ query }) })).items || []);
+      } catch {
+        const q = query.toLocaleLowerCase("es");
+        renderMemories(readLocal(STORAGE.memories).filter((m) => `${m.title} ${m.content} ${m.layer}`.toLocaleLowerCase("es").includes(q)));
+      }
+    }
+    async function proposeLearning() {
+      const title = $("ltitle").value.trim();
+      const detail = $("ldetail").value.trim();
+      const source = $("lsource").value.trim();
+      if (!title || !detail) { $("learningMsg").textContent = "Completá la propuesta y su explicación."; return; }
+      const proposal = { id: crypto.randomUUID ? crypto.randomUUID() : `${Date.now()}-${Math.random()}`, title, detail, source: source || "No especificada", status: "quarantined", created_at: Date.now() };
+      try {
+        const result = await api("/api/learning", { method: "POST", body: JSON.stringify({ title, detail, source: proposal.source, evidence: [] }) });
+        $("learningMsg").textContent = `Propuesta registrada en el servidor: ${result.proposal.id.slice(0, 8)}.`;
+      } catch {
+        const proposals = readLocal(STORAGE.learning);
+        proposals.unshift(proposal);
+        writeLocal(STORAGE.learning, pr
